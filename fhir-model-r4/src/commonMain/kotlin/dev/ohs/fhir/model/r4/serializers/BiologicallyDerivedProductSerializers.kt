@@ -46,6 +46,7 @@ import dev.ohs.fhir.model.r4.Uri
 import dev.ohs.fhir.model.r4.terminologies.BiologicallyDerivedProductCategory
 import dev.ohs.fhir.model.r4.terminologies.BiologicallyDerivedProductStatus
 import dev.ohs.fhir.model.r4.terminologies.BiologicallyDerivedProductStorageScale
+import kotlin.Exception
 import kotlin.Int
 import kotlin.OptIn
 import kotlin.String as KotlinString
@@ -54,7 +55,6 @@ import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.ClassSerialDescriptorBuilder
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.listSerialDescriptor
@@ -69,7 +69,7 @@ internal object BiologicallyDerivedProductCollectionSerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<BiologicallyDerivedProduct.Collection>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -93,61 +93,66 @@ internal object BiologicallyDerivedProductCollectionSerializer :
     var _collectedDateTime: Element? = null
     var collectedPeriod: Period? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          collector =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ReferenceSerializer,
-              null,
-            )
-        4 ->
-          source =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ReferenceSerializer,
-              null,
-            )
-        5 ->
-          collectedDateTime =
-            FhirDateTime.fromString(compositeDecoder.decodeStringElement(descriptor, i))
-        6 ->
-          _collectedDateTime =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 ->
-          collectedPeriod =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              PeriodSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            collector =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ReferenceSerializer,
+                null,
+              )
+          4 ->
+            source =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ReferenceSerializer,
+                null,
+              )
+          5 ->
+            collectedDateTime =
+              FhirDateTime.fromString(compositeDecoder.decodeStringElement(descriptor, i))
+          6 ->
+            _collectedDateTime =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 ->
+            collectedPeriod =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                PeriodSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -208,7 +213,7 @@ internal object BiologicallyDerivedProductProcessingSerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<BiologicallyDerivedProduct.Processing>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -235,70 +240,75 @@ internal object BiologicallyDerivedProductProcessingSerializer :
     var _timeDateTime: Element? = null
     var timePeriod: Period? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 ->
-          procedure =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodeableConceptSerializer,
-              null,
-            )
-        6 ->
-          additive =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ReferenceSerializer,
-              null,
-            )
-        7 ->
-          timeDateTime =
-            FhirDateTime.fromString(compositeDecoder.decodeStringElement(descriptor, i))
-        8 ->
-          _timeDateTime =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        9 ->
-          timePeriod =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              PeriodSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 ->
+            procedure =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodeableConceptSerializer,
+                null,
+              )
+          6 ->
+            additive =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ReferenceSerializer,
+                null,
+              )
+          7 ->
+            timeDateTime =
+              FhirDateTime.fromString(compositeDecoder.decodeStringElement(descriptor, i))
+          8 ->
+            _timeDateTime =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          9 ->
+            timePeriod =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                PeriodSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -362,7 +372,7 @@ internal object BiologicallyDerivedProductManipulationSerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<BiologicallyDerivedProduct.Manipulation>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -385,54 +395,59 @@ internal object BiologicallyDerivedProductManipulationSerializer :
     var _timeDateTime: Element? = null
     var timePeriod: Period? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 ->
-          timeDateTime =
-            FhirDateTime.fromString(compositeDecoder.decodeStringElement(descriptor, i))
-        6 ->
-          _timeDateTime =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 ->
-          timePeriod =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              PeriodSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 ->
+            timeDateTime =
+              FhirDateTime.fromString(compositeDecoder.decodeStringElement(descriptor, i))
+          6 ->
+            _timeDateTime =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 ->
+            timePeriod =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                PeriodSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -487,7 +502,7 @@ internal object BiologicallyDerivedProductStorageSerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<BiologicallyDerivedProduct.Storage>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -513,72 +528,77 @@ internal object BiologicallyDerivedProductStorageSerializer :
     var _scale: Element? = null
     var duration: Period? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 ->
-          temperature =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              FhirDecimalSerializer,
-              null,
-            )
-        6 ->
-          _temperature =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 ->
-          scale =
-            BiologicallyDerivedProductStorageScale.fromCode(
-              compositeDecoder.decodeStringElement(descriptor, i)
-            )
-        8 ->
-          _scale =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        9 ->
-          duration =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              PeriodSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 ->
+            temperature =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                FhirDecimalSerializer,
+                null,
+              )
+          6 ->
+            _temperature =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 ->
+            scale =
+              BiologicallyDerivedProductStorageScale.fromCode(
+                compositeDecoder.decodeStringElement(descriptor, i)
+              )
+          8 ->
+            _scale =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          9 ->
+            duration =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                PeriodSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -692,162 +712,171 @@ internal object BiologicallyDerivedProductSerializer :
     while (true) {
       val i = compositeDecoder.decodeElementIndex(descriptor)
       if (i == CompositeDecoder.DECODE_DONE) break
-      when (i - descriptorOffset) {
-        -1 -> compositeDecoder.decodeStringElement(descriptor, i)
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          meta =
-            compositeDecoder.decodeNullableSerializableElement(descriptor, i, MetaSerializer, null)
-        2 -> implicitRules = compositeDecoder.decodeStringElement(descriptor, i)
-        3 ->
-          _implicitRules =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        4 -> language = compositeDecoder.decodeStringElement(descriptor, i)
-        5 ->
-          _language =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        6 ->
-          text =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              NarrativeSerializer,
-              null,
-            )
-        7 ->
-          contained =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ResourcePolymorphicSerializer.listSerializer,
-              null,
-            )
-        8 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        9 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        10 ->
-          identifier =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              IdentifierSerializer.listSerializer,
-              null,
-            )
-        11 ->
-          productCategory =
-            BiologicallyDerivedProductCategory.fromCode(
-              compositeDecoder.decodeStringElement(descriptor, i)
-            )
-        12 ->
-          _productCategory =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        13 ->
-          productCode =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodeableConceptSerializer,
-              null,
-            )
-        14 ->
-          status =
-            BiologicallyDerivedProductStatus.fromCode(
-              compositeDecoder.decodeStringElement(descriptor, i)
-            )
-        15 ->
-          _status =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        16 ->
-          request =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ReferenceSerializer.listSerializer,
-              null,
-            )
-        17 -> quantity = compositeDecoder.decodeIntElement(descriptor, i)
-        18 ->
-          _quantity =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        19 ->
-          parent =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ReferenceSerializer.listSerializer,
-              null,
-            )
-        20 ->
-          collection =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              BiologicallyDerivedProductCollectionSerializer,
-              null,
-            )
-        21 ->
-          processing =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              BiologicallyDerivedProductProcessingSerializer.listSerializer,
-              null,
-            )
-        22 ->
-          manipulation =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              BiologicallyDerivedProductManipulationSerializer,
-              null,
-            )
-        23 ->
-          storage =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              BiologicallyDerivedProductStorageSerializer.listSerializer,
-              null,
-            )
-        else -> unknownIndex(descriptor, i)
+      try {
+        when (i - descriptorOffset) {
+          -1 -> compositeDecoder.decodeStringElement(descriptor, i)
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            meta =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                MetaSerializer,
+                null,
+              )
+          2 -> implicitRules = compositeDecoder.decodeStringElement(descriptor, i)
+          3 ->
+            _implicitRules =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          4 -> language = compositeDecoder.decodeStringElement(descriptor, i)
+          5 ->
+            _language =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          6 ->
+            text =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                NarrativeSerializer,
+                null,
+              )
+          7 ->
+            contained =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ResourcePolymorphicSerializer.listSerializer,
+                null,
+              )
+          8 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          9 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          10 ->
+            identifier =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                IdentifierSerializer.listSerializer,
+                null,
+              )
+          11 ->
+            productCategory =
+              BiologicallyDerivedProductCategory.fromCode(
+                compositeDecoder.decodeStringElement(descriptor, i)
+              )
+          12 ->
+            _productCategory =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          13 ->
+            productCode =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodeableConceptSerializer,
+                null,
+              )
+          14 ->
+            status =
+              BiologicallyDerivedProductStatus.fromCode(
+                compositeDecoder.decodeStringElement(descriptor, i)
+              )
+          15 ->
+            _status =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          16 ->
+            request =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ReferenceSerializer.listSerializer,
+                null,
+              )
+          17 -> quantity = compositeDecoder.decodeIntElement(descriptor, i)
+          18 ->
+            _quantity =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          19 ->
+            parent =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ReferenceSerializer.listSerializer,
+                null,
+              )
+          20 ->
+            collection =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                BiologicallyDerivedProductCollectionSerializer,
+                null,
+              )
+          21 ->
+            processing =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                BiologicallyDerivedProductProcessingSerializer.listSerializer,
+                null,
+              )
+          22 ->
+            manipulation =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                BiologicallyDerivedProductManipulationSerializer,
+                null,
+              )
+          23 ->
+            storage =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                BiologicallyDerivedProductStorageSerializer.listSerializer,
+                null,
+              )
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     return BiologicallyDerivedProduct(

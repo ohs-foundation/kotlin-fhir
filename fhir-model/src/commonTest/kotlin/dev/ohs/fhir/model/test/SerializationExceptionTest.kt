@@ -114,7 +114,10 @@ class SerializationExceptionTest :
             assertFailsWith<SerializationException> {
               testJson.decodeFromString(resourceSerializer, questionnaireWithoutStatusJson)
             }
-          assertEquals("Missing required property 'status' on Questionnaire", exception.message)
+          assertEquals(
+            "Missing required property 'status' on Questionnaire at path: $.status",
+            exception.message,
+          )
         }
 
         test("missing required primitive property throws SerializationException") {
@@ -123,7 +126,7 @@ class SerializationExceptionTest :
               testJson.decodeFromString(resourceSerializer, questionnaireWithoutLinkIdJson)
             }
           assertEquals(
-            "Missing required property 'linkId' on Questionnaire.Item",
+            "Missing required property 'linkId' on Questionnaire.Item at path: $.item[0].linkId",
             exception.message,
           )
         }
@@ -134,7 +137,7 @@ class SerializationExceptionTest :
               testJson.decodeFromString(resourceSerializer, patientWithoutNarrativeDivJson)
             }
           assertEquals(
-            "Missing required property 'div' on Narrative",
+            "Missing required property 'div' on Narrative at path: $.text.div",
             exception.message,
           )
         }
@@ -147,7 +150,8 @@ class SerializationExceptionTest :
               testJson.decodeFromString(resourceSerializer, patientWithNullGivenJson)
             }
           assertEquals(
-            "An entry of 'given' on HumanName has neither a value nor an id/extension",
+            "An entry of 'given' on HumanName has neither a value nor an id/extension" +
+              " at path: $.name[0].given[1]",
             exception.message,
           )
         }
@@ -158,7 +162,8 @@ class SerializationExceptionTest :
               testJson.decodeFromString(resourceSerializer, patientWithMismatchedGivenLengthsJson)
             }
           assertEquals(
-            "An entry of 'given' on HumanName has neither a value nor an id/extension",
+            "An entry of 'given' on HumanName has neither a value nor an id/extension" +
+              " at path: $.name[0].given[1]",
             exception.message,
           )
         }
@@ -169,7 +174,8 @@ class SerializationExceptionTest :
               testJson.decodeFromString(resourceSerializer, searchParameterWithNullBaseJson)
             }
           assertEquals(
-            "An entry of 'base' on SearchParameter has neither a value nor an id/extension",
+            "An entry of 'base' on SearchParameter has neither a value nor an id/extension" +
+              " at path: $.base[1]",
             exception.message,
           )
         }

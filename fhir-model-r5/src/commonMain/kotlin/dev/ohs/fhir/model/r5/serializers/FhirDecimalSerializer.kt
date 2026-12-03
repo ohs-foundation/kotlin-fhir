@@ -22,7 +22,6 @@ import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
@@ -42,7 +41,7 @@ internal object FhirDecimalSerializer : KSerializer<FhirDecimal> {
 
   @JvmField
   internal val nullableListSerializer: KSerializer<List<FhirDecimal?>> =
-    ListSerializer(this.nullable)
+    FhirListSerializer(this.nullable)
 
   @OptIn(ExperimentalSerializationApi::class)
   override fun serialize(encoder: Encoder, `value`: FhirDecimal) {

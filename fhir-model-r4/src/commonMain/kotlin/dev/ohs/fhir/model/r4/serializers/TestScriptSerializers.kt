@@ -54,6 +54,7 @@ import dev.ohs.fhir.model.r4.terminologies.FHIRDefinedType
 import dev.ohs.fhir.model.r4.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4.terminologies.TestScriptRequestMethodCode
 import kotlin.Boolean as KotlinBoolean
+import kotlin.Exception
 import kotlin.Int
 import kotlin.OptIn
 import kotlin.String as KotlinString
@@ -62,7 +63,6 @@ import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.ClassSerialDescriptorBuilder
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.listSerialDescriptor
@@ -74,7 +74,8 @@ import kotlinx.serialization.encoding.Encoder
 internal object TestScriptOriginSerializer : FhirSerializer<TestScript.Origin> {
   override val descriptor: SerialDescriptor = buildDescriptor("Origin", this)
 
-  @JvmField internal val listSerializer: KSerializer<List<TestScript.Origin>> = ListSerializer(this)
+  @JvmField
+  internal val listSerializer: KSerializer<List<TestScript.Origin>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -94,43 +95,48 @@ internal object TestScriptOriginSerializer : FhirSerializer<TestScript.Origin> {
     var _index: Element? = null
     var profile: Coding? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> index = compositeDecoder.decodeIntElement(descriptor, i)
-        4 ->
-          _index =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 ->
-          profile =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodingSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> index = compositeDecoder.decodeIntElement(descriptor, i)
+          4 ->
+            _index =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 ->
+            profile =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodingSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -170,7 +176,7 @@ internal object TestScriptDestinationSerializer : FhirSerializer<TestScript.Dest
   override val descriptor: SerialDescriptor = buildDescriptor("Destination", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Destination>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Destination>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -190,43 +196,48 @@ internal object TestScriptDestinationSerializer : FhirSerializer<TestScript.Dest
     var _index: Element? = null
     var profile: Coding? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> index = compositeDecoder.decodeIntElement(descriptor, i)
-        4 ->
-          _index =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 ->
-          profile =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodingSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> index = compositeDecoder.decodeIntElement(descriptor, i)
+          4 ->
+            _index =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 ->
+            profile =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodingSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -266,7 +277,7 @@ internal object TestScriptMetadataSerializer : FhirSerializer<TestScript.Metadat
   override val descriptor: SerialDescriptor = buildDescriptor("Metadata", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Metadata>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Metadata>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -288,42 +299,47 @@ internal object TestScriptMetadataSerializer : FhirSerializer<TestScript.Metadat
     var link: List<TestScript.Metadata.Link>? = null
     var capability: List<TestScript.Metadata.Capability>? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          link =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptMetadataLinkSerializer.listSerializer,
-              null,
-            )
-        4 ->
-          capability =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptMetadataCapabilitySerializer.listSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            link =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptMetadataLinkSerializer.listSerializer,
+                null,
+              )
+          4 ->
+            capability =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptMetadataCapabilitySerializer.listSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -372,7 +388,8 @@ internal object TestScriptMetadataLinkSerializer : FhirSerializer<TestScript.Met
   override val descriptor: SerialDescriptor = buildDescriptor("Link", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Metadata.Link>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Metadata.Link>> =
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -393,44 +410,49 @@ internal object TestScriptMetadataLinkSerializer : FhirSerializer<TestScript.Met
     var description: KotlinString? = null
     var _description: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> url = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _url =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        6 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> url = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _url =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          6 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -473,7 +495,7 @@ internal object TestScriptMetadataCapabilitySerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<TestScript.Metadata.Capability>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -509,103 +531,108 @@ internal object TestScriptMetadataCapabilitySerializer :
     var capabilities: KotlinString? = null
     var _capabilities: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> required = compositeDecoder.decodeBooleanElement(descriptor, i)
-        4 ->
-          _required =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 -> validated = compositeDecoder.decodeBooleanElement(descriptor, i)
-        6 ->
-          _validated =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        8 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        9 ->
-          origin =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              intNullableListSerializer,
-              null,
-            )
-        10 ->
-          _origin =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer.nullableListSerializer,
-              null,
-            )
-        11 -> destination = compositeDecoder.decodeIntElement(descriptor, i)
-        12 ->
-          _destination =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        13 ->
-          link =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              stringNullableListSerializer,
-              null,
-            )
-        14 ->
-          _link =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer.nullableListSerializer,
-              null,
-            )
-        15 -> capabilities = compositeDecoder.decodeStringElement(descriptor, i)
-        16 ->
-          _capabilities =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> required = compositeDecoder.decodeBooleanElement(descriptor, i)
+          4 ->
+            _required =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 -> validated = compositeDecoder.decodeBooleanElement(descriptor, i)
+          6 ->
+            _validated =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          8 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          9 ->
+            origin =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                intNullableListSerializer,
+                null,
+              )
+          10 ->
+            _origin =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer.nullableListSerializer,
+                null,
+              )
+          11 -> destination = compositeDecoder.decodeIntElement(descriptor, i)
+          12 ->
+            _destination =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          13 ->
+            link =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                stringNullableListSerializer,
+                null,
+              )
+          14 ->
+            _link =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer.nullableListSerializer,
+                null,
+              )
+          15 -> capabilities = compositeDecoder.decodeStringElement(descriptor, i)
+          16 ->
+            _capabilities =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -615,6 +642,7 @@ internal object TestScriptMetadataCapabilitySerializer :
           Integer.of(at(origin, index), at(_origin, index)),
           "TestScript.Metadata.Capability",
           "origin",
+          index,
         )
       }
     val link_ =
@@ -623,6 +651,7 @@ internal object TestScriptMetadataCapabilitySerializer :
           Uri.of(at(link, index), at(_link, index)),
           "TestScript.Metadata.Capability",
           "link",
+          index,
         )
       }
     return TestScript.Metadata.Capability(
@@ -702,7 +731,7 @@ internal object TestScriptFixtureSerializer : FhirSerializer<TestScript.Fixture>
   override val descriptor: SerialDescriptor = buildDescriptor("Fixture", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Fixture>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Fixture>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -725,52 +754,57 @@ internal object TestScriptFixtureSerializer : FhirSerializer<TestScript.Fixture>
     var _autodelete: Element? = null
     var resource: Reference? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> autocreate = compositeDecoder.decodeBooleanElement(descriptor, i)
-        4 ->
-          _autocreate =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 -> autodelete = compositeDecoder.decodeBooleanElement(descriptor, i)
-        6 ->
-          _autodelete =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 ->
-          resource =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ReferenceSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> autocreate = compositeDecoder.decodeBooleanElement(descriptor, i)
+          4 ->
+            _autocreate =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 -> autodelete = compositeDecoder.decodeBooleanElement(descriptor, i)
+          6 ->
+            _autodelete =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 ->
+            resource =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ReferenceSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -815,7 +849,7 @@ internal object TestScriptVariableSerializer : FhirSerializer<TestScript.Variabl
   override val descriptor: SerialDescriptor = buildDescriptor("Variable", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Variable>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Variable>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -854,98 +888,103 @@ internal object TestScriptVariableSerializer : FhirSerializer<TestScript.Variabl
     var sourceId: KotlinString? = null
     var _sourceId: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> name = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _name =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 -> defaultValue = compositeDecoder.decodeStringElement(descriptor, i)
-        6 ->
-          _defaultValue =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        8 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        9 -> expression = compositeDecoder.decodeStringElement(descriptor, i)
-        10 ->
-          _expression =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        11 -> headerField = compositeDecoder.decodeStringElement(descriptor, i)
-        12 ->
-          _headerField =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        13 -> hint = compositeDecoder.decodeStringElement(descriptor, i)
-        14 ->
-          _hint =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        15 -> path = compositeDecoder.decodeStringElement(descriptor, i)
-        16 ->
-          _path =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        17 -> sourceId = compositeDecoder.decodeStringElement(descriptor, i)
-        18 ->
-          _sourceId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> name = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _name =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 -> defaultValue = compositeDecoder.decodeStringElement(descriptor, i)
+          6 ->
+            _defaultValue =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          8 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          9 -> expression = compositeDecoder.decodeStringElement(descriptor, i)
+          10 ->
+            _expression =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          11 -> headerField = compositeDecoder.decodeStringElement(descriptor, i)
+          12 ->
+            _headerField =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          13 -> hint = compositeDecoder.decodeStringElement(descriptor, i)
+          14 ->
+            _hint =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          15 -> path = compositeDecoder.decodeStringElement(descriptor, i)
+          16 ->
+            _path =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          17 -> sourceId = compositeDecoder.decodeStringElement(descriptor, i)
+          18 ->
+            _sourceId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -1003,7 +1042,8 @@ internal object TestScriptVariableSerializer : FhirSerializer<TestScript.Variabl
 internal object TestScriptSetupSerializer : FhirSerializer<TestScript.Setup> {
   override val descriptor: SerialDescriptor = buildDescriptor("Setup", this)
 
-  @JvmField internal val listSerializer: KSerializer<List<TestScript.Setup>> = ListSerializer(this)
+  @JvmField
+  internal val listSerializer: KSerializer<List<TestScript.Setup>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -1020,34 +1060,39 @@ internal object TestScriptSetupSerializer : FhirSerializer<TestScript.Setup> {
     var modifierExtension: List<Extension>? = null
     var action: List<TestScript.Setup.Action>? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          action =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptSetupActionSerializer.listSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            action =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptSetupActionSerializer.listSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -1089,7 +1134,7 @@ internal object TestScriptSetupActionSerializer : FhirSerializer<TestScript.Setu
   override val descriptor: SerialDescriptor = buildDescriptor("Action", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Setup.Action>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Setup.Action>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -1108,42 +1153,47 @@ internal object TestScriptSetupActionSerializer : FhirSerializer<TestScript.Setu
     var operation: TestScript.Setup.Action.Operation? = null
     var assert: TestScript.Setup.Action.Assert? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          operation =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptSetupActionOperationSerializer,
-              null,
-            )
-        4 ->
-          assert =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptSetupActionAssertSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            operation =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptSetupActionOperationSerializer,
+                null,
+              )
+          4 ->
+            assert =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptSetupActionAssertSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -1194,7 +1244,7 @@ internal object TestScriptSetupActionOperationSerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<TestScript.Setup.Action.Operation>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -1261,182 +1311,187 @@ internal object TestScriptSetupActionOperationSerializer :
     var url: KotlinString? = null
     var _url: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          type =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodingSerializer,
-              null,
-            )
-        4 ->
-          resource = FHIRDefinedType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        5 ->
-          _resource =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        6 -> label = compositeDecoder.decodeStringElement(descriptor, i)
-        7 ->
-          _label =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        8 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        9 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        10 -> accept = compositeDecoder.decodeStringElement(descriptor, i)
-        11 ->
-          _accept =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        12 -> contentType = compositeDecoder.decodeStringElement(descriptor, i)
-        13 ->
-          _contentType =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        14 -> destination = compositeDecoder.decodeIntElement(descriptor, i)
-        15 ->
-          _destination =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        16 -> encodeRequestUrl = compositeDecoder.decodeBooleanElement(descriptor, i)
-        17 ->
-          _encodeRequestUrl =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        18 ->
-          method =
-            TestScriptRequestMethodCode.fromCode(
-              compositeDecoder.decodeStringElement(descriptor, i)
-            )
-        19 ->
-          _method =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        20 -> origin = compositeDecoder.decodeIntElement(descriptor, i)
-        21 ->
-          _origin =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        22 -> params = compositeDecoder.decodeStringElement(descriptor, i)
-        23 ->
-          _params =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        24 ->
-          requestHeader =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptSetupActionOperationRequestHeaderSerializer.listSerializer,
-              null,
-            )
-        25 -> requestId = compositeDecoder.decodeStringElement(descriptor, i)
-        26 ->
-          _requestId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        27 -> responseId = compositeDecoder.decodeStringElement(descriptor, i)
-        28 ->
-          _responseId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        29 -> sourceId = compositeDecoder.decodeStringElement(descriptor, i)
-        30 ->
-          _sourceId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        31 -> targetId = compositeDecoder.decodeStringElement(descriptor, i)
-        32 ->
-          _targetId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        33 -> url = compositeDecoder.decodeStringElement(descriptor, i)
-        34 ->
-          _url =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            type =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodingSerializer,
+                null,
+              )
+          4 ->
+            resource = FHIRDefinedType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          5 ->
+            _resource =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          6 -> label = compositeDecoder.decodeStringElement(descriptor, i)
+          7 ->
+            _label =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          8 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          9 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          10 -> accept = compositeDecoder.decodeStringElement(descriptor, i)
+          11 ->
+            _accept =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          12 -> contentType = compositeDecoder.decodeStringElement(descriptor, i)
+          13 ->
+            _contentType =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          14 -> destination = compositeDecoder.decodeIntElement(descriptor, i)
+          15 ->
+            _destination =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          16 -> encodeRequestUrl = compositeDecoder.decodeBooleanElement(descriptor, i)
+          17 ->
+            _encodeRequestUrl =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          18 ->
+            method =
+              TestScriptRequestMethodCode.fromCode(
+                compositeDecoder.decodeStringElement(descriptor, i)
+              )
+          19 ->
+            _method =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          20 -> origin = compositeDecoder.decodeIntElement(descriptor, i)
+          21 ->
+            _origin =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          22 -> params = compositeDecoder.decodeStringElement(descriptor, i)
+          23 ->
+            _params =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          24 ->
+            requestHeader =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptSetupActionOperationRequestHeaderSerializer.listSerializer,
+                null,
+              )
+          25 -> requestId = compositeDecoder.decodeStringElement(descriptor, i)
+          26 ->
+            _requestId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          27 -> responseId = compositeDecoder.decodeStringElement(descriptor, i)
+          28 ->
+            _responseId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          29 -> sourceId = compositeDecoder.decodeStringElement(descriptor, i)
+          30 ->
+            _sourceId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          31 -> targetId = compositeDecoder.decodeStringElement(descriptor, i)
+          32 ->
+            _targetId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          33 -> url = compositeDecoder.decodeStringElement(descriptor, i)
+          34 ->
+            _url =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -1532,7 +1587,7 @@ internal object TestScriptSetupActionOperationRequestHeaderSerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<TestScript.Setup.Action.Operation.RequestHeader>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -1553,44 +1608,49 @@ internal object TestScriptSetupActionOperationRequestHeaderSerializer :
     var `value`: KotlinString? = null
     var _value: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> `field` = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _field =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 -> `value` = compositeDecoder.decodeStringElement(descriptor, i)
-        6 ->
-          _value =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> `field` = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _field =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 -> `value` = compositeDecoder.decodeStringElement(descriptor, i)
+          6 ->
+            _value =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -1646,7 +1706,7 @@ internal object TestScriptSetupActionAssertSerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<TestScript.Setup.Action.Assert>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -1727,235 +1787,240 @@ internal object TestScriptSetupActionAssertSerializer :
     var warningOnly: KotlinBoolean? = null
     var _warningOnly: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> label = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _label =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        6 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 ->
-          direction =
-            AssertionDirectionType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        8 ->
-          _direction =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        9 -> compareToSourceId = compositeDecoder.decodeStringElement(descriptor, i)
-        10 ->
-          _compareToSourceId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        11 -> compareToSourceExpression = compositeDecoder.decodeStringElement(descriptor, i)
-        12 ->
-          _compareToSourceExpression =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        13 -> compareToSourcePath = compositeDecoder.decodeStringElement(descriptor, i)
-        14 ->
-          _compareToSourcePath =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        15 -> contentType = compositeDecoder.decodeStringElement(descriptor, i)
-        16 ->
-          _contentType =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        17 -> expression = compositeDecoder.decodeStringElement(descriptor, i)
-        18 ->
-          _expression =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        19 -> headerField = compositeDecoder.decodeStringElement(descriptor, i)
-        20 ->
-          _headerField =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        21 -> minimumId = compositeDecoder.decodeStringElement(descriptor, i)
-        22 ->
-          _minimumId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        23 -> navigationLinks = compositeDecoder.decodeBooleanElement(descriptor, i)
-        24 ->
-          _navigationLinks =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        25 ->
-          `operator` =
-            AssertionOperatorType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        26 ->
-          _operator =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        27 -> path = compositeDecoder.decodeStringElement(descriptor, i)
-        28 ->
-          _path =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        29 ->
-          requestMethod =
-            TestScriptRequestMethodCode.fromCode(
-              compositeDecoder.decodeStringElement(descriptor, i)
-            )
-        30 ->
-          _requestMethod =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        31 -> requestURL = compositeDecoder.decodeStringElement(descriptor, i)
-        32 ->
-          _requestURL =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        33 ->
-          resource = FHIRDefinedType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        34 ->
-          _resource =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        35 ->
-          response =
-            AssertionResponseTypes.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        36 ->
-          _response =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        37 -> responseCode = compositeDecoder.decodeStringElement(descriptor, i)
-        38 ->
-          _responseCode =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        39 -> sourceId = compositeDecoder.decodeStringElement(descriptor, i)
-        40 ->
-          _sourceId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        41 -> validateProfileId = compositeDecoder.decodeStringElement(descriptor, i)
-        42 ->
-          _validateProfileId =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        43 -> `value` = compositeDecoder.decodeStringElement(descriptor, i)
-        44 ->
-          _value =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        45 -> warningOnly = compositeDecoder.decodeBooleanElement(descriptor, i)
-        46 ->
-          _warningOnly =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> label = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _label =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          6 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 ->
+            direction =
+              AssertionDirectionType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          8 ->
+            _direction =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          9 -> compareToSourceId = compositeDecoder.decodeStringElement(descriptor, i)
+          10 ->
+            _compareToSourceId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          11 -> compareToSourceExpression = compositeDecoder.decodeStringElement(descriptor, i)
+          12 ->
+            _compareToSourceExpression =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          13 -> compareToSourcePath = compositeDecoder.decodeStringElement(descriptor, i)
+          14 ->
+            _compareToSourcePath =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          15 -> contentType = compositeDecoder.decodeStringElement(descriptor, i)
+          16 ->
+            _contentType =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          17 -> expression = compositeDecoder.decodeStringElement(descriptor, i)
+          18 ->
+            _expression =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          19 -> headerField = compositeDecoder.decodeStringElement(descriptor, i)
+          20 ->
+            _headerField =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          21 -> minimumId = compositeDecoder.decodeStringElement(descriptor, i)
+          22 ->
+            _minimumId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          23 -> navigationLinks = compositeDecoder.decodeBooleanElement(descriptor, i)
+          24 ->
+            _navigationLinks =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          25 ->
+            `operator` =
+              AssertionOperatorType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          26 ->
+            _operator =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          27 -> path = compositeDecoder.decodeStringElement(descriptor, i)
+          28 ->
+            _path =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          29 ->
+            requestMethod =
+              TestScriptRequestMethodCode.fromCode(
+                compositeDecoder.decodeStringElement(descriptor, i)
+              )
+          30 ->
+            _requestMethod =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          31 -> requestURL = compositeDecoder.decodeStringElement(descriptor, i)
+          32 ->
+            _requestURL =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          33 ->
+            resource = FHIRDefinedType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          34 ->
+            _resource =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          35 ->
+            response =
+              AssertionResponseTypes.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          36 ->
+            _response =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          37 -> responseCode = compositeDecoder.decodeStringElement(descriptor, i)
+          38 ->
+            _responseCode =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          39 -> sourceId = compositeDecoder.decodeStringElement(descriptor, i)
+          40 ->
+            _sourceId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          41 -> validateProfileId = compositeDecoder.decodeStringElement(descriptor, i)
+          42 ->
+            _validateProfileId =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          43 -> `value` = compositeDecoder.decodeStringElement(descriptor, i)
+          44 ->
+            _value =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          45 -> warningOnly = compositeDecoder.decodeBooleanElement(descriptor, i)
+          46 ->
+            _warningOnly =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -2061,7 +2126,8 @@ internal object TestScriptSetupActionAssertSerializer :
 internal object TestScriptTestSerializer : FhirSerializer<TestScript.Test> {
   override val descriptor: SerialDescriptor = buildDescriptor("Test", this)
 
-  @JvmField internal val listSerializer: KSerializer<List<TestScript.Test>> = ListSerializer(this)
+  @JvmField
+  internal val listSerializer: KSerializer<List<TestScript.Test>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -2084,52 +2150,57 @@ internal object TestScriptTestSerializer : FhirSerializer<TestScript.Test> {
     var _description: Element? = null
     var action: List<TestScript.Test.Action>? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 -> name = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _name =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        6 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 ->
-          action =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptTestActionSerializer.listSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 -> name = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _name =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          6 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 ->
+            action =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptTestActionSerializer.listSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -2177,7 +2248,7 @@ internal object TestScriptTestActionSerializer : FhirSerializer<TestScript.Test.
   override val descriptor: SerialDescriptor = buildDescriptor("Action", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Test.Action>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Test.Action>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -2196,42 +2267,47 @@ internal object TestScriptTestActionSerializer : FhirSerializer<TestScript.Test.
     var operation: TestScript.Setup.Action.Operation? = null
     var assert: TestScript.Setup.Action.Assert? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          operation =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptSetupActionOperationSerializer,
-              null,
-            )
-        4 ->
-          assert =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptSetupActionAssertSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            operation =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptSetupActionOperationSerializer,
+                null,
+              )
+          4 ->
+            assert =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptSetupActionAssertSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -2280,7 +2356,7 @@ internal object TestScriptTeardownSerializer : FhirSerializer<TestScript.Teardow
   override val descriptor: SerialDescriptor = buildDescriptor("Teardown", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Teardown>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Teardown>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -2297,34 +2373,39 @@ internal object TestScriptTeardownSerializer : FhirSerializer<TestScript.Teardow
     var modifierExtension: List<Extension>? = null
     var action: List<TestScript.Teardown.Action>? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          action =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptTeardownActionSerializer.listSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            action =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptTeardownActionSerializer.listSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -2366,7 +2447,8 @@ internal object TestScriptTeardownActionSerializer : FhirSerializer<TestScript.T
   override val descriptor: SerialDescriptor = buildDescriptor("Action", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<TestScript.Teardown.Action>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<TestScript.Teardown.Action>> =
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -2383,34 +2465,39 @@ internal object TestScriptTeardownActionSerializer : FhirSerializer<TestScript.T
     var modifierExtension: List<Extension>? = null
     var operation: TestScript.Setup.Action.Operation? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          operation =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptSetupActionOperationSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            operation =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptSetupActionOperationSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -2542,267 +2629,276 @@ internal object TestScriptSerializer : FhirResourceSerializer<TestScript> {
     while (true) {
       val i = compositeDecoder.decodeElementIndex(descriptor)
       if (i == CompositeDecoder.DECODE_DONE) break
-      when (i - descriptorOffset) {
-        -1 -> compositeDecoder.decodeStringElement(descriptor, i)
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          meta =
-            compositeDecoder.decodeNullableSerializableElement(descriptor, i, MetaSerializer, null)
-        2 -> implicitRules = compositeDecoder.decodeStringElement(descriptor, i)
-        3 ->
-          _implicitRules =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        4 -> language = compositeDecoder.decodeStringElement(descriptor, i)
-        5 ->
-          _language =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        6 ->
-          text =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              NarrativeSerializer,
-              null,
-            )
-        7 ->
-          contained =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ResourcePolymorphicSerializer.listSerializer,
-              null,
-            )
-        8 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        9 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        10 -> url = compositeDecoder.decodeStringElement(descriptor, i)
-        11 ->
-          _url =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        12 ->
-          identifier =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              IdentifierSerializer,
-              null,
-            )
-        13 -> version = compositeDecoder.decodeStringElement(descriptor, i)
-        14 ->
-          _version =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        15 -> name = compositeDecoder.decodeStringElement(descriptor, i)
-        16 ->
-          _name =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        17 -> title = compositeDecoder.decodeStringElement(descriptor, i)
-        18 ->
-          _title =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        19 ->
-          status = PublicationStatus.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        20 ->
-          _status =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        21 -> experimental = compositeDecoder.decodeBooleanElement(descriptor, i)
-        22 ->
-          _experimental =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        23 -> date = FhirDateTime.fromString(compositeDecoder.decodeStringElement(descriptor, i))
-        24 ->
-          _date =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        25 -> publisher = compositeDecoder.decodeStringElement(descriptor, i)
-        26 ->
-          _publisher =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        27 ->
-          contact =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ContactDetailSerializer.listSerializer,
-              null,
-            )
-        28 -> description = compositeDecoder.decodeStringElement(descriptor, i)
-        29 ->
-          _description =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        30 ->
-          useContext =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              UsageContextSerializer.listSerializer,
-              null,
-            )
-        31 ->
-          jurisdiction =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodeableConceptSerializer.listSerializer,
-              null,
-            )
-        32 -> purpose = compositeDecoder.decodeStringElement(descriptor, i)
-        33 ->
-          _purpose =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        34 -> copyright = compositeDecoder.decodeStringElement(descriptor, i)
-        35 ->
-          _copyright =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        36 ->
-          origin =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptOriginSerializer.listSerializer,
-              null,
-            )
-        37 ->
-          destination =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptDestinationSerializer.listSerializer,
-              null,
-            )
-        38 ->
-          metadata =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptMetadataSerializer,
-              null,
-            )
-        39 ->
-          fixture =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptFixtureSerializer.listSerializer,
-              null,
-            )
-        40 ->
-          profile =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ReferenceSerializer.listSerializer,
-              null,
-            )
-        41 ->
-          variable =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptVariableSerializer.listSerializer,
-              null,
-            )
-        42 ->
-          setup =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptSetupSerializer,
-              null,
-            )
-        43 ->
-          test =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptTestSerializer.listSerializer,
-              null,
-            )
-        44 ->
-          teardown =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TestScriptTeardownSerializer,
-              null,
-            )
-        else -> unknownIndex(descriptor, i)
+      try {
+        when (i - descriptorOffset) {
+          -1 -> compositeDecoder.decodeStringElement(descriptor, i)
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            meta =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                MetaSerializer,
+                null,
+              )
+          2 -> implicitRules = compositeDecoder.decodeStringElement(descriptor, i)
+          3 ->
+            _implicitRules =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          4 -> language = compositeDecoder.decodeStringElement(descriptor, i)
+          5 ->
+            _language =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          6 ->
+            text =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                NarrativeSerializer,
+                null,
+              )
+          7 ->
+            contained =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ResourcePolymorphicSerializer.listSerializer,
+                null,
+              )
+          8 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          9 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          10 -> url = compositeDecoder.decodeStringElement(descriptor, i)
+          11 ->
+            _url =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          12 ->
+            identifier =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                IdentifierSerializer,
+                null,
+              )
+          13 -> version = compositeDecoder.decodeStringElement(descriptor, i)
+          14 ->
+            _version =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          15 -> name = compositeDecoder.decodeStringElement(descriptor, i)
+          16 ->
+            _name =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          17 -> title = compositeDecoder.decodeStringElement(descriptor, i)
+          18 ->
+            _title =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          19 ->
+            status = PublicationStatus.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          20 ->
+            _status =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          21 -> experimental = compositeDecoder.decodeBooleanElement(descriptor, i)
+          22 ->
+            _experimental =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          23 -> date = FhirDateTime.fromString(compositeDecoder.decodeStringElement(descriptor, i))
+          24 ->
+            _date =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          25 -> publisher = compositeDecoder.decodeStringElement(descriptor, i)
+          26 ->
+            _publisher =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          27 ->
+            contact =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ContactDetailSerializer.listSerializer,
+                null,
+              )
+          28 -> description = compositeDecoder.decodeStringElement(descriptor, i)
+          29 ->
+            _description =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          30 ->
+            useContext =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                UsageContextSerializer.listSerializer,
+                null,
+              )
+          31 ->
+            jurisdiction =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodeableConceptSerializer.listSerializer,
+                null,
+              )
+          32 -> purpose = compositeDecoder.decodeStringElement(descriptor, i)
+          33 ->
+            _purpose =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          34 -> copyright = compositeDecoder.decodeStringElement(descriptor, i)
+          35 ->
+            _copyright =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          36 ->
+            origin =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptOriginSerializer.listSerializer,
+                null,
+              )
+          37 ->
+            destination =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptDestinationSerializer.listSerializer,
+                null,
+              )
+          38 ->
+            metadata =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptMetadataSerializer,
+                null,
+              )
+          39 ->
+            fixture =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptFixtureSerializer.listSerializer,
+                null,
+              )
+          40 ->
+            profile =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ReferenceSerializer.listSerializer,
+                null,
+              )
+          41 ->
+            variable =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptVariableSerializer.listSerializer,
+                null,
+              )
+          42 ->
+            setup =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptSetupSerializer,
+                null,
+              )
+          43 ->
+            test =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptTestSerializer.listSerializer,
+                null,
+              )
+          44 ->
+            teardown =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TestScriptTeardownSerializer,
+                null,
+              )
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     return TestScript(

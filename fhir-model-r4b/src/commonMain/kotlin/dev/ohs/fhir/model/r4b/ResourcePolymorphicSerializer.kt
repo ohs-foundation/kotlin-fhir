@@ -78,6 +78,7 @@ import dev.ohs.fhir.model.r4b.serializers.EvidenceVariableSerializer
 import dev.ohs.fhir.model.r4b.serializers.ExampleScenarioSerializer
 import dev.ohs.fhir.model.r4b.serializers.ExplanationOfBenefitSerializer
 import dev.ohs.fhir.model.r4b.serializers.FamilyMemberHistorySerializer
+import dev.ohs.fhir.model.r4b.serializers.FhirListSerializer
 import dev.ohs.fhir.model.r4b.serializers.FhirSerializer
 import dev.ohs.fhir.model.r4b.serializers.FlagSerializer
 import dev.ohs.fhir.model.r4b.serializers.GoalSerializer
@@ -446,7 +447,7 @@ internal object ResourcePolymorphicSerializer : AbstractPolymorphicSerializer<Re
 
   @JvmField
   internal val listSerializer: KSerializer<kotlin.collections.List<Resource>> =
-    kotlinx.serialization.builtins.ListSerializer(this)
+    FhirListSerializer(this)
 
   @Suppress("UNCHECKED_CAST")
   override fun findPolymorphicSerializerOrNull(

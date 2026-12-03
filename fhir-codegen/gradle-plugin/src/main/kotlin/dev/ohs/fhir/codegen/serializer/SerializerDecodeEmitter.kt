@@ -40,7 +40,9 @@ internal class SerializerDecodeEmitter(private val codegenContext: CodegenContex
    * wire field via `decodeXxxElement` (specialized) or `decodeNullableSerializableElement` (for
    * complex/list/element types), converting single primitive values to their model type right there
    * (`FhirDate.fromString(...)`, `XEnum.fromCode(...)`) so the locals are already model-typed; the
-   * loop terminates on `DECODE_DONE`.
+   * loop terminates on `DECODE_DONE`. The `when` sits in a `try` whose `catch` rethrows what
+   * `withPath(e, descriptor, i)` returns, which puts the element's name on the path of a
+   * `FhirDecodingException`.
    *
    * After the loop, repeating primitives are merged into locals, then the model is constructed from
    * the assembled locals with a branch-free argument list (see [ModelConstructionHelpers]).
@@ -75,10 +77,13 @@ internal class SerializerDecodeEmitter(private val codegenContext: CodegenContex
       // the subtraction, since `-1 - 0` would collide with the `resourceType` case.
       codeBlock.add("val i = compositeDecoder.decodeElementIndex(descriptor)\n")
       codeBlock.add("if (i == %T.DECODE_DONE) break\n", compositeDecoderClassName)
+      codeBlock.add("try {\n").indent()
       codeBlock.add("when (i - descriptorOffset) {\n").indent()
       codeBlock.add("-1 -> compositeDecoder.decodeStringElement(descriptor, i)\n")
     } else {
-      codeBlock.add("when (val i = compositeDecoder.decodeElementIndex(descriptor)) {\n").indent()
+      codeBlock.add("val i = compositeDecoder.decodeElementIndex(descriptor)\n")
+      codeBlock.add("try {\n").indent()
+      codeBlock.add("when (i) {\n").indent()
     }
     wireFields.forEachIndexed { index, wireField ->
       codeBlock.add(
@@ -93,6 +98,13 @@ internal class SerializerDecodeEmitter(private val codegenContext: CodegenContex
     }
     codeBlock.add("else -> %M(descriptor, i)\n", helperMemberName(className, "unknownIndex"))
     codeBlock.unindent().add("}\n")
+    codeBlock
+      .unindent()
+      .add("} catch (e: %T) {\n", ClassName("kotlin", "Exception"))
+      .indent()
+      .add("throw %M(e, descriptor, i)\n", helperMemberName(className, "withPath"))
+      .unindent()
+      .add("}\n")
     codeBlock.unindent().add("}\n")
     if (!isResource) {
       codeBlock.add("compositeDecoder.endStructure(descriptor)\n")

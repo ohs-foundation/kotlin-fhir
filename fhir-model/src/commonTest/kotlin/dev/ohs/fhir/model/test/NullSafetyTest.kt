@@ -216,7 +216,10 @@ class NullSafetyTest :
       context("$fhirVersion standalone serializers report missing required properties") {
         test("missing required enum has the same message as the polymorphic path") {
           val expected = decodeFails(resourceSerializer, questionnaireWithoutStatus).message
-          assertEquals("Missing required property 'status' on Questionnaire", expected)
+          assertEquals(
+            "Missing required property 'status' on Questionnaire at path: $.status",
+            expected,
+          )
           assertEquals(
             expected,
             decodeFails(questionnaireSerializer, questionnaireWithoutStatus).message,
@@ -225,7 +228,10 @@ class NullSafetyTest :
 
         test("missing required complex property has the same message as the polymorphic path") {
           val expected = decodeFails(resourceSerializer, bodyStructureWithoutPatient).message
-          assertEquals("Missing required property 'patient' on BodyStructure", expected)
+          assertEquals(
+            "Missing required property 'patient' on BodyStructure at path: $.patient",
+            expected,
+          )
           assertEquals(
             expected,
             decodeFails(bodyStructureSerializer, bodyStructureWithoutPatient).message,
@@ -237,7 +243,8 @@ class NullSafetyTest :
         test("null position without id/extension is a SerializationException on both paths") {
           val expected = decodeFails(resourceSerializer, patientWithNullGivenOnly).message
           assertEquals(
-            "An entry of 'given' on HumanName has neither a value nor an id/extension",
+            "An entry of 'given' on HumanName has neither a value nor an id/extension" +
+              " at path: $.name[0].given[0]",
             expected,
           )
           assertEquals(expected, decodeFails(patientSerializer, patientWithNullGivenOnly).message)

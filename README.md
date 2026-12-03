@@ -801,6 +801,7 @@ val serializedPatient = json.encodeToString(patient)
 #### Deserialization
 
 ```kotlin
+import dev.ohs.fhir.model.r4.FhirDecodingException
 import dev.ohs.fhir.model.r4.OperationOutcome
 import dev.ohs.fhir.model.r4.Patient
 import dev.ohs.fhir.model.r4.Resource
@@ -834,10 +835,19 @@ try {
         is Patient -> { /* handle patient */ }
         else -> { /* other resource types */ }
     }
+} catch (e: FhirDecodingException) {
+    // Handle invalid data; e.path is the JSON path of the element, e.g. $.birthDate
 } catch (e: SerializationException) {
-    // Handle malformed JSON, invalid data, or unknown resource types
+    // Handle malformed JSON or unknown resource types
 }
 ```
+
+A missing required property, an invalid primitive value (e.g. a `date` with a time) and a code that
+is not in a required value set throw a `FhirDecodingException`. It is a `SerializationException`
+with a `path` property, the JSON path of the element that could not be decoded (e.g.
+`$.entry[1].resource.birthDate`), and its message ends with ` at path: ` and the path. Each FHIR
+version has its own `FhirDecodingException` class. Errors that `kotlinx.serialization` itself
+throws, such as malformed JSON or an unknown key, are not `FhirDecodingException`s.
 
 > [!NOTE]
 > The library does not enforce limits on JSON nesting depth or decimal precision during
@@ -954,6 +964,7 @@ These tests use inline test data, run across all platforms, and are parameterize
   - `PolymorphicSerializationTest`: `resourceType` discriminator handling.
   - `EnumerationSerializationTest`: Enum element extensions (`_field`) and missing-value lists.
   - `SerializationExceptionTest`: Missing required property validation.
+  - `FhirDecodingExceptionTest`: JSON path of missing required properties, invalid primitive values and unknown codes.
   - `IndexOrderingTest`: Serializer descriptor slot indexing and field tag alignment in ProtoBuf.
   - `JsonConfigurationTest`: Behavior with custom `Json { ... }` configurations.
 - **Search parameters:**

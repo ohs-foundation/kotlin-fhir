@@ -29,6 +29,7 @@ import dev.ohs.fhir.model.r4.Extension
 import dev.ohs.fhir.model.r4.FhirDecimal
 import dev.ohs.fhir.model.r4.Money
 import dev.ohs.fhir.model.r4.terminologies.Currencies
+import kotlin.Exception
 import kotlin.OptIn
 import kotlin.String
 import kotlin.Suppress
@@ -36,7 +37,6 @@ import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.ClassSerialDescriptorBuilder
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.listSerialDescriptor
@@ -47,7 +47,7 @@ import kotlinx.serialization.encoding.Encoder
 internal object MoneySerializer : FhirSerializer<Money> {
   override val descriptor: SerialDescriptor = buildDescriptor("Money", this)
 
-  @JvmField internal val listSerializer: KSerializer<List<Money>> = ListSerializer(this)
+  @JvmField internal val listSerializer: KSerializer<List<Money>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -69,43 +69,48 @@ internal object MoneySerializer : FhirSerializer<Money> {
     var currency: Currencies? = null
     var _currency: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          `value` =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              FhirDecimalSerializer,
-              null,
-            )
-        3 ->
-          _value =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        4 -> currency = Currencies.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        5 ->
-          _currency =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            `value` =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                FhirDecimalSerializer,
+                null,
+              )
+          3 ->
+            _value =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          4 -> currency = Currencies.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          5 ->
+            _currency =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)

@@ -30,6 +30,7 @@ import dev.ohs.fhir.model.r5.Period
 import dev.ohs.fhir.model.r5.String as R5String
 import dev.ohs.fhir.model.r5.terminologies.AddressType
 import dev.ohs.fhir.model.r5.terminologies.AddressUse
+import kotlin.Exception
 import kotlin.OptIn
 import kotlin.String as KotlinString
 import kotlin.Suppress
@@ -37,7 +38,6 @@ import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.ClassSerialDescriptorBuilder
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.listSerialDescriptor
@@ -48,7 +48,7 @@ import kotlinx.serialization.encoding.Encoder
 internal object AddressSerializer : FhirSerializer<Address> {
   override val descriptor: SerialDescriptor = buildDescriptor("Address", this)
 
-  @JvmField internal val listSerializer: KSerializer<List<Address>> = ListSerializer(this)
+  @JvmField internal val listSerializer: KSerializer<List<Address>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -93,120 +93,125 @@ internal object AddressSerializer : FhirSerializer<Address> {
     var _country: Element? = null
     var period: Period? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 -> use = AddressUse.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        3 ->
-          _use =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        4 -> type = AddressType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        5 ->
-          _type =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        6 -> text = compositeDecoder.decodeStringElement(descriptor, i)
-        7 ->
-          _text =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        8 ->
-          line =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              stringNullableListSerializer,
-              null,
-            )
-        9 ->
-          _line =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer.nullableListSerializer,
-              null,
-            )
-        10 -> city = compositeDecoder.decodeStringElement(descriptor, i)
-        11 ->
-          _city =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        12 -> district = compositeDecoder.decodeStringElement(descriptor, i)
-        13 ->
-          _district =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        14 -> state = compositeDecoder.decodeStringElement(descriptor, i)
-        15 ->
-          _state =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        16 -> postalCode = compositeDecoder.decodeStringElement(descriptor, i)
-        17 ->
-          _postalCode =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        18 -> country = compositeDecoder.decodeStringElement(descriptor, i)
-        19 ->
-          _country =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        20 ->
-          period =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              PeriodSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 -> use = AddressUse.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          3 ->
+            _use =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          4 -> type = AddressType.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          5 ->
+            _type =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          6 -> text = compositeDecoder.decodeStringElement(descriptor, i)
+          7 ->
+            _text =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          8 ->
+            line =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                stringNullableListSerializer,
+                null,
+              )
+          9 ->
+            _line =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer.nullableListSerializer,
+                null,
+              )
+          10 -> city = compositeDecoder.decodeStringElement(descriptor, i)
+          11 ->
+            _city =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          12 -> district = compositeDecoder.decodeStringElement(descriptor, i)
+          13 ->
+            _district =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          14 -> state = compositeDecoder.decodeStringElement(descriptor, i)
+          15 ->
+            _state =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          16 -> postalCode = compositeDecoder.decodeStringElement(descriptor, i)
+          17 ->
+            _postalCode =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          18 -> country = compositeDecoder.decodeStringElement(descriptor, i)
+          19 ->
+            _country =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          20 ->
+            period =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                PeriodSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
     val line_ =
       List(maxSize(line, _line)) { index ->
-        entryRequired(R5String.of(at(line, index), at(_line, index)), "Address", "line")
+        entryRequired(R5String.of(at(line, index), at(_line, index)), "Address", "line", index)
       }
     return Address(
       id = id,

@@ -20,7 +20,6 @@ import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlinx.datetime.LocalTime
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
@@ -37,7 +36,8 @@ internal object LocalTimeSerializer : KSerializer<LocalTime> {
     PrimitiveSerialDescriptor("FormattedLocalTime", PrimitiveKind.STRING)
 
   @JvmField
-  internal val nullableListSerializer: KSerializer<List<LocalTime?>> = ListSerializer(this.nullable)
+  internal val nullableListSerializer: KSerializer<List<LocalTime?>> =
+    FhirListSerializer(this.nullable)
 
   override fun serialize(encoder: Encoder, `value`: LocalTime) {
     encoder.encodeString(LocalTime.Formats.ISO.format(value))

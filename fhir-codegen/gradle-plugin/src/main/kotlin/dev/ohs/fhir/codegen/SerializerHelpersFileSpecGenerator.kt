@@ -22,8 +22,9 @@ import java.io.File
  * Emits `SerializerHelpers.kt`, the hand-written-style support file every generated serializer
  * leans on: the `FhirSerializer` interface and `buildDescriptor` entry point, cached primitive and
  * lazy `Element` descriptors, the `str` / `prim` / `primList` descriptor registration helpers,
- * nullable primitive list serializers, `CompositeEncoder` helpers, and the branch-free decode
- * helpers (`listOrEmpty`, `required`, `entryRequired`, `at`, `maxSize`, `unknownIndex`).
+ * nullable primitive list serializers, `FhirListSerializer`, `CompositeEncoder` helpers, the
+ * branch-free decode helpers (`listOrEmpty`, `required`, `entryRequired`, `at`, `maxSize`,
+ * `unknownIndex`), and the `withPath` helpers that build the path of a `FhirDecodingException`.
  */
 object SerializerHelpersFileSpecGenerator {
   fun writeTo(outputDir: File, serializersPackageName: String) {
@@ -40,9 +41,14 @@ package $serializersPackageName
 
 import $modelPackageName.Element
 import $modelPackageName.ExtensibleEnumeration
+import $modelPackageName.FhirDecodingException
 import kotlin.Boolean
+import kotlin.Exception
+import kotlin.IllegalArgumentException
+import kotlin.IllegalStateException
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.ArrayList
 import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmName
@@ -57,7 +63,11 @@ import kotlinx.serialization.descriptors.ClassSerialDescriptorBuilder
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
 import kotlinx.serialization.descriptors.listSerialDescriptor
+import kotlinx.serialization.encoding.CompositeDecoder
 import kotlinx.serialization.encoding.CompositeEncoder
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonDecoder
 
 /**
  * Common supertype of all generated streaming serializers. [buildDescriptor] registers the flat
@@ -174,13 +184,17 @@ internal fun ClassSerialDescriptorBuilder.intPrimList(elementName: String) {
 internal fun <T> listOrEmpty(list: List<T>?): List<T> = list ?: emptyList()
 
 internal fun <T : Any> required(value: T?, model: String, name: String): T =
-  value ?: throw SerializationException("Missing required property '${'$'}name' on ${'$'}model")
-
-internal fun <T : Any> entryRequired(value: T?, model: String, name: String): T =
   value
-    ?: throw SerializationException(
-      "An entry of '${'$'}name' on ${'$'}model has neither a value nor an id/extension"
-    )
+    ?: throw FhirDecodingException("Missing required property '${'$'}name' on ${'$'}model", null)
+      .prepend(".${'$'}name")
+
+internal fun <T : Any> entryRequired(value: T?, model: String, name: String, index: Int): T =
+  value
+    ?: throw FhirDecodingException(
+        "An entry of '${'$'}name' on ${'$'}model has neither a value nor an id/extension",
+        null,
+      )
+      .prepend(".${'$'}name[${'$'}index]")
 
 internal fun <T> at(list: List<T>?, index: Int): T? = list?.getOrNull(index)
 
@@ -191,6 +205,76 @@ internal fun unknownIndex(descriptor: SerialDescriptor, index: Int): Nothing =
   )
 
 internal fun maxSize(a: List<*>?, b: List<*>?): Int = maxOf(a?.size ?: 0, b?.size ?: 0)
+
+// ── Decode errors ───────────────────────────────────────────────────────────────────────────────
+//
+// A generated `deserialize` catches what the decoding of one element throws and rethrows what
+// `withPath` returns, so the path of a `FhirDecodingException` is built only when decoding fails.
+
+/**
+ * Returns the exception to throw for [e], thrown while decoding at [segment] (`.name` or `[index]`):
+ * a [FhirDecodingException] gets [segment] in front of its path, an invalid value becomes a
+ * [FhirDecodingException] at [segment], and any other exception is returned as it is.
+ */
+internal fun withPath(e: Exception, segment: String): Exception =
+  when {
+    e is FhirDecodingException -> e.prepend(segment)
+    isInvalidValue(e) -> FhirDecodingException(e.message, e).prepend(segment)
+    else -> e
+  }
+
+/** [withPath] for the element at [index] of [descriptor]. */
+internal fun withPath(e: Exception, descriptor: SerialDescriptor, index: Int): Exception =
+  if (e is FhirDecodingException || isInvalidValue(e)) {
+    withPath(e, "." + descriptor.getElementName(index))
+  } else {
+    e
+  }
+
+/** [withPath] for the entry at [index] of the repeating element [name]. */
+internal fun withPath(e: Exception, name: String, index: Int): Exception =
+  withPath(e, ".${'$'}name[${'$'}index]")
+
+/**
+ * Whether [e] is what the conversion of a wire value throws (`fromString`, `fromCode`, `toLong`,
+ * `parse`) and not an exception of the format.
+ */
+private fun isInvalidValue(e: Exception): Boolean =
+  e !is SerializationException && (e is IllegalArgumentException || e is IllegalStateException)
+
+/**
+ * Serializes a list as [ListSerializer] does; when decoding JSON, a [FhirDecodingException] gets
+ * the index of the entry that failed.
+ */
+internal class FhirListSerializer<T>(private val entrySerializer: KSerializer<T>) :
+  KSerializer<List<T>> {
+  private val listSerializer: KSerializer<List<T>> = ListSerializer(entrySerializer)
+
+  override val descriptor: SerialDescriptor = listSerializer.descriptor
+
+  override fun serialize(encoder: Encoder, value: List<T>) {
+    listSerializer.serialize(encoder, value)
+  }
+
+  override fun deserialize(decoder: Decoder): List<T> {
+    // Other formats keep `ListSerializer`'s own decoding.
+    if (decoder !is JsonDecoder) return listSerializer.deserialize(decoder)
+    val descriptor = descriptor
+    val compositeDecoder = decoder.beginStructure(descriptor)
+    val list = ArrayList<T>()
+    while (true) {
+      val index = compositeDecoder.decodeElementIndex(descriptor)
+      if (index == CompositeDecoder.DECODE_DONE) break
+      try {
+        list.add(compositeDecoder.decodeSerializableElement(descriptor, index, entrySerializer))
+      } catch (e: Exception) {
+        throw withPath(e, "[${'$'}index]")
+      }
+    }
+    compositeDecoder.endStructure(descriptor)
+    return list
+  }
+}
 
 // ── Encode-side helpers ─────────────────────────────────────────────────────────────────────────
 

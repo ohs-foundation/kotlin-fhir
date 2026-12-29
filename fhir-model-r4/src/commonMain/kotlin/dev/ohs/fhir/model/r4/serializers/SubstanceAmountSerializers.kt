@@ -29,6 +29,7 @@ import dev.ohs.fhir.model.r4.Quantity
 import dev.ohs.fhir.model.r4.Range
 import dev.ohs.fhir.model.r4.String as R4String
 import dev.ohs.fhir.model.r4.SubstanceAmount
+import kotlin.Exception
 import kotlin.OptIn
 import kotlin.String as KotlinString
 import kotlin.Suppress
@@ -36,7 +37,6 @@ import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.ClassSerialDescriptorBuilder
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.CompositeDecoder
@@ -49,7 +49,7 @@ internal object SubstanceAmountReferenceRangeSerializer :
 
   @JvmField
   internal val listSerializer: KSerializer<List<SubstanceAmount.ReferenceRange>> =
-    ListSerializer(this)
+    FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -66,34 +66,39 @@ internal object SubstanceAmountReferenceRangeSerializer :
     var lowLimit: Quantity? = null
     var highLimit: Quantity? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          lowLimit =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              QuantitySerializer,
-              null,
-            )
-        3 ->
-          highLimit =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              QuantitySerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            lowLimit =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                QuantitySerializer,
+                null,
+              )
+          3 ->
+            highLimit =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                QuantitySerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -124,7 +129,8 @@ internal object SubstanceAmountReferenceRangeSerializer :
 internal object SubstanceAmountSerializer : FhirSerializer<SubstanceAmount> {
   override val descriptor: SerialDescriptor = buildDescriptor("SubstanceAmount", this)
 
-  @JvmField internal val listSerializer: KSerializer<List<SubstanceAmount>> = ListSerializer(this)
+  @JvmField
+  internal val listSerializer: KSerializer<List<SubstanceAmount>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -153,71 +159,81 @@ internal object SubstanceAmountSerializer : FhirSerializer<SubstanceAmount> {
     var _amountText: Element? = null
     var referenceRange: SubstanceAmount.ReferenceRange? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          amountQuantity =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              QuantitySerializer,
-              null,
-            )
-        4 ->
-          amountRange =
-            compositeDecoder.decodeNullableSerializableElement(descriptor, i, RangeSerializer, null)
-        5 -> amountString = compositeDecoder.decodeStringElement(descriptor, i)
-        6 ->
-          _amountString =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 ->
-          amountType =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodeableConceptSerializer,
-              null,
-            )
-        8 -> amountText = compositeDecoder.decodeStringElement(descriptor, i)
-        9 ->
-          _amountText =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        10 ->
-          referenceRange =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              SubstanceAmountReferenceRangeSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            amountQuantity =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                QuantitySerializer,
+                null,
+              )
+          4 ->
+            amountRange =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                RangeSerializer,
+                null,
+              )
+          5 -> amountString = compositeDecoder.decodeStringElement(descriptor, i)
+          6 ->
+            _amountString =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 ->
+            amountType =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodeableConceptSerializer,
+                null,
+              )
+          8 -> amountText = compositeDecoder.decodeStringElement(descriptor, i)
+          9 ->
+            _amountText =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          10 ->
+            referenceRange =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                SubstanceAmountReferenceRangeSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)

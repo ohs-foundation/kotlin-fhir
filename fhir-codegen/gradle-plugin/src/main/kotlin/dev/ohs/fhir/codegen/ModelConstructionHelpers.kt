@@ -97,8 +97,50 @@ class ModelConstructionHelpers(val codegenContext: CodegenContext) {
           elementPropertyName,
         )
         preamble.indent()
+        val isEnum = element.typeShouldBindToEnum(codegenContext.valueSetMap)
+        // The wire→model conversion of one entry, when that conversion can throw (`fromCode` of a
+        // required binding, `fromString`, `toLong`). It is hoisted into a local inside a `try`
+        // so that the exception gets the entry's name and index.
+        val conversion: CodeBlock? =
+          if (isEnum) {
+            if (element.isExtensibleBinding) {
+              null
+            } else {
+              CodeBlock.of(
+                "%L?.let·{ %T.fromCode(it) }",
+                valueAt,
+                element.getEnumClass(modelClassName, codegenContext.valueSetMap),
+              )
+            }
+          } else if (fhirPathType in typesWithThrowingConversion) {
+            CodeBlock.builder()
+              .also {
+                fhirPathType.addCodeToDecodeWireVarToModel(it, modelClassName.packageName, valueAt)
+              }
+              .build()
+          } else {
+            null
+          }
+        val entryName = "${propertyName}Entry"
+        if (conversion != null) {
+          preamble.add("val %N =\n", entryName)
+          preamble.indent()
+          preamble.add("try {\n")
+          preamble.indent().add("%L\n", conversion).unindent()
+          preamble.add("} catch (e: %T) {\n", ClassName("kotlin", "Exception"))
+          preamble
+            .indent()
+            .add(
+              "throw %M(e, %S, index)\n",
+              helperMember(modelClassName, "withPath"),
+              propertyName,
+            )
+            .unindent()
+          preamble.add("}\n")
+          preamble.unindent()
+        }
         preamble.add("%M(", helperMember(modelClassName, "entryRequired"))
-        if (element.typeShouldBindToEnum(codegenContext.valueSetMap)) {
+        if (isEnum) {
           val enumClass = element.getEnumClass(modelClassName, codegenContext.valueSetMap)
           val wrapperClass =
             ClassName(
@@ -108,27 +150,25 @@ class ModelConstructionHelpers(val codegenContext: CodegenContext) {
           if (element.isExtensibleBinding) {
             preamble.add("%T.of<%T>(%L, %L)", wrapperClass, enumClass, valueAt, elementAt)
           } else {
-            preamble.add(
-              "%T.of(%L?.let·{ %T.fromCode(it) }, %L)",
-              wrapperClass,
-              valueAt,
-              enumClass,
-              elementAt,
-            )
+            preamble.add("%T.of(%N, %L)", wrapperClass, entryName, elementAt)
           }
         } else {
           preamble.add(
             "%T.of(",
             ClassName(modelClassName.packageName, element.type.single().code.capitalized()),
           )
-          fhirPathType.addCodeToDecodeWireVarToModel(
-            preamble,
-            modelClassName.packageName,
-            valueAt,
-          )
+          if (conversion != null) {
+            preamble.add("%N", entryName)
+          } else {
+            fhirPathType.addCodeToDecodeWireVarToModel(
+              preamble,
+              modelClassName.packageName,
+              valueAt,
+            )
+          }
           preamble.add(", %L)", elementAt)
         }
-        preamble.add(", %S, %S)\n", modelDisplayName, propertyName)
+        preamble.add(", %S, %S, index)\n", modelDisplayName, propertyName)
         preamble.unindent()
         preamble.add("}\n")
         add("%N", mergedName)
@@ -148,6 +188,10 @@ class ModelConstructionHelpers(val codegenContext: CodegenContext) {
 
   private fun helperMember(modelClassName: ClassName, name: String) =
     MemberName("${modelClassName.packageName}.serializers", name)
+
+  /** Primitive types whose wire value (a string) is converted by a function that can throw. */
+  private val typesWithThrowingConversion =
+    setOf(FhirPathType.LONG, FhirPathType.DATE, FhirPathType.DATETIME)
 
   private fun CodeBlock.Builder.addPrimitiveOrSimpleParam(
     modelClassName: ClassName,

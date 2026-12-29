@@ -62,7 +62,9 @@ object LocalTimeSerializerFileSpecGenerator {
               )
               .build()
           )
-          .addProperty(buildListSerializerProperty(localTimeClassName, nullableElement = true))
+          .addProperty(
+            buildListSerializerProperty(packageName, localTimeClassName, nullableElement = true)
+          )
           .addFunction(
             FunSpec.builder("serialize")
               .addModifiers(KModifier.OVERRIDE)

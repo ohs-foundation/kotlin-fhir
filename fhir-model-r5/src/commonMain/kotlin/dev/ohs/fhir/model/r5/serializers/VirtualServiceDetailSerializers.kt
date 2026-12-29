@@ -31,6 +31,7 @@ import dev.ohs.fhir.model.r5.PositiveInt
 import dev.ohs.fhir.model.r5.String as R5String
 import dev.ohs.fhir.model.r5.Url
 import dev.ohs.fhir.model.r5.VirtualServiceDetail
+import kotlin.Exception
 import kotlin.Int
 import kotlin.OptIn
 import kotlin.String as KotlinString
@@ -39,7 +40,6 @@ import kotlin.collections.List
 import kotlin.jvm.JvmField
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.ClassSerialDescriptorBuilder
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.CompositeDecoder
@@ -50,7 +50,7 @@ internal object VirtualServiceDetailSerializer : FhirSerializer<VirtualServiceDe
   override val descriptor: SerialDescriptor = buildDescriptor("VirtualServiceDetail", this)
 
   @JvmField
-  internal val listSerializer: KSerializer<List<VirtualServiceDetail>> = ListSerializer(this)
+  internal val listSerializer: KSerializer<List<VirtualServiceDetail>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -84,94 +84,99 @@ internal object VirtualServiceDetailSerializer : FhirSerializer<VirtualServiceDe
     var sessionKey: KotlinString? = null
     var _sessionKey: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          channelType =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodingSerializer,
-              null,
-            )
-        3 -> addressUrl = compositeDecoder.decodeStringElement(descriptor, i)
-        4 ->
-          _addressUrl =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        5 -> addressString = compositeDecoder.decodeStringElement(descriptor, i)
-        6 ->
-          _addressString =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 ->
-          addressContactPoint =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ContactPointSerializer,
-              null,
-            )
-        8 ->
-          addressExtendedContactDetail =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtendedContactDetailSerializer,
-              null,
-            )
-        9 ->
-          additionalInfo =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              stringNullableListSerializer,
-              null,
-            )
-        10 ->
-          _additionalInfo =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer.nullableListSerializer,
-              null,
-            )
-        11 -> maxParticipants = compositeDecoder.decodeIntElement(descriptor, i)
-        12 ->
-          _maxParticipants =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        13 -> sessionKey = compositeDecoder.decodeStringElement(descriptor, i)
-        14 ->
-          _sessionKey =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            channelType =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodingSerializer,
+                null,
+              )
+          3 -> addressUrl = compositeDecoder.decodeStringElement(descriptor, i)
+          4 ->
+            _addressUrl =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          5 -> addressString = compositeDecoder.decodeStringElement(descriptor, i)
+          6 ->
+            _addressString =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 ->
+            addressContactPoint =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ContactPointSerializer,
+                null,
+              )
+          8 ->
+            addressExtendedContactDetail =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtendedContactDetailSerializer,
+                null,
+              )
+          9 ->
+            additionalInfo =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                stringNullableListSerializer,
+                null,
+              )
+          10 ->
+            _additionalInfo =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer.nullableListSerializer,
+                null,
+              )
+          11 -> maxParticipants = compositeDecoder.decodeIntElement(descriptor, i)
+          12 ->
+            _maxParticipants =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          13 -> sessionKey = compositeDecoder.decodeStringElement(descriptor, i)
+          14 ->
+            _sessionKey =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
@@ -181,6 +186,7 @@ internal object VirtualServiceDetailSerializer : FhirSerializer<VirtualServiceDe
           Url.of(at(additionalInfo, index), at(_additionalInfo, index)),
           "VirtualServiceDetail",
           "additionalInfo",
+          index,
         )
       }
     return VirtualServiceDetail(

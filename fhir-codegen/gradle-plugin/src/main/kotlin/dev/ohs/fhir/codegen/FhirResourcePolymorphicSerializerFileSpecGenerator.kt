@@ -346,7 +346,12 @@ object FhirResourcePolymorphicSerializerFileSpecGenerator {
         .addProperty(byClassProp)
         .addProperty(byNameProp)
         .addProperty(descriptorProp)
-        .addProperty(buildListSerializerProperty(resourceClassName))
+        .addProperty(
+          buildListSerializerProperty(
+            "${resourceClassName.packageName}.serializers",
+            resourceClassName,
+          )
+        )
         .addFunction(findEncodeFn)
         .addFunction(findDecodeFn)
         .build()

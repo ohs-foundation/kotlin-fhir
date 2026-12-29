@@ -104,7 +104,9 @@ object FhirDecimalSerializerFileSpecGenerator {
               )
               .build()
           )
-          .addProperty(buildListSerializerProperty(fhirDecimal, nullableElement = true))
+          .addProperty(
+            buildListSerializerProperty(packageName, fhirDecimal, nullableElement = true)
+          )
           .addFunction(serializeFn)
           .addFunction(deserializeFn)
           .build()

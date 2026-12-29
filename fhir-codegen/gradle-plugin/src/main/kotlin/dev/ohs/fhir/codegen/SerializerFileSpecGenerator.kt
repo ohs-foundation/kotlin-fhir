@@ -116,14 +116,18 @@ class SerializerFileSpecGenerator(val codegenContext: CodegenContext) {
         .addModifiers(KModifier.INTERNAL)
         .addSuperinterface(superinterface)
         .addProperty(descriptorEmitter.buildDescriptorProperty(className, includeResourceType))
-    // Pre-allocate `ListSerializer(this)` on the provider serializer right after `descriptor`.
-    // Because `ListSerializer(this)` only reads `this.descriptor` (already initialized above), it
+    // Pre-allocate `FhirListSerializer(this)` on the provider serializer right after `descriptor`.
+    // Because `FhirListSerializer(this)` only reads `this.descriptor` (already initialized above),
+    // it
     // cannot trigger cross-serializer `<clinit>` cycles and lets all consumers share a single
     // `XSerializer.listSerializer` instance without per-serializer `$Hoisted` holder classes.
     if (!includeResourceType) {
-      builder.addProperty(buildListSerializerProperty(className))
+      val serializersPackageName = "${className.packageName}.serializers"
+      builder.addProperty(buildListSerializerProperty(serializersPackageName, className))
       if (className.simpleNames == listOf("Element")) {
-        builder.addProperty(buildListSerializerProperty(className, nullableElement = true))
+        builder.addProperty(
+          buildListSerializerProperty(serializersPackageName, className, nullableElement = true)
+        )
       }
     }
     builder.addFunction(descriptorEmitter.buildBuildDescriptorFun(className, wireFields))

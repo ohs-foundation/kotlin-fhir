@@ -61,22 +61,25 @@ internal fun optionalElementMemberName(className: ClassName): MemberName =
   helperMemberName(className, "optionalElement")
 
 /**
- * Builds `internal val listSerializer: KSerializer<List<T>> = ListSerializer(this)` (or
- * `nullableListSerializer: KSerializer<List<T?>> = ListSerializer(this.nullable)` when
- * [nullableElement] is true) on a serializer singleton object.
+ * Builds `internal val listSerializer: KSerializer<List<T>> = FhirListSerializer(this)` (or
+ * `nullableListSerializer: KSerializer<List<T?>> = FhirListSerializer(this.nullable)` when
+ * [nullableElement] is true) on a serializer singleton object. `FhirListSerializer` is the one
+ * generated into [serializersPackageName].
  */
 internal fun buildListSerializerProperty(
+  serializersPackageName: String,
   elementType: ClassName,
   nullableElement: Boolean = false,
 ): PropertySpec {
   val listElementType = elementType.copy(nullable = nullableElement)
   val listType = ClassName("kotlin.collections", "List").parameterizedBy(listElementType)
   val propName = if (nullableElement) "nullableListSerializer" else "listSerializer"
+  val fhirListSerializer = ClassName(serializersPackageName, "FhirListSerializer")
   val initializer =
     if (nullableElement) {
-      CodeBlock.of("%M(this.%M)", listSerializerMemberName, nullableMemberName)
+      CodeBlock.of("%T(this.%M)", fhirListSerializer, nullableMemberName)
     } else {
-      CodeBlock.of("%M(this)", listSerializerMemberName)
+      CodeBlock.of("%T(this)", fhirListSerializer)
     }
   return PropertySpec.builder(
       propName,

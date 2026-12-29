@@ -40,6 +40,7 @@ import dev.ohs.fhir.model.r4.UnsignedInt
 import dev.ohs.fhir.model.r4.terminologies.DaysOfWeek
 import dev.ohs.fhir.model.r4.terminologies.EventTiming
 import dev.ohs.fhir.model.r4.terminologies.UnitsOfTime
+import kotlin.Exception
 import kotlin.Int
 import kotlin.OptIn
 import kotlin.String
@@ -49,7 +50,6 @@ import kotlin.jvm.JvmField
 import kotlinx.datetime.LocalTime
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.ClassSerialDescriptorBuilder
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.listSerialDescriptor
@@ -60,7 +60,7 @@ import kotlinx.serialization.encoding.Encoder
 internal object TimingRepeatSerializer : FhirSerializer<Timing.Repeat> {
   override val descriptor: SerialDescriptor = buildDescriptor("Repeat", this)
 
-  @JvmField internal val listSerializer: KSerializer<List<Timing.Repeat>> = ListSerializer(this)
+  @JvmField internal val listSerializer: KSerializer<List<Timing.Repeat>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -124,225 +124,240 @@ internal object TimingRepeatSerializer : FhirSerializer<Timing.Repeat> {
     var offset: Int? = null
     var _offset: Element? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          boundsDuration =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              DurationSerializer,
-              null,
-            )
-        3 ->
-          boundsRange =
-            compositeDecoder.decodeNullableSerializableElement(descriptor, i, RangeSerializer, null)
-        4 ->
-          boundsPeriod =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              PeriodSerializer,
-              null,
-            )
-        5 -> count = compositeDecoder.decodeIntElement(descriptor, i)
-        6 ->
-          _count =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        7 -> countMax = compositeDecoder.decodeIntElement(descriptor, i)
-        8 ->
-          _countMax =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        9 ->
-          duration =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              FhirDecimalSerializer,
-              null,
-            )
-        10 ->
-          _duration =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        11 ->
-          durationMax =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              FhirDecimalSerializer,
-              null,
-            )
-        12 ->
-          _durationMax =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        13 ->
-          durationUnit = UnitsOfTime.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        14 ->
-          _durationUnit =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        15 -> frequency = compositeDecoder.decodeIntElement(descriptor, i)
-        16 ->
-          _frequency =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        17 -> frequencyMax = compositeDecoder.decodeIntElement(descriptor, i)
-        18 ->
-          _frequencyMax =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        19 ->
-          period =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              FhirDecimalSerializer,
-              null,
-            )
-        20 ->
-          _period =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        21 ->
-          periodMax =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              FhirDecimalSerializer,
-              null,
-            )
-        22 ->
-          _periodMax =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        23 -> periodUnit = UnitsOfTime.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
-        24 ->
-          _periodUnit =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        25 ->
-          dayOfWeek =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              stringNullableListSerializer,
-              null,
-            )
-        26 ->
-          _dayOfWeek =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer.nullableListSerializer,
-              null,
-            )
-        27 ->
-          timeOfDay =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              LocalTimeSerializer.nullableListSerializer,
-              null,
-            )
-        28 ->
-          _timeOfDay =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer.nullableListSerializer,
-              null,
-            )
-        29 ->
-          `when` =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              stringNullableListSerializer,
-              null,
-            )
-        30 ->
-          _when =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer.nullableListSerializer,
-              null,
-            )
-        31 -> offset = compositeDecoder.decodeIntElement(descriptor, i)
-        32 ->
-          _offset =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            boundsDuration =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                DurationSerializer,
+                null,
+              )
+          3 ->
+            boundsRange =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                RangeSerializer,
+                null,
+              )
+          4 ->
+            boundsPeriod =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                PeriodSerializer,
+                null,
+              )
+          5 -> count = compositeDecoder.decodeIntElement(descriptor, i)
+          6 ->
+            _count =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          7 -> countMax = compositeDecoder.decodeIntElement(descriptor, i)
+          8 ->
+            _countMax =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          9 ->
+            duration =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                FhirDecimalSerializer,
+                null,
+              )
+          10 ->
+            _duration =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          11 ->
+            durationMax =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                FhirDecimalSerializer,
+                null,
+              )
+          12 ->
+            _durationMax =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          13 ->
+            durationUnit = UnitsOfTime.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          14 ->
+            _durationUnit =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          15 -> frequency = compositeDecoder.decodeIntElement(descriptor, i)
+          16 ->
+            _frequency =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          17 -> frequencyMax = compositeDecoder.decodeIntElement(descriptor, i)
+          18 ->
+            _frequencyMax =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          19 ->
+            period =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                FhirDecimalSerializer,
+                null,
+              )
+          20 ->
+            _period =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          21 ->
+            periodMax =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                FhirDecimalSerializer,
+                null,
+              )
+          22 ->
+            _periodMax =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          23 ->
+            periodUnit = UnitsOfTime.fromCode(compositeDecoder.decodeStringElement(descriptor, i))
+          24 ->
+            _periodUnit =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          25 ->
+            dayOfWeek =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                stringNullableListSerializer,
+                null,
+              )
+          26 ->
+            _dayOfWeek =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer.nullableListSerializer,
+                null,
+              )
+          27 ->
+            timeOfDay =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                LocalTimeSerializer.nullableListSerializer,
+                null,
+              )
+          28 ->
+            _timeOfDay =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer.nullableListSerializer,
+                null,
+              )
+          29 ->
+            `when` =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                stringNullableListSerializer,
+                null,
+              )
+          30 ->
+            _when =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer.nullableListSerializer,
+                null,
+              )
+          31 -> offset = compositeDecoder.decodeIntElement(descriptor, i)
+          32 ->
+            _offset =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
     val dayOfWeek_ =
       List(maxSize(dayOfWeek, _dayOfWeek)) { index ->
+        val dayOfWeekEntry =
+          try {
+            at(dayOfWeek, index)?.let { DaysOfWeek.fromCode(it) }
+          } catch (e: Exception) {
+            throw withPath(e, "dayOfWeek", index)
+          }
         entryRequired(
-          Enumeration.of(
-            at(dayOfWeek, index)?.let { DaysOfWeek.fromCode(it) },
-            at(_dayOfWeek, index),
-          ),
+          Enumeration.of(dayOfWeekEntry, at(_dayOfWeek, index)),
           "Timing.Repeat",
           "dayOfWeek",
+          index,
         )
       }
     val timeOfDay_ =
@@ -351,15 +366,18 @@ internal object TimingRepeatSerializer : FhirSerializer<Timing.Repeat> {
           Time.of(at(timeOfDay, index), at(_timeOfDay, index)),
           "Timing.Repeat",
           "timeOfDay",
+          index,
         )
       }
     val when_ =
       List(maxSize(`when`, _when)) { index ->
-        entryRequired(
-          Enumeration.of(at(`when`, index)?.let { EventTiming.fromCode(it) }, at(_when, index)),
-          "Timing.Repeat",
-          "when",
-        )
+        val whenEntry =
+          try {
+            at(`when`, index)?.let { EventTiming.fromCode(it) }
+          } catch (e: Exception) {
+            throw withPath(e, "when", index)
+          }
+        entryRequired(Enumeration.of(whenEntry, at(_when, index)), "Timing.Repeat", "when", index)
       }
     return Timing.Repeat(
       id = id,
@@ -480,7 +498,7 @@ internal object TimingRepeatSerializer : FhirSerializer<Timing.Repeat> {
 internal object TimingSerializer : FhirSerializer<Timing> {
   override val descriptor: SerialDescriptor = buildDescriptor("Timing", this)
 
-  @JvmField internal val listSerializer: KSerializer<List<Timing>> = ListSerializer(this)
+  @JvmField internal val listSerializer: KSerializer<List<Timing>> = FhirListSerializer(this)
 
   override fun buildDescriptor(b: ClassSerialDescriptorBuilder) {
     b.str("id")
@@ -508,68 +526,75 @@ internal object TimingSerializer : FhirSerializer<Timing> {
     var repeat: Timing.Repeat? = null
     var code: CodeableConcept? = null
     while (true) {
-      when (val i = compositeDecoder.decodeElementIndex(descriptor)) {
-        0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
-        1 ->
-          extension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        2 ->
-          modifierExtension =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ExtensionSerializer.listSerializer,
-              null,
-            )
-        3 ->
-          event =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              stringNullableListSerializer,
-              null,
-            )
-        4 ->
-          _event =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              ElementSerializer.nullableListSerializer,
-              null,
-            )
-        5 ->
-          repeat =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              TimingRepeatSerializer,
-              null,
-            )
-        6 ->
-          code =
-            compositeDecoder.decodeNullableSerializableElement(
-              descriptor,
-              i,
-              CodeableConceptSerializer,
-              null,
-            )
-        CompositeDecoder.DECODE_DONE -> break
-        else -> unknownIndex(descriptor, i)
+      val i = compositeDecoder.decodeElementIndex(descriptor)
+      try {
+        when (i) {
+          0 -> id = compositeDecoder.decodeStringElement(descriptor, i)
+          1 ->
+            extension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          2 ->
+            modifierExtension =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ExtensionSerializer.listSerializer,
+                null,
+              )
+          3 ->
+            event =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                stringNullableListSerializer,
+                null,
+              )
+          4 ->
+            _event =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                ElementSerializer.nullableListSerializer,
+                null,
+              )
+          5 ->
+            repeat =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                TimingRepeatSerializer,
+                null,
+              )
+          6 ->
+            code =
+              compositeDecoder.decodeNullableSerializableElement(
+                descriptor,
+                i,
+                CodeableConceptSerializer,
+                null,
+              )
+          CompositeDecoder.DECODE_DONE -> break
+          else -> unknownIndex(descriptor, i)
+        }
+      } catch (e: Exception) {
+        throw withPath(e, descriptor, i)
       }
     }
     compositeDecoder.endStructure(descriptor)
     val event_ =
       List(maxSize(event, _event)) { index ->
-        entryRequired(
-          DateTime.of(at(event, index)?.let { FhirDateTime.fromString(it) }, at(_event, index)),
-          "Timing",
-          "event",
-        )
+        val eventEntry =
+          try {
+            at(event, index)?.let { FhirDateTime.fromString(it) }
+          } catch (e: Exception) {
+            throw withPath(e, "event", index)
+          }
+        entryRequired(DateTime.of(eventEntry, at(_event, index)), "Timing", "event", index)
       }
     return Timing(
       id = id,

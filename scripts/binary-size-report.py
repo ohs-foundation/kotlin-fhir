@@ -4,7 +4,7 @@
 Usage:
     python3 scripts/binary-size-report.py [--output binary-size.json] [--commit-sha SHA]
 
-Scans fhir-model-r4, fhir-model-r4b, fhir-model-r5 artifacts and emits a JSON
+Scans fhir-model, fhir-model-r4, fhir-model-r4b, fhir-model-r5 artifacts and emits a JSON
 file with build/toolchain metadata plus:
   - JVM JAR (.class) counts and sizes (per-category and totals)
   - Android D8 (debug) and R8 (shrunk release) DEX counts and sizes (when Android SDK is present)
@@ -29,9 +29,19 @@ import zipfile
 from pathlib import Path
 
 METADATA_KEY = "metadata"
-MODULES = ("fhir-model-r4", "fhir-model-r4b", "fhir-model-r5")
+MODULES = (
+    "fhir-model",
+    "fhir-model-r4",
+    "fhir-model-r4b",
+    "fhir-model-r5",
+)
 MODULE_PACKAGES = {
-    mod: f"dev.ohs.fhir.model.{mod.removeprefix('fhir-model-')}" for mod in MODULES
+    mod: (
+        "dev.ohs.fhir.model"
+        if mod == "fhir-model"
+        else f"dev.ohs.fhir.model.{mod.removeprefix('fhir-model-')}"
+    )
+    for mod in MODULES
 }
 
 ANDROID_MIN_API = "26"
@@ -407,6 +417,8 @@ def fmt_delta(current: int, baseline: int) -> str:
 
 
 def _short_name(mod: str) -> str:
+    if mod == "fhir-model":
+        return "Current"
     return mod.removeprefix("fhir-model-").upper()
 
 

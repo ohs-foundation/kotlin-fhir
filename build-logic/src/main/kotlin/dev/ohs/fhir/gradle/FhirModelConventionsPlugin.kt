@@ -30,11 +30,13 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 /**
- * Shared build convention for fhir-model-r4, fhir-model-r4b, and fhir-model-r5 modules.
+ * Shared build convention for the fhir-model, fhir-model-r4, fhir-model-r4b, and fhir-model-r5
+ * modules.
  *
  * Configures Kotlin Multiplatform targets, Android library, common dependencies, and Maven Central
  * publishing. Version-specific values (artifact ID, Android namespace, POM name, iOS framework
- * name) are derived from the Gradle module name (e.g. "fhir-model-r4" → "R4").
+ * name) are derived from the Gradle module name (e.g. "fhir-model-r4" → "R4"). The "fhir-model"
+ * module contains the current FHIR model, which has no FHIR version in its package name.
  */
 class FhirModelConventionsPlugin : Plugin<Project> {
   @OptIn(ExperimentalWasmDsl::class)
@@ -49,9 +51,12 @@ class FhirModelConventionsPlugin : Plugin<Project> {
       pluginManager.apply("com.vanniktech.maven.publish")
       pluginManager.apply("maven-publish")
 
-      // Derive FHIR version label from module name: "fhir-model-r4" → "R4"
-      val fhirVersionSuffix = name.substringAfter("fhir-model-")
-      val fhirVersionLabel = fhirVersionSuffix.uppercase()
+      // Derive optional FHIR version suffix from module name:
+      // - "fhir-model" -> null (current FHIR model, no FHIR version in the package name)
+      // - "fhir-model-r4" -> "r4" ("R4")
+      val fhirVersionSuffix =
+        name.substringAfter("fhir-model-", missingDelimiterValue = "").ifEmpty { null }
+      val fhirVersionLabel = fhirVersionSuffix?.uppercase()
 
       // Access version catalog
       val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
@@ -99,7 +104,12 @@ class FhirModelConventionsPlugin : Plugin<Project> {
         // accessor, so use the documented targets.withType(...) approach.
         targets.withType(KotlinMultiplatformAndroidLibraryTarget::class.java).configureEach {
           android ->
-          android.namespace = "dev.ohs.fhir.model.$fhirVersionSuffix"
+          android.namespace =
+            if (fhirVersionSuffix != null) {
+              "dev.ohs.fhir.model.$fhirVersionSuffix"
+            } else {
+              "dev.ohs.fhir.model"
+            }
           android.compileSdk = compileSdk
           android.minSdk = minSdk
           // jvmTarget conventions to the Java toolchain (21); pin it so the published bytecode
@@ -131,9 +141,15 @@ class FhirModelConventionsPlugin : Plugin<Project> {
         signAllPublications()
         coordinates(mavenGroupId, project.name, mavenVersion)
         pom { pom ->
-          pom.name.set("Kotlin FHIR $fhirVersionLabel")
+          pom.name.set(
+            if (fhirVersionLabel != null) "Kotlin FHIR $fhirVersionLabel" else "Kotlin FHIR"
+          )
           pom.description.set(
-            "A Kotlin Multiplatform library for the FHIR $fhirVersionLabel data model"
+            if (fhirVersionLabel != null) {
+              "A Kotlin Multiplatform library for the FHIR $fhirVersionLabel data model"
+            } else {
+              "A Kotlin Multiplatform library for the latest FHIR data model (currently FHIR R6 6.0.0-snapshot1)"
+            }
           )
           pom.inceptionYear.set("2025")
           pom.url.set("https://github.com/ohs-foundation/kotlin-fhir")

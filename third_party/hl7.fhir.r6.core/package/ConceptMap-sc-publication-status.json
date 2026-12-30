@@ -1,0 +1,64 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "sc-publication-status",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap sc-publication-status</b></p><a name=\"sc-publication-status\"> </a><a name=\"hcsc-publication-status\"> </a><p>Mapping from <a href=\"valueset-publication-status.html\">PublicationStatus</a> to <a href=\"valueset-resource-status.html\">Canonical Status Codes for FHIR Resources</a></p><br/><p>Mapping from <a href=\"codesystem-publication-status.html\">PublicationStatus</a> to <a href=\"codesystem-resource-status.html\">Canonical Status Codes for FHIR Resources</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>draft</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>draft</td></tr><tr><td>active</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>active</td></tr><tr><td>retired</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>inactive</td></tr><tr><td>unknown</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>unknown</td></tr></table></div>"
+  },
+  "url" : "http://hl7.org/fhir/ConceptMap/sc-publication-status",
+  "version" : "6.0.0-snapshot1",
+  "name" : "PublicationStatusCanonicalMap",
+  "title" : "Canonical Mapping for \"PublicationStatus\"",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-09-10T16:50:24+10:00",
+  "publisher" : "HL7 International / FHIR Infrastructure",
+  "contact" : [{
+    "telecom" : [{
+      "system" : "url",
+      "value" : "http://www.hl7.org/Special/committees/fiwg"
+    }]
+  }],
+  "description" : "Canonical Mapping for \"The lifecycle status of an artifact.\"",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "http://unstats.un.org/unsd/methods/m49/m49.htm",
+      "code" : "001",
+      "display" : "World"
+    }]
+  }],
+  "sourceScopeCanonical" : "http://hl7.org/fhir/ValueSet/publication-status",
+  "targetScopeCanonical" : "http://hl7.org/fhir/ValueSet/resource-status",
+  "group" : [{
+    "source" : "http://hl7.org/fhir/publication-status",
+    "target" : "http://hl7.org/fhir/resource-status",
+    "element" : [{
+      "code" : "draft",
+      "target" : [{
+        "code" : "draft",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "active",
+      "target" : [{
+        "code" : "active",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "retired",
+      "target" : [{
+        "code" : "inactive",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "unknown",
+      "target" : [{
+        "code" : "unknown",
+        "relationship" : "equivalent"
+      }]
+    }]
+  }]
+}

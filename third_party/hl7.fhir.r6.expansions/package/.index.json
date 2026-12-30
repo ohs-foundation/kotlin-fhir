@@ -1,0 +1,5274 @@
+{
+  "index-version" : 2,
+  "files" : [{
+    "filename" : "ValueSet-medicationdispense-performer-function.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationdispense-performer-function",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationdispense-performer-function",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-definition-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "definition-resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/definition-resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-bmi.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-bmi",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-bmi",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-imagingstudy-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "imagingstudy-status",
+    "url" : "http://hl7.org/fhir/ValueSet/imagingstudy-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measurement-property.json",
+    "resourceType" : "ValueSet",
+    "id" : "measurement-property",
+    "url" : "http://hl7.org/fhir/ValueSet/measurement-property",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-status",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-reason-code-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-reason-code-example",
+    "url" : "http://hl7.org/fhir/ValueSet/action-reason-code-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-interpretation.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-interpretation",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-interpretation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-payment-adjustment-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "payment-adjustment-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/payment-adjustment-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-imagingselection-3dgraphictype.json",
+    "resourceType" : "ValueSet",
+    "id" : "imagingselection-3dgraphictype",
+    "url" : "http://hl7.org/fhir/ValueSet/imagingselection-3dgraphictype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-elementdefinition-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "elementdefinition-types",
+    "url" : "http://hl7.org/fhir/ValueSet/elementdefinition-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subscriber-relationship.json",
+    "resourceType" : "ValueSet",
+    "id" : "subscriber-relationship",
+    "url" : "http://hl7.org/fhir/ValueSet/subscriber-relationship",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-task-performer-function-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "task-performer-function-code",
+    "url" : "http://hl7.org/fhir/ValueSet/task-performer-function-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-search-processingmode.json",
+    "resourceType" : "ValueSet",
+    "id" : "search-processingmode",
+    "url" : "http://hl7.org/fhir/ValueSet/search-processingmode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-consent-category-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "consent-category-example",
+    "url" : "http://hl7.org/fhir/ValueSet/consent-category-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationrequest-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationrequest-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationrequest-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-explanationofbenefit-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "explanationofbenefit-status",
+    "url" : "http://hl7.org/fhir/ValueSet/explanationofbenefit-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-extension-context-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "extension-context-type",
+    "url" : "http://hl7.org/fhir/ValueSet/extension-context-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-consent-policy.json",
+    "resourceType" : "ValueSet",
+    "id" : "consent-policy",
+    "url" : "http://hl7.org/fhir/ValueSet/consent-policy",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-nucleotide-terminus.json",
+    "resourceType" : "ValueSet",
+    "id" : "nucleotide-terminus",
+    "url" : "http://hl7.org/fhir/ValueSet/nucleotide-terminus",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-bodylength.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-bodylength",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-bodylength",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-clinical-use-definition-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "clinical-use-definition-type",
+    "url" : "http://hl7.org/fhir/ValueSet/clinical-use-definition-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-payment-issuertype.json",
+    "resourceType" : "ValueSet",
+    "id" : "payment-issuertype",
+    "url" : "http://hl7.org/fhir/ValueSet/payment-issuertype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-version-independent-all-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "version-independent-all-resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/version-independent-all-resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-requirement-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "requirement-category",
+    "url" : "http://hl7.org/fhir/ValueSet/requirement-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-age-units.json",
+    "resourceType" : "ValueSet",
+    "id" : "age-units",
+    "url" : "http://hl7.org/fhir/ValueSet/age-units",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-narrative-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "narrative-status",
+    "url" : "http://hl7.org/fhir/ValueSet/narrative-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-iso3166-1-N.json",
+    "resourceType" : "ValueSet",
+    "id" : "iso3166-1-N",
+    "url" : "http://hl7.org/fhir/ValueSet/iso3166-1-N",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-clinical-use-definition-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "clinical-use-definition-category",
+    "url" : "http://hl7.org/fhir/ValueSet/clinical-use-definition-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-target-organism.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-target-organism",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-target-organism",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-device-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "device-status",
+    "url" : "http://hl7.org/fhir/ValueSet/device-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subscription-channel-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "subscription-channel-type",
+    "url" : "http://hl7.org/fhir/ValueSet/subscription-channel-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-goal-description.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-description",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-description",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-discriminator-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "discriminator-type",
+    "url" : "http://hl7.org/fhir/ValueSet/discriminator-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-diet.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-diet",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-diet",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-metric-operational-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "metric-operational-status",
+    "url" : "http://hl7.org/fhir/ValueSet/metric-operational-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-protective-factor.json",
+    "resourceType" : "ValueSet",
+    "id" : "protective-factor",
+    "url" : "http://hl7.org/fhir/ValueSet/protective-factor",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-audit-event-type-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "audit-event-type-example",
+    "url" : "http://hl7.org/fhir/ValueSet/audit-event-type-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-operation-parameter-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "operation-parameter-use",
+    "url" : "http://hl7.org/fhir/ValueSet/operation-parameter-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-written-languages.json",
+    "resourceType" : "ValueSet",
+    "id" : "written-languages",
+    "url" : "http://hl7.org/fhir/ValueSet/written-languages",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-use-context.json",
+    "resourceType" : "ValueSet",
+    "id" : "use-context",
+    "url" : "http://hl7.org/fhir/ValueSet/use-context",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-combined-dose-form.json",
+    "resourceType" : "ValueSet",
+    "id" : "combined-dose-form",
+    "url" : "http://hl7.org/fhir/ValueSet/combined-dose-form",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-research-study-focus-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "research-study-focus-type",
+    "url" : "http://hl7.org/fhir/ValueSet/research-study-focus-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-fundsreserve.json",
+    "resourceType" : "ValueSet",
+    "id" : "fundsreserve",
+    "url" : "http://hl7.org/fhir/ValueSet/fundsreserve",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subscriptiontopic-cr-behavior.json",
+    "resourceType" : "ValueSet",
+    "id" : "subscriptiontopic-cr-behavior",
+    "url" : "http://hl7.org/fhir/ValueSet/subscriptiontopic-cr-behavior",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-allerg-intol-substance-exp-risk.json",
+    "resourceType" : "ValueSet",
+    "id" : "allerg-intol-substance-exp-risk",
+    "url" : "http://hl7.org/fhir/ValueSet/allerg-intol-substance-exp-risk",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-bodystructure-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "bodystructure-code",
+    "url" : "http://hl7.org/fhir/ValueSet/bodystructure-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-reject-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-reject-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-reject-reason",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-action-applicability-behavior.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-applicability-behavior",
+    "url" : "http://hl7.org/fhir/ValueSet/action-applicability-behavior",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measure-supplemental-data-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "measure-supplemental-data-example",
+    "url" : "http://hl7.org/fhir/ValueSet/measure-supplemental-data-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-measurement.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-measurement",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-measurement",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subscription-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "subscription-status",
+    "url" : "http://hl7.org/fhir/ValueSet/subscription-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-binding-strength.json",
+    "resourceType" : "ValueSet",
+    "id" : "binding-strength",
+    "url" : "http://hl7.org/fhir/ValueSet/binding-strength",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-bundle-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "bundle-type",
+    "url" : "http://hl7.org/fhir/ValueSet/bundle-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-consent-action.json",
+    "resourceType" : "ValueSet",
+    "id" : "consent-action",
+    "url" : "http://hl7.org/fhir/ValueSet/consent-action",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-type-characteristics-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "type-characteristics-code",
+    "url" : "http://hl7.org/fhir/ValueSet/type-characteristics-code",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-observation-referencerange-normalvalue.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-referencerange-normalvalue",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-referencerange-normalvalue",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-product-characteristic-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "product-characteristic-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/product-characteristic-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-barrier.json",
+    "resourceType" : "ValueSet",
+    "id" : "barrier",
+    "url" : "http://hl7.org/fhir/ValueSet/barrier",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-obligation.json",
+    "resourceType" : "ValueSet",
+    "id" : "obligation",
+    "url" : "http://hl7.org/fhir/ValueSet/obligation",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-care-team-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "care-team-category",
+    "url" : "http://hl7.org/fhir/ValueSet/care-team-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-discharge-disposition.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-discharge-disposition",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-discharge-disposition",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ex-procedure-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "ex-procedure-type",
+    "url" : "http://hl7.org/fhir/ValueSet/ex-procedure-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-usage-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-usage-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-usage-mode",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-eligibility.json",
+    "resourceType" : "ValueSet",
+    "id" : "eligibility",
+    "url" : "http://hl7.org/fhir/ValueSet/eligibility",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-document-reference-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "document-reference-status",
+    "url" : "http://hl7.org/fhir/ValueSet/document-reference-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-udi-entry-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "udi-entry-type",
+    "url" : "http://hl7.org/fhir/ValueSet/udi-entry-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-referencerange-appliesto.json",
+    "resourceType" : "ValueSet",
+    "id" : "referencerange-appliesto",
+    "url" : "http://hl7.org/fhir/ValueSet/referencerange-appliesto",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-units.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-units",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-units",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-all-distance-units.json",
+    "resourceType" : "ValueSet",
+    "id" : "all-distance-units",
+    "url" : "http://hl7.org/fhir/ValueSet/all-distance-units",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-immunization-site.json",
+    "resourceType" : "ValueSet",
+    "id" : "immunization-site",
+    "url" : "http://hl7.org/fhir/ValueSet/immunization-site",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-research-study-party-organization-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "research-study-party-organization-type",
+    "url" : "http://hl7.org/fhir/ValueSet/research-study-party-organization-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-contributing-factor.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-contributing-factor",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-contributing-factor",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-week-of-month.json",
+    "resourceType" : "ValueSet",
+    "id" : "week-of-month",
+    "url" : "http://hl7.org/fhir/ValueSet/week-of-month",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-payment-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "payment-status",
+    "url" : "http://hl7.org/fhir/ValueSet/payment-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-namingsystem-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "namingsystem-type",
+    "url" : "http://hl7.org/fhir/ValueSet/namingsystem-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-body-site.json",
+    "resourceType" : "ValueSet",
+    "id" : "body-site",
+    "url" : "http://hl7.org/fhir/ValueSet/body-site",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-name-part-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-name-part-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-name-part-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-operation-parameter-scope.json",
+    "resourceType" : "ValueSet",
+    "id" : "operation-parameter-scope",
+    "url" : "http://hl7.org/fhir/ValueSet/operation-parameter-scope",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-name-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "name-use",
+    "url" : "http://hl7.org/fhir/ValueSet/name-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-relationship-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-relationship-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-relationship-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-form-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-form-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-form-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-polymer-starting-material-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "polymer-starting-material-category",
+    "url" : "http://hl7.org/fhir/ValueSet/polymer-starting-material-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-vision-product.json",
+    "resourceType" : "ValueSet",
+    "id" : "vision-product",
+    "url" : "http://hl7.org/fhir/ValueSet/vision-product",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-device-property-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "device-property-type",
+    "url" : "http://hl7.org/fhir/ValueSet/device-property-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-list-example-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "list-example-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/list-example-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-list-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "list-status",
+    "url" : "http://hl7.org/fhir/ValueSet/list-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-search-modifier-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "search-modifier-code",
+    "url" : "http://hl7.org/fhir/ValueSet/search-modifier-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-bodystructure-relative-location.json",
+    "resourceType" : "ValueSet",
+    "id" : "bodystructure-relative-location",
+    "url" : "http://hl7.org/fhir/ValueSet/bodystructure-relative-location",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-special-measures.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-special-measures",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-special-measures",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-evidence-variable-event.json",
+    "resourceType" : "ValueSet",
+    "id" : "evidence-variable-event",
+    "url" : "http://hl7.org/fhir/ValueSet/evidence-variable-event",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-course.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-course",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-course",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-interactant.json",
+    "resourceType" : "ValueSet",
+    "id" : "interactant",
+    "url" : "http://hl7.org/fhir/ValueSet/interactant",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-request-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "request-resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/request-resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-definition-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "definition-use",
+    "url" : "http://hl7.org/fhir/ValueSet/definition-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-systolicbp.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-systolicbp",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-systolicbp",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-icd-10.json",
+    "resourceType" : "ValueSet",
+    "id" : "icd-10",
+    "url" : "http://hl7.org/fhir/ValueSet/icd-10",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-response-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "response-code",
+    "url" : "http://hl7.org/fhir/ValueSet/response-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-signature-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "signature-type",
+    "url" : "http://hl7.org/fhir/ValueSet/signature-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-service-referral-method.json",
+    "resourceType" : "ValueSet",
+    "id" : "service-referral-method",
+    "url" : "http://hl7.org/fhir/ValueSet/service-referral-method",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-warning-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "warning-type",
+    "url" : "http://hl7.org/fhir/ValueSet/warning-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-detectedissue-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "detectedissue-status",
+    "url" : "http://hl7.org/fhir/ValueSet/detectedissue-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-filter-operator.json",
+    "resourceType" : "ValueSet",
+    "id" : "filter-operator",
+    "url" : "http://hl7.org/fhir/ValueSet/filter-operator",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-reason-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-reason-use",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-reason-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-procedure-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "procedure-category",
+    "url" : "http://hl7.org/fhir/ValueSet/procedure-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-nutrition-product-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "nutrition-product-category",
+    "url" : "http://hl7.org/fhir/ValueSet/nutrition-product-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-conditional-delete-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "conditional-delete-status",
+    "url" : "http://hl7.org/fhir/ValueSet/conditional-delete-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-polymer-monomer-ratio-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "polymer-monomer-ratio-type",
+    "url" : "http://hl7.org/fhir/ValueSet/polymer-monomer-ratio-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-consent-provision-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "consent-provision-type",
+    "url" : "http://hl7.org/fhir/ValueSet/consent-provision-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-characteristic-offset.json",
+    "resourceType" : "ValueSet",
+    "id" : "characteristic-offset",
+    "url" : "http://hl7.org/fhir/ValueSet/characteristic-offset",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-example-intensional.json",
+    "resourceType" : "ValueSet",
+    "id" : "example-intensional",
+    "url" : "http://hl7.org/fhir/ValueSet/example-intensional",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-parent-relationship-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "parent-relationship-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/parent-relationship-codes",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-substance-stereochemistry.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-stereochemistry",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-stereochemistry",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-evidence-variable-classifier-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "evidence-variable-classifier-example",
+    "url" : "http://hl7.org/fhir/ValueSet/evidence-variable-classifier-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-patient-unknownIdentity.json",
+    "resourceType" : "ValueSet",
+    "id" : "patient-unknownIdentity",
+    "url" : "http://hl7.org/fhir/ValueSet/patient-unknownIdentity",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-substance-representation-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-representation-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-representation-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-gene-sequence-origin.json",
+    "resourceType" : "ValueSet",
+    "id" : "gene-sequence-origin",
+    "url" : "http://hl7.org/fhir/ValueSet/gene-sequence-origin",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-doc-typecodes.json",
+    "resourceType" : "ValueSet",
+    "id" : "doc-typecodes",
+    "url" : "http://hl7.org/fhir/ValueSet/doc-typecodes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-undesirable-effect-frequency.json",
+    "resourceType" : "ValueSet",
+    "id" : "undesirable-effect-frequency",
+    "url" : "http://hl7.org/fhir/ValueSet/undesirable-effect-frequency",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-containerdevice-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "containerdevice-code",
+    "url" : "http://hl7.org/fhir/ValueSet/containerdevice-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-deviceassociation-relationship.json",
+    "resourceType" : "ValueSet",
+    "id" : "deviceassociation-relationship",
+    "url" : "http://hl7.org/fhir/ValueSet/deviceassociation-relationship",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-http-verb.json",
+    "resourceType" : "ValueSet",
+    "id" : "http-verb",
+    "url" : "http://hl7.org/fhir/ValueSet/http-verb",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-combined.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-combined",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-combined",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ex-program-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "ex-program-code",
+    "url" : "http://hl7.org/fhir/ValueSet/ex-program-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-reaction-event-certainty.json",
+    "resourceType" : "ValueSet",
+    "id" : "reaction-event-certainty",
+    "url" : "http://hl7.org/fhir/ValueSet/reaction-event-certainty",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-medication-characteristic-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-characteristic-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-characteristic-type",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-security-role-type-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "security-role-type-example",
+    "url" : "http://hl7.org/fhir/ValueSet/security-role-type-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-additive-substance.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-additive-substance",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-additive-substance",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-c80-practice-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "c80-practice-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/c80-practice-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-rejection-criteria.json",
+    "resourceType" : "ValueSet",
+    "id" : "rejection-criteria",
+    "url" : "http://hl7.org/fhir/ValueSet/rejection-criteria",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-cdshooks-indicator.json",
+    "resourceType" : "ValueSet",
+    "id" : "cdshooks-indicator",
+    "url" : "http://hl7.org/fhir/ValueSet/cdshooks-indicator",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-slotstatus.json",
+    "resourceType" : "ValueSet",
+    "id" : "slotstatus",
+    "url" : "http://hl7.org/fhir/ValueSet/slotstatus",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-address-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "address-use",
+    "url" : "http://hl7.org/fhir/ValueSet/address-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-product-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "product-category",
+    "url" : "http://hl7.org/fhir/ValueSet/product-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-quantity-comparator.json",
+    "resourceType" : "ValueSet",
+    "id" : "quantity-comparator",
+    "url" : "http://hl7.org/fhir/ValueSet/quantity-comparator",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-time-duration-units.json",
+    "resourceType" : "ValueSet",
+    "id" : "time-duration-units",
+    "url" : "http://hl7.org/fhir/ValueSet/time-duration-units",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-condition-ver-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-ver-status",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-ver-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-version-algorithm.json",
+    "resourceType" : "ValueSet",
+    "id" : "version-algorithm",
+    "url" : "http://hl7.org/fhir/ValueSet/version-algorithm",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-conformance-expectation.json",
+    "resourceType" : "ValueSet",
+    "id" : "conformance-expectation",
+    "url" : "http://hl7.org/fhir/ValueSet/conformance-expectation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-definition-method.json",
+    "resourceType" : "ValueSet",
+    "id" : "definition-method",
+    "url" : "http://hl7.org/fhir/ValueSet/definition-method",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-bodystructure-laterality.json",
+    "resourceType" : "ValueSet",
+    "id" : "bodystructure-laterality",
+    "url" : "http://hl7.org/fhir/ValueSet/bodystructure-laterality",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-service-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "service-type",
+    "url" : "http://hl7.org/fhir/ValueSet/service-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-data-absent-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "data-absent-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/data-absent-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-list-item-flag.json",
+    "resourceType" : "ValueSet",
+    "id" : "list-item-flag",
+    "url" : "http://hl7.org/fhir/ValueSet/list-item-flag",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-benefit-network.json",
+    "resourceType" : "ValueSet",
+    "id" : "benefit-network",
+    "url" : "http://hl7.org/fhir/ValueSet/benefit-network",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-resource-security-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "resource-security-category",
+    "url" : "http://hl7.org/fhir/ValueSet/resource-security-category",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-virtual-service-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "virtual-service-type",
+    "url" : "http://hl7.org/fhir/ValueSet/virtual-service-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-search-modifier-all-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "search-modifier-all-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/search-modifier-all-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-event-timing.json",
+    "resourceType" : "ValueSet",
+    "id" : "event-timing",
+    "url" : "http://hl7.org/fhir/ValueSet/event-timing",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-businessstatus-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-businessstatus-type",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-businessstatus-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-bp.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-bp",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-bp",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-triggeredbytype.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-triggeredbytype",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-triggeredbytype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-fm-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "fm-status",
+    "url" : "http://hl7.org/fhir/ValueSet/fm-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-flag-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "flag-status",
+    "url" : "http://hl7.org/fhir/ValueSet/flag-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-reason-medication-not-given-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "reason-medication-not-given-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/reason-medication-not-given-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-food-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "food-type",
+    "url" : "http://hl7.org/fhir/ValueSet/food-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-code",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-group-membership-basis.json",
+    "resourceType" : "ValueSet",
+    "id" : "group-membership-basis",
+    "url" : "http://hl7.org/fhir/ValueSet/group-membership-basis",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-disabled-display.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-disabled-display",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-disabled-display",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-product-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "product-status",
+    "url" : "http://hl7.org/fhir/ValueSet/product-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-seriousness.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-seriousness",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-seriousness",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-program.json",
+    "resourceType" : "ValueSet",
+    "id" : "program",
+    "url" : "http://hl7.org/fhir/ValueSet/program",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-units-of-time.json",
+    "resourceType" : "ValueSet",
+    "id" : "units-of-time",
+    "url" : "http://hl7.org/fhir/ValueSet/units-of-time",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-task-inputoutput-parameter-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "task-inputoutput-parameter-type",
+    "url" : "http://hl7.org/fhir/ValueSet/task-inputoutput-parameter-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-extended-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "extended-resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/extended-resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-conceptmap-unmapped-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "conceptmap-unmapped-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/conceptmap-unmapped-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-request-orderdetail-parameter-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "request-orderdetail-parameter-code",
+    "url" : "http://hl7.org/fhir/ValueSet/request-orderdetail-parameter-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-target-species.json",
+    "resourceType" : "ValueSet",
+    "id" : "target-species",
+    "url" : "http://hl7.org/fhir/ValueSet/target-species",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-concept-map-relationship.json",
+    "resourceType" : "ValueSet",
+    "id" : "concept-map-relationship",
+    "url" : "http://hl7.org/fhir/ValueSet/concept-map-relationship",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-consent-verification.json",
+    "resourceType" : "ValueSet",
+    "id" : "consent-verification",
+    "url" : "http://hl7.org/fhir/ValueSet/consent-verification",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-diastolicbp.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-diastolicbp",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-diastolicbp",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-collection-priority.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-collection-priority",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-collection-priority",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-vision-base-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "vision-base-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/vision-base-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-task-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "task-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/task-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-yesnodontknow.json",
+    "resourceType" : "ValueSet",
+    "id" : "yesnodontknow",
+    "url" : "http://hl7.org/fhir/ValueSet/yesnodontknow",
+    "version" : "5.0.0"
+  },
+  {
+    "filename" : "ValueSet-artifactassessment-disposition.json",
+    "resourceType" : "ValueSet",
+    "id" : "artifactassessment-disposition",
+    "url" : "http://hl7.org/fhir/ValueSet/artifactassessment-disposition",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ex-diagnosis-on-admission.json",
+    "resourceType" : "ValueSet",
+    "id" : "ex-diagnosis-on-admission",
+    "url" : "http://hl7.org/fhir/ValueSet/ex-diagnosis-on-admission",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-endpoint-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "endpoint-status",
+    "url" : "http://hl7.org/fhir/ValueSet/endpoint-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-predecessor.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-predecessor",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-predecessor",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/status-reason",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-common-tags.json",
+    "resourceType" : "ValueSet",
+    "id" : "common-tags",
+    "url" : "http://hl7.org/fhir/ValueSet/common-tags",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-task-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "task-status",
+    "url" : "http://hl7.org/fhir/ValueSet/task-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ex-diagnosistype.json",
+    "resourceType" : "ValueSet",
+    "id" : "ex-diagnosistype",
+    "url" : "http://hl7.org/fhir/ValueSet/ex-diagnosistype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-reference-handling-policy.json",
+    "resourceType" : "ValueSet",
+    "id" : "reference-handling-policy",
+    "url" : "http://hl7.org/fhir/ValueSet/reference-handling-policy",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-devicedefinition-warnings-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "devicedefinition-warnings-example",
+    "url" : "http://hl7.org/fhir/ValueSet/devicedefinition-warnings-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-message-reason-encounter.json",
+    "resourceType" : "ValueSet",
+    "id" : "message-reason-encounter",
+    "url" : "http://hl7.org/fhir/ValueSet/message-reason-encounter",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-consent-data-meaning.json",
+    "resourceType" : "ValueSet",
+    "id" : "consent-data-meaning",
+    "url" : "http://hl7.org/fhir/ValueSet/consent-data-meaning",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-administration-method-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "administration-method-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/administration-method-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-additional-binding-purpose.json",
+    "resourceType" : "ValueSet",
+    "id" : "additional-binding-purpose",
+    "url" : "http://hl7.org/fhir/ValueSet/additional-binding-purpose",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-identifier-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "identifier-type",
+    "url" : "http://hl7.org/fhir/ValueSet/identifier-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-code",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-administrable-dose-form.json",
+    "resourceType" : "ValueSet",
+    "id" : "administrable-dose-form",
+    "url" : "http://hl7.org/fhir/ValueSet/administrable-dose-form",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-oligo-nucleotide-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "oligo-nucleotide-type",
+    "url" : "http://hl7.org/fhir/ValueSet/oligo-nucleotide-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-immunization-vaccine-funding-program.json",
+    "resourceType" : "ValueSet",
+    "id" : "immunization-vaccine-funding-program",
+    "url" : "http://hl7.org/fhir/ValueSet/immunization-vaccine-funding-program",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-structure-laterality-vs.json",
+    "resourceType" : "ValueSet",
+    "id" : "structure-laterality-vs",
+    "url" : "http://hl7.org/fhir/ValueSet/structure-laterality-vs",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-coverage-financial-exception.json",
+    "resourceType" : "ValueSet",
+    "id" : "coverage-financial-exception",
+    "url" : "http://hl7.org/fhir/ValueSet/coverage-financial-exception",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-communication-topic.json",
+    "resourceType" : "ValueSet",
+    "id" : "communication-topic",
+    "url" : "http://hl7.org/fhir/ValueSet/communication-topic",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-device-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "device-type",
+    "url" : "http://hl7.org/fhir/ValueSet/device-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-episodeofcare-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "episodeofcare-type",
+    "url" : "http://hl7.org/fhir/ValueSet/episodeofcare-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-approach-site-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "approach-site-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/approach-site-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-search-entry-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "search-entry-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/search-entry-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-cardinality-behavior.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-cardinality-behavior",
+    "url" : "http://hl7.org/fhir/ValueSet/action-cardinality-behavior",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-search-param-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "search-param-type",
+    "url" : "http://hl7.org/fhir/ValueSet/search-param-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-comparison-operation.json",
+    "resourceType" : "ValueSet",
+    "id" : "comparison-operation",
+    "url" : "http://hl7.org/fhir/ValueSet/comparison-operation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-admin-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-admin-category",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-admin-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-flag-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "flag-code",
+    "url" : "http://hl7.org/fhir/ValueSet/flag-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-eligibilityresponse-purpose.json",
+    "resourceType" : "ValueSet",
+    "id" : "eligibilityresponse-purpose",
+    "url" : "http://hl7.org/fhir/ValueSet/eligibilityresponse-purpose",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-codes-observationorboth.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-codes-observationorboth",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-codes-observationorboth",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-research-study-classifiers.json",
+    "resourceType" : "ValueSet",
+    "id" : "research-study-classifiers",
+    "url" : "http://hl7.org/fhir/ValueSet/research-study-classifiers",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-security-label-event-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "security-label-event-example",
+    "url" : "http://hl7.org/fhir/ValueSet/security-label-event-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-item-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "item-type",
+    "url" : "http://hl7.org/fhir/ValueSet/item-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-select-by-map-filter.json",
+    "resourceType" : "ValueSet",
+    "id" : "select-by-map-filter",
+    "url" : "http://hl7.org/fhir/ValueSet/select-by-map-filter",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-type",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-deviceassociation-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "deviceassociation-status",
+    "url" : "http://hl7.org/fhir/ValueSet/deviceassociation-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-benefit-unit.json",
+    "resourceType" : "ValueSet",
+    "id" : "benefit-unit",
+    "url" : "http://hl7.org/fhir/ValueSet/benefit-unit",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-provenance-entity-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "provenance-entity-role",
+    "url" : "http://hl7.org/fhir/ValueSet/provenance-entity-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-source-material-genus.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-source-material-genus",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-source-material-genus",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-audit-event-outcome-detail-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "audit-event-outcome-detail-example",
+    "url" : "http://hl7.org/fhir/ValueSet/audit-event-outcome-detail-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-expression-language.json",
+    "resourceType" : "ValueSet",
+    "id" : "expression-language",
+    "url" : "http://hl7.org/fhir/ValueSet/expression-language",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-participant-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-participant-type",
+    "url" : "http://hl7.org/fhir/ValueSet/action-participant-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-contact-point-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "contact-point-use",
+    "url" : "http://hl7.org/fhir/ValueSet/contact-point-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-list-empty-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "list-empty-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/list-empty-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-reasonCancelled.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-reasonCancelled",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-reasonCancelled",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-flag-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "flag-category",
+    "url" : "http://hl7.org/fhir/ValueSet/flag-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-version-independent-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "version-independent-resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/version-independent-resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-procedure-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "procedure-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/procedure-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-additional-instruction-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "additional-instruction-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/additional-instruction-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-allergyintolerance-clinical.json",
+    "resourceType" : "ValueSet",
+    "id" : "allergyintolerance-clinical",
+    "url" : "http://hl7.org/fhir/ValueSet/allergyintolerance-clinical",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measure-report-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "measure-report-status",
+    "url" : "http://hl7.org/fhir/ValueSet/measure-report-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-devicedefinition-clinical-condition.json",
+    "resourceType" : "ValueSet",
+    "id" : "devicedefinition-clinical-condition",
+    "url" : "http://hl7.org/fhir/ValueSet/devicedefinition-clinical-condition",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-iana-link-relations.json",
+    "resourceType" : "ValueSet",
+    "id" : "iana-link-relations",
+    "url" : "http://hl7.org/fhir/ValueSet/iana-link-relations",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-stage-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-stage-type",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-stage-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-all-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "all-resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/all-resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-supplement-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "supplement-type",
+    "url" : "http://hl7.org/fhir/ValueSet/supplement-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-category",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-administrative-gender.json",
+    "resourceType" : "ValueSet",
+    "id" : "administrative-gender",
+    "url" : "http://hl7.org/fhir/ValueSet/administrative-gender",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-issue-severity.json",
+    "resourceType" : "ValueSet",
+    "id" : "issue-severity",
+    "url" : "http://hl7.org/fhir/ValueSet/issue-severity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-supporting-info.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-supporting-info",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-supporting-info",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-appointmentresponse-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "appointmentresponse-status",
+    "url" : "http://hl7.org/fhir/ValueSet/appointmentresponse-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-audit-event-action.json",
+    "resourceType" : "ValueSet",
+    "id" : "audit-event-action",
+    "url" : "http://hl7.org/fhir/ValueSet/audit-event-action",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-legal-status-of-supply.json",
+    "resourceType" : "ValueSet",
+    "id" : "legal-status-of-supply",
+    "url" : "http://hl7.org/fhir/ValueSet/legal-status-of-supply",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-participation-role-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "participation-role-type",
+    "url" : "http://hl7.org/fhir/ValueSet/participation-role-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-participant-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-participant-type",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-participant-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-bmi.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-bmi",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-bmi",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-blinded-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "blinded-role",
+    "url" : "http://hl7.org/fhir/ValueSet/blinded-role",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-substance-form.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-form",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-form",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-package-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-package-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-package-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-conceptmap-attribute-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "conceptmap-attribute-type",
+    "url" : "http://hl7.org/fhir/ValueSet/conceptmap-attribute-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ingredient-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "ingredient-role",
+    "url" : "http://hl7.org/fhir/ValueSet/ingredient-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-issue-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "issue-type",
+    "url" : "http://hl7.org/fhir/ValueSet/issue-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationrequest-course-of-therapy.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationrequest-course-of-therapy",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationrequest-course-of-therapy",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-capability-format-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "capability-format-type",
+    "url" : "http://hl7.org/fhir/ValueSet/capability-format-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-interaction-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "interaction-type",
+    "url" : "http://hl7.org/fhir/ValueSet/interaction-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-immunization-target-disease.json",
+    "resourceType" : "ValueSet",
+    "id" : "immunization-target-disease",
+    "url" : "http://hl7.org/fhir/ValueSet/immunization-target-disease",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-consent-state-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "consent-state-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/consent-state-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-category",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-headcircum.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-headcircum",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-headcircum",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-polymer-class.json",
+    "resourceType" : "ValueSet",
+    "id" : "polymer-class",
+    "url" : "http://hl7.org/fhir/ValueSet/polymer-class",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-clinical-findings.json",
+    "resourceType" : "ValueSet",
+    "id" : "clinical-findings",
+    "url" : "http://hl7.org/fhir/ValueSet/clinical-findings",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-collection.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-collection",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-collection",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-trigger-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "trigger-type",
+    "url" : "http://hl7.org/fhir/ValueSet/trigger-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-language-preference-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "language-preference-type",
+    "url" : "http://hl7.org/fhir/ValueSet/language-preference-type",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-derivationType.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-derivationType",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-derivationType",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-bodystructure-origin.json",
+    "resourceType" : "ValueSet",
+    "id" : "bodystructure-origin",
+    "url" : "http://hl7.org/fhir/ValueSet/bodystructure-origin",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-document-related-artifact-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "document-related-artifact-type",
+    "url" : "http://hl7.org/fhir/ValueSet/document-related-artifact-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-admin-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-admin-status",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-admin-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-sibling-relationship-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "sibling-relationship-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/sibling-relationship-codes",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-actordefinition-actor-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "actordefinition-actor-code",
+    "url" : "http://hl7.org/fhir/ValueSet/actordefinition-actor-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-nutritionintake-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "nutritionintake-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/nutritionintake-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-series-performer-function.json",
+    "resourceType" : "ValueSet",
+    "id" : "series-performer-function",
+    "url" : "http://hl7.org/fhir/ValueSet/series-performer-function",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ex-benefitcategory.json",
+    "resourceType" : "ValueSet",
+    "id" : "ex-benefitcategory",
+    "url" : "http://hl7.org/fhir/ValueSet/ex-benefitcategory",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-bodyheight.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-bodyheight",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-bodyheight",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-risk-assessment-outcome-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "risk-assessment-outcome-example",
+    "url" : "http://hl7.org/fhir/ValueSet/risk-assessment-outcome-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-country.json",
+    "resourceType" : "ValueSet",
+    "id" : "country",
+    "url" : "http://hl7.org/fhir/ValueSet/country",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-choice-list-orientation.json",
+    "resourceType" : "ValueSet",
+    "id" : "choice-list-orientation",
+    "url" : "http://hl7.org/fhir/ValueSet/choice-list-orientation",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-catalog-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "catalog-type",
+    "url" : "http://hl7.org/fhir/ValueSet/catalog-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-spdx-license.json",
+    "resourceType" : "ValueSet",
+    "id" : "spdx-license",
+    "url" : "http://hl7.org/fhir/ValueSet/spdx-license",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-devicealert-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "devicealert-status",
+    "url" : "http://hl7.org/fhir/ValueSet/devicealert-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-decision-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-decision-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-decision-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measurereport-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "measurereport-category",
+    "url" : "http://hl7.org/fhir/ValueSet/measurereport-category",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-price-component-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "price-component-type",
+    "url" : "http://hl7.org/fhir/ValueSet/price-component-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-location-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-location-status",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-location-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-location-characteristic.json",
+    "resourceType" : "ValueSet",
+    "id" : "location-characteristic",
+    "url" : "http://hl7.org/fhir/ValueSet/location-characteristic",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-status",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-coverage-class.json",
+    "resourceType" : "ValueSet",
+    "id" : "coverage-class",
+    "url" : "http://hl7.org/fhir/ValueSet/coverage-class",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-relatedperson-relationshiptype.json",
+    "resourceType" : "ValueSet",
+    "id" : "relatedperson-relationshiptype",
+    "url" : "http://hl7.org/fhir/ValueSet/relatedperson-relationshiptype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-name-v3-representation.json",
+    "resourceType" : "ValueSet",
+    "id" : "name-v3-representation",
+    "url" : "http://hl7.org/fhir/ValueSet/name-v3-representation",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-substance-source-material-part.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-source-material-part",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-source-material-part",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-statement-medication-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-statement-medication-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-statement-medication-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-therapy.json",
+    "resourceType" : "ValueSet",
+    "id" : "therapy",
+    "url" : "http://hl7.org/fhir/ValueSet/therapy",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-relationship.json",
+    "resourceType" : "ValueSet",
+    "id" : "relationship",
+    "url" : "http://hl7.org/fhir/ValueSet/relationship",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-evidence-variable-definition-modifier-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "evidence-variable-definition-modifier-code",
+    "url" : "http://hl7.org/fhir/ValueSet/evidence-variable-definition-modifier-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-mitigating-action.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-mitigating-action",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-mitigating-action",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-risk-assessment-type-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "risk-assessment-type-example",
+    "url" : "http://hl7.org/fhir/ValueSet/risk-assessment-type-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subscription-notification-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "subscription-notification-type",
+    "url" : "http://hl7.org/fhir/ValueSet/subscription-notification-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-questions.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-questions",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-questions",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-imagingselection-2dgraphictype.json",
+    "resourceType" : "ValueSet",
+    "id" : "imagingselection-2dgraphictype",
+    "url" : "http://hl7.org/fhir/ValueSet/imagingselection-2dgraphictype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-list-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "list-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/list-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-link-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-link-type",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-link-type",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-action-code-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-code-example",
+    "url" : "http://hl7.org/fhir/ValueSet/action-code-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-oxygensat.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-oxygensat",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-oxygensat",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-service-uscls.json",
+    "resourceType" : "ValueSet",
+    "id" : "service-uscls",
+    "url" : "http://hl7.org/fhir/ValueSet/service-uscls",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-collection-device.json",
+    "resourceType" : "ValueSet",
+    "id" : "collection-device",
+    "url" : "http://hl7.org/fhir/ValueSet/collection-device",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-structure-technique.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-structure-technique",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-structure-technique",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-modifiers.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-modifiers",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-modifiers",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-capabilitystatement-search-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "capabilitystatement-search-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/capabilitystatement-search-mode",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-substance-optical-activity.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-optical-activity",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-optical-activity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-timing-abbreviation.json",
+    "resourceType" : "ValueSet",
+    "id" : "timing-abbreviation",
+    "url" : "http://hl7.org/fhir/ValueSet/timing-abbreviation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-procedure-followup.json",
+    "resourceType" : "ValueSet",
+    "id" : "procedure-followup",
+    "url" : "http://hl7.org/fhir/ValueSet/procedure-followup",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-preventive-action.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-preventive-action",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-preventive-action",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-device-versiontype.json",
+    "resourceType" : "ValueSet",
+    "id" : "device-versiontype",
+    "url" : "http://hl7.org/fhir/ValueSet/device-versiontype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-qualification-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "qualification-status",
+    "url" : "http://hl7.org/fhir/ValueSet/qualification-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measure-stratifier-type-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "measure-stratifier-type-example",
+    "url" : "http://hl7.org/fhir/ValueSet/measure-stratifier-type-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-deviceassociation-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "deviceassociation-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/deviceassociation-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-forms.json",
+    "resourceType" : "ValueSet",
+    "id" : "forms",
+    "url" : "http://hl7.org/fhir/ValueSet/forms",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-grouping-behavior.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-grouping-behavior",
+    "url" : "http://hl7.org/fhir/ValueSet/action-grouping-behavior",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-languages.json",
+    "resourceType" : "ValueSet",
+    "id" : "languages",
+    "url" : "http://hl7.org/fhir/ValueSet/languages",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationdispense-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationdispense-status",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationdispense-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-subject-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-subject-status",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-subject-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-search-comparator.json",
+    "resourceType" : "ValueSet",
+    "id" : "search-comparator",
+    "url" : "http://hl7.org/fhir/ValueSet/search-comparator",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-flag-priority.json",
+    "resourceType" : "ValueSet",
+    "id" : "flag-priority",
+    "url" : "http://hl7.org/fhir/ValueSet/flag-priority",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-biologicallyderived-product-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "biologicallyderived-product-status",
+    "url" : "http://hl7.org/fhir/ValueSet/biologicallyderived-product-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationrequest-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationrequest-category",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationrequest-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-endpoint-connection-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "endpoint-connection-type",
+    "url" : "http://hl7.org/fhir/ValueSet/endpoint-connection-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-biologicallyderived-product-property-type-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "biologicallyderived-product-property-type-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/biologicallyderived-product-property-type-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-synchronicity-control.json",
+    "resourceType" : "ValueSet",
+    "id" : "synchronicity-control",
+    "url" : "http://hl7.org/fhir/ValueSet/synchronicity-control",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-history-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "history-status",
+    "url" : "http://hl7.org/fhir/ValueSet/history-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-use",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-research-study-registration-activity.json",
+    "resourceType" : "ValueSet",
+    "id" : "research-study-registration-activity",
+    "url" : "http://hl7.org/fhir/ValueSet/research-study-registration-activity",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-organization-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "organization-type",
+    "url" : "http://hl7.org/fhir/ValueSet/organization-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-informationcategory.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-informationcategory",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-informationcategory",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-list-order.json",
+    "resourceType" : "ValueSet",
+    "id" : "list-order",
+    "url" : "http://hl7.org/fhir/ValueSet/list-order",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-coverageeligibilityresponse-ex-auth-support.json",
+    "resourceType" : "ValueSet",
+    "id" : "coverageeligibilityresponse-ex-auth-support",
+    "url" : "http://hl7.org/fhir/ValueSet/coverageeligibilityresponse-ex-auth-support",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-not-consumed-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "not-consumed-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/not-consumed-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-allergy-intolerance-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "allergy-intolerance-category",
+    "url" : "http://hl7.org/fhir/ValueSet/allergy-intolerance-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-enable-behavior.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-enable-behavior",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-enable-behavior",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-resource-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "resource-status",
+    "url" : "http://hl7.org/fhir/ValueSet/resource-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-interaction-management.json",
+    "resourceType" : "ValueSet",
+    "id" : "interaction-management",
+    "url" : "http://hl7.org/fhir/ValueSet/interaction-management",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-group-characteristic-combination.json",
+    "resourceType" : "ValueSet",
+    "id" : "group-characteristic-combination",
+    "url" : "http://hl7.org/fhir/ValueSet/group-characteristic-combination",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-answers-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-answers-status",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-answers-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-source-material-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-source-material-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-source-material-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-status",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-process-priority.json",
+    "resourceType" : "ValueSet",
+    "id" : "process-priority",
+    "url" : "http://hl7.org/fhir/ValueSet/process-priority",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-operation-kind.json",
+    "resourceType" : "ValueSet",
+    "id" : "operation-kind",
+    "url" : "http://hl7.org/fhir/ValueSet/operation-kind",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-selection-behavior.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-selection-behavior",
+    "url" : "http://hl7.org/fhir/ValueSet/action-selection-behavior",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationdispense-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationdispense-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationdispense-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-iso3166-1-2.json",
+    "resourceType" : "ValueSet",
+    "id" : "iso3166-1-2",
+    "url" : "http://hl7.org/fhir/ValueSet/iso3166-1-2",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-secondary-finding.json",
+    "resourceType" : "ValueSet",
+    "id" : "secondary-finding",
+    "url" : "http://hl7.org/fhir/ValueSet/secondary-finding",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-distance-units.json",
+    "resourceType" : "ValueSet",
+    "id" : "distance-units",
+    "url" : "http://hl7.org/fhir/ValueSet/distance-units",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-goal-accept-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-accept-status",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-accept-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-contact-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-contact-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-contact-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measure-group-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "measure-group-example",
+    "url" : "http://hl7.org/fhir/ValueSet/measure-group-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-contact-point-system.json",
+    "resourceType" : "ValueSet",
+    "id" : "contact-point-system",
+    "url" : "http://hl7.org/fhir/ValueSet/contact-point-system",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-allergyintolerance-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "allergyintolerance-code",
+    "url" : "http://hl7.org/fhir/ValueSet/allergyintolerance-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-remittance-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "remittance-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/remittance-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-guidance-response-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "guidance-response-status",
+    "url" : "http://hl7.org/fhir/ValueSet/guidance-response-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-c80-facilitycodes.json",
+    "resourceType" : "ValueSet",
+    "id" : "c80-facilitycodes",
+    "url" : "http://hl7.org/fhir/ValueSet/c80-facilitycodes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-hl7-work-group.json",
+    "resourceType" : "ValueSet",
+    "id" : "hl7-work-group",
+    "url" : "http://hl7.org/fhir/ValueSet/hl7-work-group",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-specimen-collection-method.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-collection-method",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-collection-method",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-address-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "address-type",
+    "url" : "http://hl7.org/fhir/ValueSet/address-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-interaction-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-interaction-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-interaction-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ex-revenue-center.json",
+    "resourceType" : "ValueSet",
+    "id" : "ex-revenue-center",
+    "url" : "http://hl7.org/fhir/ValueSet/ex-revenue-center",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-permitted-data-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "permitted-data-type",
+    "url" : "http://hl7.org/fhir/ValueSet/permitted-data-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-procedure-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "procedure-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/procedure-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-task-business-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "task-business-status",
+    "url" : "http://hl7.org/fhir/ValueSet/task-business-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-entformula-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "entformula-type",
+    "url" : "http://hl7.org/fhir/ValueSet/entformula-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-severity.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-severity",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-severity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-devicealert-signalType.json",
+    "resourceType" : "ValueSet",
+    "id" : "devicealert-signalType",
+    "url" : "http://hl7.org/fhir/ValueSet/devicealert-signalType",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-detectedissue-doseType.json",
+    "resourceType" : "ValueSet",
+    "id" : "detectedissue-doseType",
+    "url" : "http://hl7.org/fhir/ValueSet/detectedissue-doseType",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-provider-qualification.json",
+    "resourceType" : "ValueSet",
+    "id" : "provider-qualification",
+    "url" : "http://hl7.org/fhir/ValueSet/provider-qualification",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-display-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-display-category",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-display-category",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-metric-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "metric-status",
+    "url" : "http://hl7.org/fhir/ValueSet/metric-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-concept-map-equivalence.json",
+    "resourceType" : "ValueSet",
+    "id" : "concept-map-equivalence",
+    "url" : "http://hl7.org/fhir/ValueSet/concept-map-equivalence",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-structure-definition-kind.json",
+    "resourceType" : "ValueSet",
+    "id" : "structure-definition-kind",
+    "url" : "http://hl7.org/fhir/ValueSet/structure-definition-kind",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-major-fhir-version.json",
+    "resourceType" : "ValueSet",
+    "id" : "major-fhir-version",
+    "url" : "http://hl7.org/fhir/ValueSet/major-fhir-version",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-consent-content-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "consent-content-code",
+    "url" : "http://hl7.org/fhir/ValueSet/consent-content-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-provenance-activity-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "provenance-activity-type",
+    "url" : "http://hl7.org/fhir/ValueSet/provenance-activity-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-concept-property-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "concept-property-type",
+    "url" : "http://hl7.org/fhir/ValueSet/concept-property-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-note-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "note-type",
+    "url" : "http://hl7.org/fhir/ValueSet/note-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-versioning-policy.json",
+    "resourceType" : "ValueSet",
+    "id" : "versioning-policy",
+    "url" : "http://hl7.org/fhir/ValueSet/versioning-policy",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-endpoint-payload-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "endpoint-payload-type",
+    "url" : "http://hl7.org/fhir/ValueSet/endpoint-payload-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-group-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "group-code",
+    "url" : "http://hl7.org/fhir/ValueSet/group-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measurereport-stratifier-value-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "measurereport-stratifier-value-example",
+    "url" : "http://hl7.org/fhir/ValueSet/measurereport-stratifier-value-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-evidence-variable-definition.json",
+    "resourceType" : "ValueSet",
+    "id" : "evidence-variable-definition",
+    "url" : "http://hl7.org/fhir/ValueSet/evidence-variable-definition",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-duration-units.json",
+    "resourceType" : "ValueSet",
+    "id" : "duration-units",
+    "url" : "http://hl7.org/fhir/ValueSet/duration-units",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-category",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-panel.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-panel",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-panel",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-animal-tissue-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "animal-tissue-type",
+    "url" : "http://hl7.org/fhir/ValueSet/animal-tissue-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-location-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "location-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/location-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-request-priority.json",
+    "resourceType" : "ValueSet",
+    "id" : "request-priority",
+    "url" : "http://hl7.org/fhir/ValueSet/request-priority",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-precheck-behavior.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-precheck-behavior",
+    "url" : "http://hl7.org/fhir/ValueSet/action-precheck-behavior",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-example-cpt-all.json",
+    "resourceType" : "ValueSet",
+    "id" : "example-cpt-all",
+    "url" : "http://hl7.org/fhir/ValueSet/example-cpt-all",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-provider-taxonomy.json",
+    "resourceType" : "ValueSet",
+    "id" : "provider-taxonomy",
+    "url" : "http://hl7.org/fhir/ValueSet/provider-taxonomy",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-eligibility-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "eligibility-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/eligibility-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-fhir-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "fhir-types",
+    "url" : "http://hl7.org/fhir/ValueSet/fhir-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-service-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "service-category",
+    "url" : "http://hl7.org/fhir/ValueSet/service-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-answers.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-answers",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-answers",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-resource-slicing-rules.json",
+    "resourceType" : "ValueSet",
+    "id" : "resource-slicing-rules",
+    "url" : "http://hl7.org/fhir/ValueSet/resource-slicing-rules",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-resource-aggregation-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "resource-aggregation-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/resource-aggregation-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-benefit-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "benefit-type",
+    "url" : "http://hl7.org/fhir/ValueSet/benefit-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-constraint-severity.json",
+    "resourceType" : "ValueSet",
+    "id" : "constraint-severity",
+    "url" : "http://hl7.org/fhir/ValueSet/constraint-severity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-variable-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "variable-role",
+    "url" : "http://hl7.org/fhir/ValueSet/variable-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-disease-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "disease-status",
+    "url" : "http://hl7.org/fhir/ValueSet/disease-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-manifestation-or-symptom-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "manifestation-or-symptom-example",
+    "url" : "http://hl7.org/fhir/ValueSet/manifestation-or-symptom-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-message-events.json",
+    "resourceType" : "ValueSet",
+    "id" : "message-events",
+    "url" : "http://hl7.org/fhir/ValueSet/message-events",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-devicealert-priority.json",
+    "resourceType" : "ValueSet",
+    "id" : "devicealert-priority",
+    "url" : "http://hl7.org/fhir/ValueSet/devicealert-priority",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-messageheader-response-request.json",
+    "resourceType" : "ValueSet",
+    "id" : "messageheader-response-request",
+    "url" : "http://hl7.org/fhir/ValueSet/messageheader-response-request",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-contained-preference.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-contained-preference",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-contained-preference",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-reaction-event-severity.json",
+    "resourceType" : "ValueSet",
+    "id" : "reaction-event-severity",
+    "url" : "http://hl7.org/fhir/ValueSet/reaction-event-severity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-intended-performer-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-intended-performer-role",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-intended-performer-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-audit-event-sub-type-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "audit-event-sub-type-example",
+    "url" : "http://hl7.org/fhir/ValueSet/audit-event-sub-type-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-nutrient-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "nutrient-code",
+    "url" : "http://hl7.org/fhir/ValueSet/nutrient-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-example-comparison-group.json",
+    "resourceType" : "ValueSet",
+    "id" : "example-comparison-group",
+    "url" : "http://hl7.org/fhir/ValueSet/example-comparison-group",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-undesirable-effect-symptom.json",
+    "resourceType" : "ValueSet",
+    "id" : "undesirable-effect-symptom",
+    "url" : "http://hl7.org/fhir/ValueSet/undesirable-effect-symptom",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-goal-acceptance-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-acceptance-status",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-acceptance-status",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-nutritionproduct-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "nutritionproduct-status",
+    "url" : "http://hl7.org/fhir/ValueSet/nutritionproduct-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-answer-constraint.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-answer-constraint",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-answer-constraint",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-packaging-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "packaging-type",
+    "url" : "http://hl7.org/fhir/ValueSet/packaging-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-confidentiality.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-confidentiality",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-confidentiality",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-goal-start-event.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-start-event",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-start-event",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-code-search-support.json",
+    "resourceType" : "ValueSet",
+    "id" : "code-search-support",
+    "url" : "http://hl7.org/fhir/ValueSet/code-search-support",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-security-label-data-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "security-label-data-example",
+    "url" : "http://hl7.org/fhir/ValueSet/security-label-data-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-goal-relationship-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-relationship-type",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-relationship-type",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-immunization-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "immunization-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/immunization-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-goal-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-implantStatus.json",
+    "resourceType" : "ValueSet",
+    "id" : "implantStatus",
+    "url" : "http://hl7.org/fhir/ValueSet/implantStatus",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-risk-probability.json",
+    "resourceType" : "ValueSet",
+    "id" : "risk-probability",
+    "url" : "http://hl7.org/fhir/ValueSet/risk-probability",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-causality-method.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-causality-method",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-causality-method",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-patient-bornstatus.json",
+    "resourceType" : "ValueSet",
+    "id" : "patient-bornstatus",
+    "url" : "http://hl7.org/fhir/ValueSet/patient-bornstatus",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-codesystem-properties-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "codesystem-properties-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/codesystem-properties-mode",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-benefit-term.json",
+    "resourceType" : "ValueSet",
+    "id" : "benefit-term",
+    "url" : "http://hl7.org/fhir/ValueSet/benefit-term",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-patch-operation.json",
+    "resourceType" : "ValueSet",
+    "id" : "patch-operation",
+    "url" : "http://hl7.org/fhir/ValueSet/patch-operation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-designation-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "designation-use",
+    "url" : "http://hl7.org/fhir/ValueSet/designation-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-performer-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "performer-role",
+    "url" : "http://hl7.org/fhir/ValueSet/performer-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-diagnostic-report-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "diagnostic-report-status",
+    "url" : "http://hl7.org/fhir/ValueSet/diagnostic-report-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-example-characteristic-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "example-characteristic-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/example-characteristic-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-interaction-effect.json",
+    "resourceType" : "ValueSet",
+    "id" : "interaction-effect",
+    "url" : "http://hl7.org/fhir/ValueSet/interaction-effect",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-event-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "event-resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/event-resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-artifactassessment-workflow-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "artifactassessment-workflow-status",
+    "url" : "http://hl7.org/fhir/ValueSet/artifactassessment-workflow-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-practitionerrole-employmentStatus.json",
+    "resourceType" : "ValueSet",
+    "id" : "practitionerrole-employmentStatus",
+    "url" : "http://hl7.org/fhir/ValueSet/practitionerrole-employmentStatus",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-payment-kind.json",
+    "resourceType" : "ValueSet",
+    "id" : "payment-kind",
+    "url" : "http://hl7.org/fhir/ValueSet/payment-kind",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-conditional-read-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "conditional-read-status",
+    "url" : "http://hl7.org/fhir/ValueSet/conditional-read-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-location-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "location-status",
+    "url" : "http://hl7.org/fhir/ValueSet/location-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-security-label-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "security-label-example",
+    "url" : "http://hl7.org/fhir/ValueSet/security-label-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-event-capability-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "event-capability-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/event-capability-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-patient-fetalstatus.json",
+    "resourceType" : "ValueSet",
+    "id" : "patient-fetalstatus",
+    "url" : "http://hl7.org/fhir/ValueSet/patient-fetalstatus",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-account-balance-term.json",
+    "resourceType" : "ValueSet",
+    "id" : "account-balance-term",
+    "url" : "http://hl7.org/fhir/ValueSet/account-balance-term",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-degree-of-polymerisation-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "degree-of-polymerisation-type",
+    "url" : "http://hl7.org/fhir/ValueSet/degree-of-polymerisation-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-decision.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-decision",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-decision",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-property-representation.json",
+    "resourceType" : "ValueSet",
+    "id" : "property-representation",
+    "url" : "http://hl7.org/fhir/ValueSet/property-representation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-category",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-type",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-examplescenario-operation-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "examplescenario-operation-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/examplescenario-operation-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-payment-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "payment-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/payment-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-representation-format.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-representation-format",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-representation-format",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-immunization-origin.json",
+    "resourceType" : "ValueSet",
+    "id" : "immunization-origin",
+    "url" : "http://hl7.org/fhir/ValueSet/immunization-origin",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-status",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-name-part-qualifier.json",
+    "resourceType" : "ValueSet",
+    "id" : "name-part-qualifier",
+    "url" : "http://hl7.org/fhir/ValueSet/name-part-qualifier",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-name-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-name-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-name-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-audit-event-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "audit-event-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/audit-event-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-match-grade.json",
+    "resourceType" : "ValueSet",
+    "id" : "match-grade",
+    "url" : "http://hl7.org/fhir/ValueSet/match-grade",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-bppanel.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-bppanel",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-bppanel",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-disease-symptom-procedure.json",
+    "resourceType" : "ValueSet",
+    "id" : "disease-symptom-procedure",
+    "url" : "http://hl7.org/fhir/ValueSet/disease-symptom-procedure",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-item-type-useable.json",
+    "resourceType" : "ValueSet",
+    "id" : "item-type-useable",
+    "url" : "http://hl7.org/fhir/ValueSet/item-type-useable",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-actordefinition-actor-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "actordefinition-actor-type",
+    "url" : "http://hl7.org/fhir/ValueSet/actordefinition-actor-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-eligibilityrequest-purpose.json",
+    "resourceType" : "ValueSet",
+    "id" : "eligibilityrequest-purpose",
+    "url" : "http://hl7.org/fhir/ValueSet/eligibilityrequest-purpose",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-handling-condition.json",
+    "resourceType" : "ValueSet",
+    "id" : "handling-condition",
+    "url" : "http://hl7.org/fhir/ValueSet/handling-condition",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subscription-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "subscription-types",
+    "url" : "http://hl7.org/fhir/ValueSet/subscription-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-domain.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-domain",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-domain",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-capability-statement-kind.json",
+    "resourceType" : "ValueSet",
+    "id" : "capability-statement-kind",
+    "url" : "http://hl7.org/fhir/ValueSet/capability-statement-kind",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationdispense-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationdispense-category",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationdispense-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-account-billing-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "account-billing-status",
+    "url" : "http://hl7.org/fhir/ValueSet/account-billing-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-task-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "task-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/task-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-link-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "link-type",
+    "url" : "http://hl7.org/fhir/ValueSet/link-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-classification.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-classification",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-classification",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-referencerange-meaning.json",
+    "resourceType" : "ValueSet",
+    "id" : "referencerange-meaning",
+    "url" : "http://hl7.org/fhir/ValueSet/referencerange-meaning",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-frequency-unit.json",
+    "resourceType" : "ValueSet",
+    "id" : "frequency-unit",
+    "url" : "http://hl7.org/fhir/ValueSet/frequency-unit",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-goal-achievement.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-achievement",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-achievement",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-currencies.json",
+    "resourceType" : "ValueSet",
+    "id" : "currencies",
+    "url" : "http://hl7.org/fhir/ValueSet/currencies",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-coding-purpose.json",
+    "resourceType" : "ValueSet",
+    "id" : "coding-purpose",
+    "url" : "http://hl7.org/fhir/ValueSet/coding-purpose",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-diagnosis-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "diagnosis-role",
+    "url" : "http://hl7.org/fhir/ValueSet/diagnosis-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-relationship-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-relationship-type",
+    "url" : "http://hl7.org/fhir/ValueSet/action-relationship-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-communication-request-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "communication-request-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/communication-request-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-servicerequest-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "servicerequest-category",
+    "url" : "http://hl7.org/fhir/ValueSet/servicerequest-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-coverage-copay-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "coverage-copay-type",
+    "url" : "http://hl7.org/fhir/ValueSet/coverage-copay-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-polymerisation-orientation.json",
+    "resourceType" : "ValueSet",
+    "id" : "polymerisation-orientation",
+    "url" : "http://hl7.org/fhir/ValueSet/polymerisation-orientation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-account-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "account-type",
+    "url" : "http://hl7.org/fhir/ValueSet/account-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-deliverydevice-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "deliverydevice-code",
+    "url" : "http://hl7.org/fhir/ValueSet/deliverydevice-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-administration-subpotent-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "administration-subpotent-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/administration-subpotent-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measure-definition-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "measure-definition-example",
+    "url" : "http://hl7.org/fhir/ValueSet/measure-definition-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ingredient-manufacturer-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "ingredient-manufacturer-role",
+    "url" : "http://hl7.org/fhir/ValueSet/ingredient-manufacturer-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-subtype.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-subtype",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-subtype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-route-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "route-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/route-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-target-organism-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-target-organism-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-target-organism-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-bodyweight.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-bodyweight",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-bodyweight",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-type-restful-interaction.json",
+    "resourceType" : "ValueSet",
+    "id" : "type-restful-interaction",
+    "url" : "http://hl7.org/fhir/ValueSet/type-restful-interaction",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-stage.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-stage",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-stage",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-tooth.json",
+    "resourceType" : "ValueSet",
+    "id" : "tooth",
+    "url" : "http://hl7.org/fhir/ValueSet/tooth",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-appointment-recurrrence-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "appointment-recurrrence-type",
+    "url" : "http://hl7.org/fhir/ValueSet/appointment-recurrrence-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-report-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "report-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/report-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-codesystem-altcode-kind.json",
+    "resourceType" : "ValueSet",
+    "id" : "codesystem-altcode-kind",
+    "url" : "http://hl7.org/fhir/ValueSet/codesystem-altcode-kind",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-artifact-comment-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "artifact-comment-type",
+    "url" : "http://hl7.org/fhir/ValueSet/artifact-comment-type",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-care-plan-activity-performed.json",
+    "resourceType" : "ValueSet",
+    "id" : "care-plan-activity-performed",
+    "url" : "http://hl7.org/fhir/ValueSet/care-plan-activity-performed",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-package-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "package-type",
+    "url" : "http://hl7.org/fhir/ValueSet/package-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-system-restful-interaction.json",
+    "resourceType" : "ValueSet",
+    "id" : "system-restful-interaction",
+    "url" : "http://hl7.org/fhir/ValueSet/system-restful-interaction",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-actuality.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-actuality",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-actuality",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-entformula-additive.json",
+    "resourceType" : "ValueSet",
+    "id" : "entformula-additive",
+    "url" : "http://hl7.org/fhir/ValueSet/entformula-additive",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-package-material.json",
+    "resourceType" : "ValueSet",
+    "id" : "package-material",
+    "url" : "http://hl7.org/fhir/ValueSet/package-material",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-sequence-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-sequence-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-sequence-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-resource-validation-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "resource-validation-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/resource-validation-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-reason-medication-status-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "reason-medication-status-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/reason-medication-status-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-businessstatus-outpatient.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-businessstatus-outpatient",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-businessstatus-outpatient",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-restful-security-service.json",
+    "resourceType" : "ValueSet",
+    "id" : "restful-security-service",
+    "url" : "http://hl7.org/fhir/ValueSet/restful-security-service",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measure-report-evaluation-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "measure-report-evaluation-type",
+    "url" : "http://hl7.org/fhir/ValueSet/measure-report-evaluation-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-glycosylation-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-glycosylation-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-glycosylation-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-name-domain.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-name-domain",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-name-domain",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-examplescenario-instance-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "examplescenario-instance-type",
+    "url" : "http://hl7.org/fhir/ValueSet/examplescenario-instance-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-global-langpack-support.json",
+    "resourceType" : "ValueSet",
+    "id" : "global-langpack-support",
+    "url" : "http://hl7.org/fhir/ValueSet/global-langpack-support",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-payment-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "payment-type",
+    "url" : "http://hl7.org/fhir/ValueSet/payment-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-event-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "event-status",
+    "url" : "http://hl7.org/fhir/ValueSet/event-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-relativetime-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "relativetime-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/relativetime-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-bodystructure-bodylandmarkorientation-clockface-position.json",
+    "resourceType" : "ValueSet",
+    "id" : "bodystructure-bodylandmarkorientation-clockface-position",
+    "url" : "http://hl7.org/fhir/ValueSet/bodystructure-bodylandmarkorientation-clockface-position",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-grade.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-grade",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-grade",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-biologicallyderived-productcodes.json",
+    "resourceType" : "ValueSet",
+    "id" : "biologicallyderived-productcodes",
+    "url" : "http://hl7.org/fhir/ValueSet/biologicallyderived-productcodes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-amount-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-amount-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-amount-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-data-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "data-types",
+    "url" : "http://hl7.org/fhir/ValueSet/data-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subscription-error.json",
+    "resourceType" : "ValueSet",
+    "id" : "subscription-error",
+    "url" : "http://hl7.org/fhir/ValueSet/subscription-error",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-deviceassociation-relationship-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "deviceassociation-relationship-status",
+    "url" : "http://hl7.org/fhir/ValueSet/deviceassociation-relationship-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-detectedissue-management-code-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "detectedissue-management-code-example",
+    "url" : "http://hl7.org/fhir/ValueSet/detectedissue-management-code-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-focal-subject.json",
+    "resourceType" : "ValueSet",
+    "id" : "focal-subject",
+    "url" : "http://hl7.org/fhir/ValueSet/focal-subject",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-postal-address-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "postal-address-use",
+    "url" : "http://hl7.org/fhir/ValueSet/postal-address-use",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-regulated-authorization-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "regulated-authorization-type",
+    "url" : "http://hl7.org/fhir/ValueSet/regulated-authorization-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-service-place.json",
+    "resourceType" : "ValueSet",
+    "id" : "service-place",
+    "url" : "http://hl7.org/fhir/ValueSet/service-place",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-statement-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-statement-status",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-statement-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-provenance-history-record-activity.json",
+    "resourceType" : "ValueSet",
+    "id" : "provenance-history-record-activity",
+    "url" : "http://hl7.org/fhir/ValueSet/provenance-history-record-activity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-admit-source.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-admit-source",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-admit-source",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationrequest-intent.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationrequest-intent",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationrequest-intent",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-cause.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-cause",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-cause",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-diagnostic-service-sections.json",
+    "resourceType" : "ValueSet",
+    "id" : "diagnostic-service-sections",
+    "url" : "http://hl7.org/fhir/ValueSet/diagnostic-service-sections",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-nhin-purposeofuse.json",
+    "resourceType" : "ValueSet",
+    "id" : "nhin-purposeofuse",
+    "url" : "http://hl7.org/fhir/ValueSet/nhin-purposeofuse",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-composition-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "composition-status",
+    "url" : "http://hl7.org/fhir/ValueSet/composition-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-compartment-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "compartment-type",
+    "url" : "http://hl7.org/fhir/ValueSet/compartment-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-communication-not-done-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "communication-not-done-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/communication-not-done-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-special-arrangements.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-special-arrangements",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-special-arrangements",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-payeetype.json",
+    "resourceType" : "ValueSet",
+    "id" : "payeetype",
+    "url" : "http://hl7.org/fhir/ValueSet/payeetype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-required-behavior.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-required-behavior",
+    "url" : "http://hl7.org/fhir/ValueSet/action-required-behavior",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-procedure-not-performed-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "procedure-not-performed-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/procedure-not-performed-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-probability-distribution-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "probability-distribution-type",
+    "url" : "http://hl7.org/fhir/ValueSet/probability-distribution-type",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-evidence-classifier-type-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "evidence-classifier-type-example",
+    "url" : "http://hl7.org/fhir/ValueSet/evidence-classifier-type-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-edible-substance-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "edible-substance-type",
+    "url" : "http://hl7.org/fhir/ValueSet/edible-substance-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-template-status-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "template-status-code",
+    "url" : "http://hl7.org/fhir/ValueSet/template-status-code",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-endpoint-environment.json",
+    "resourceType" : "ValueSet",
+    "id" : "endpoint-environment",
+    "url" : "http://hl7.org/fhir/ValueSet/endpoint-environment",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-valueset-fallBackAction.json",
+    "resourceType" : "ValueSet",
+    "id" : "valueset-fallBackAction",
+    "url" : "http://hl7.org/fhir/ValueSet/valueset-fallBackAction",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-encounter-businessstatus-emergency.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-businessstatus-emergency",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-businessstatus-emergency",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-marital-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "marital-status",
+    "url" : "http://hl7.org/fhir/ValueSet/marital-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-status",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-conceptmap-property-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "conceptmap-property-type",
+    "url" : "http://hl7.org/fhir/ValueSet/conceptmap-property-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-service-provision-conditions.json",
+    "resourceType" : "ValueSet",
+    "id" : "service-provision-conditions",
+    "url" : "http://hl7.org/fhir/ValueSet/service-provision-conditions",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-device-safety.json",
+    "resourceType" : "ValueSet",
+    "id" : "device-safety",
+    "url" : "http://hl7.org/fhir/ValueSet/device-safety",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-enteral-route.json",
+    "resourceType" : "ValueSet",
+    "id" : "enteral-route",
+    "url" : "http://hl7.org/fhir/ValueSet/enteral-route",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-imagingselection-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "imagingselection-status",
+    "url" : "http://hl7.org/fhir/ValueSet/imagingselection-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-account-aggregate.json",
+    "resourceType" : "ValueSet",
+    "id" : "account-aggregate",
+    "url" : "http://hl7.org/fhir/ValueSet/account-aggregate",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-immunization-route.json",
+    "resourceType" : "ValueSet",
+    "id" : "immunization-route",
+    "url" : "http://hl7.org/fhir/ValueSet/immunization-route",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-surface.json",
+    "resourceType" : "ValueSet",
+    "id" : "surface",
+    "url" : "http://hl7.org/fhir/ValueSet/surface",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-pediatric-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-pediatric-use",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-pediatric-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-vision-eye-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "vision-eye-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/vision-eye-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-servicerequest-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "servicerequest-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/servicerequest-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-oxygensat.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-oxygensat",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-oxygensat",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-source-material-species.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-source-material-species",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-source-material-species",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-namingsystem-identifier-system-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "namingsystem-identifier-system-type",
+    "url" : "http://hl7.org/fhir/ValueSet/namingsystem-identifier-system-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subscription-payload-content.json",
+    "resourceType" : "ValueSet",
+    "id" : "subscription-payload-content",
+    "url" : "http://hl7.org/fhir/ValueSet/subscription-payload-content",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-history-absent-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "history-absent-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/history-absent-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-name-assembly-order.json",
+    "resourceType" : "ValueSet",
+    "id" : "name-assembly-order",
+    "url" : "http://hl7.org/fhir/ValueSet/name-assembly-order",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-immunization-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "immunization-status",
+    "url" : "http://hl7.org/fhir/ValueSet/immunization-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-name-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-name-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-name-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-context.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-context",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-context",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-resprate.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-resprate",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-resprate",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-standards-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "standards-status",
+    "url" : "http://hl7.org/fhir/ValueSet/standards-status",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-group-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "group-type",
+    "url" : "http://hl7.org/fhir/ValueSet/group-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-condition-kind.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-condition-kind",
+    "url" : "http://hl7.org/fhir/ValueSet/action-condition-kind",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adjudication.json",
+    "resourceType" : "ValueSet",
+    "id" : "adjudication",
+    "url" : "http://hl7.org/fhir/ValueSet/adjudication",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-usage-context-agreement-scope.json",
+    "resourceType" : "ValueSet",
+    "id" : "usage-context-agreement-scope",
+    "url" : "http://hl7.org/fhir/ValueSet/usage-context-agreement-scope",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-immunization-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "immunization-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/immunization-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-fhirpath-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "fhirpath-types",
+    "url" : "http://hl7.org/fhir/ValueSet/fhirpath-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-ingredientstrength.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-ingredientstrength",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-ingredientstrength",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-statement-adherence.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-statement-adherence",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-statement-adherence",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-audit-event-severity.json",
+    "resourceType" : "ValueSet",
+    "id" : "audit-event-severity",
+    "url" : "http://hl7.org/fhir/ValueSet/audit-event-severity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-patchmimetypes.json",
+    "resourceType" : "ValueSet",
+    "id" : "patchmimetypes",
+    "url" : "http://hl7.org/fhir/ValueSet/patchmimetypes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-processing-method.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-processing-method",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-processing-method",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-expansion-parameter-source.json",
+    "resourceType" : "ValueSet",
+    "id" : "expansion-parameter-source",
+    "url" : "http://hl7.org/fhir/ValueSet/expansion-parameter-source",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-observation-statistics.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-statistics",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-statistics",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-exception.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-exception",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-exception",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-codesystem-hierarchy-meaning.json",
+    "resourceType" : "ValueSet",
+    "id" : "codesystem-hierarchy-meaning",
+    "url" : "http://hl7.org/fhir/ValueSet/codesystem-hierarchy-meaning",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-careteamrole.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-careteamrole",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-careteamrole",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-care-plan-intent.json",
+    "resourceType" : "ValueSet",
+    "id" : "care-plan-intent",
+    "url" : "http://hl7.org/fhir/ValueSet/care-plan-intent",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-animal-species.json",
+    "resourceType" : "ValueSet",
+    "id" : "animal-species",
+    "url" : "http://hl7.org/fhir/ValueSet/animal-species",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-organization-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "organization-role",
+    "url" : "http://hl7.org/fhir/ValueSet/organization-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-claim-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "claim-type",
+    "url" : "http://hl7.org/fhir/ValueSet/claim-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaireresponse-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaireresponse-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaireresponse-mode",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-bodytemp.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-bodytemp",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-bodytemp",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-allergyintolerance-verification.json",
+    "resourceType" : "ValueSet",
+    "id" : "allergyintolerance-verification",
+    "url" : "http://hl7.org/fhir/ValueSet/allergyintolerance-verification",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-regulated-authorization-basis.json",
+    "resourceType" : "ValueSet",
+    "id" : "regulated-authorization-basis",
+    "url" : "http://hl7.org/fhir/ValueSet/regulated-authorization-basis",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-FHIR-version.json",
+    "resourceType" : "ValueSet",
+    "id" : "FHIR-version",
+    "url" : "http://hl7.org/fhir/ValueSet/FHIR-version",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-doc-section-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "doc-section-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/doc-section-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-condition-clinical.json",
+    "resourceType" : "ValueSet",
+    "id" : "condition-clinical",
+    "url" : "http://hl7.org/fhir/ValueSet/condition-clinical",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-causality-assess.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-causality-assess",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-causality-assess",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-location-form.json",
+    "resourceType" : "ValueSet",
+    "id" : "location-form",
+    "url" : "http://hl7.org/fhir/ValueSet/location-form",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-task-intent.json",
+    "resourceType" : "ValueSet",
+    "id" : "task-intent",
+    "url" : "http://hl7.org/fhir/ValueSet/task-intent",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-communication-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "communication-category",
+    "url" : "http://hl7.org/fhir/ValueSet/communication-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-dosage-condition-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "dosage-condition-code",
+    "url" : "http://hl7.org/fhir/ValueSet/dosage-condition-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-vitalsignsrate.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-vitalsignsrate",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-vitalsignsrate",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-coverage-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "coverage-type",
+    "url" : "http://hl7.org/fhir/ValueSet/coverage-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-type-derivation-rule.json",
+    "resourceType" : "ValueSet",
+    "id" : "type-derivation-rule",
+    "url" : "http://hl7.org/fhir/ValueSet/type-derivation-rule",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-message-transport.json",
+    "resourceType" : "ValueSet",
+    "id" : "message-transport",
+    "url" : "http://hl7.org/fhir/ValueSet/message-transport",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-interaction-trigger.json",
+    "resourceType" : "ValueSet",
+    "id" : "interaction-trigger",
+    "url" : "http://hl7.org/fhir/ValueSet/interaction-trigger",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-object-role-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "object-role-example",
+    "url" : "http://hl7.org/fhir/ValueSet/object-role-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-subject-locationClassification.json",
+    "resourceType" : "ValueSet",
+    "id" : "subject-locationClassification",
+    "url" : "http://hl7.org/fhir/ValueSet/subject-locationClassification",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-all-time-units.json",
+    "resourceType" : "ValueSet",
+    "id" : "all-time-units",
+    "url" : "http://hl7.org/fhir/ValueSet/all-time-units",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-coverage-kind.json",
+    "resourceType" : "ValueSet",
+    "id" : "coverage-kind",
+    "url" : "http://hl7.org/fhir/ValueSet/coverage-kind",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-diet-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "diet-type",
+    "url" : "http://hl7.org/fhir/ValueSet/diet-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ingredient-function.json",
+    "resourceType" : "ValueSet",
+    "id" : "ingredient-function",
+    "url" : "http://hl7.org/fhir/ValueSet/ingredient-function",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-all-languages.json",
+    "resourceType" : "ValueSet",
+    "id" : "all-languages",
+    "url" : "http://hl7.org/fhir/ValueSet/all-languages",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-appointment-cancellation-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "appointment-cancellation-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/appointment-cancellation-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-reference-version-rules.json",
+    "resourceType" : "ValueSet",
+    "id" : "reference-version-rules",
+    "url" : "http://hl7.org/fhir/ValueSet/reference-version-rules",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-object-lifecycle-events.json",
+    "resourceType" : "ValueSet",
+    "id" : "object-lifecycle-events",
+    "url" : "http://hl7.org/fhir/ValueSet/object-lifecycle-events",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-reason-medication-given-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "reason-medication-given-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/reason-medication-given-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-participant-function.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-participant-function",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-participant-function",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-care-plan-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "care-plan-category",
+    "url" : "http://hl7.org/fhir/ValueSet/care-plan-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-undesirable-effect-classification.json",
+    "resourceType" : "ValueSet",
+    "id" : "undesirable-effect-classification",
+    "url" : "http://hl7.org/fhir/ValueSet/undesirable-effect-classification",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationrequest-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationrequest-status",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationrequest-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-document-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "document-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/document-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-subject-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-subject-type",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-subject-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adjudication-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "adjudication-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/adjudication-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-sort-direction.json",
+    "resourceType" : "ValueSet",
+    "id" : "sort-direction",
+    "url" : "http://hl7.org/fhir/ValueSet/sort-direction",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicationrequest-dispenser-instructions.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicationrequest-dispenser-instructions",
+    "url" : "http://hl7.org/fhir/ValueSet/medicationrequest-dispenser-instructions",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-guide-parameter-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "guide-parameter-code",
+    "url" : "http://hl7.org/fhir/ValueSet/guide-parameter-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-texture-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "texture-code",
+    "url" : "http://hl7.org/fhir/ValueSet/texture-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measure-scoring-unit.json",
+    "resourceType" : "ValueSet",
+    "id" : "measure-scoring-unit",
+    "url" : "http://hl7.org/fhir/ValueSet/measure-scoring-unit",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-security-labels.json",
+    "resourceType" : "ValueSet",
+    "id" : "security-labels",
+    "url" : "http://hl7.org/fhir/ValueSet/security-labels",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-range-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-range-category",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-range-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-special-courtesy.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-special-courtesy",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-special-courtesy",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-additional-monitoring.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-additional-monitoring",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-additional-monitoring",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-diagnostic-report-status-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "diagnostic-report-status-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/diagnostic-report-status-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-interaction-incidence.json",
+    "resourceType" : "ValueSet",
+    "id" : "interaction-incidence",
+    "url" : "http://hl7.org/fhir/ValueSet/interaction-incidence",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-identifier-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "identifier-use",
+    "url" : "http://hl7.org/fhir/ValueSet/identifier-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-submit-data-update-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "submit-data-update-type",
+    "url" : "http://hl7.org/fhir/ValueSet/submit-data-update-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-iso3166-1-3.json",
+    "resourceType" : "ValueSet",
+    "id" : "iso3166-1-3",
+    "url" : "http://hl7.org/fhir/ValueSet/iso3166-1-3",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-dose-aid.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-dose-aid",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-dose-aid",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-request-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "request-status",
+    "url" : "http://hl7.org/fhir/ValueSet/request-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-namingsystem-identifier-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "namingsystem-identifier-type",
+    "url" : "http://hl7.org/fhir/ValueSet/namingsystem-identifier-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-as-needed-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-as-needed-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-as-needed-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-participant-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "participant-role",
+    "url" : "http://hl7.org/fhir/ValueSet/participant-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-enable-operator.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-enable-operator",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-enable-operator",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-account-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "account-status",
+    "url" : "http://hl7.org/fhir/ValueSet/account-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-dose-limit-scope.json",
+    "resourceType" : "ValueSet",
+    "id" : "dose-limit-scope",
+    "url" : "http://hl7.org/fhir/ValueSet/dose-limit-scope",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-service-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "service-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/service-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-protein-modification-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "protein-modification-type",
+    "url" : "http://hl7.org/fhir/ValueSet/protein-modification-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-task-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "task-code",
+    "url" : "http://hl7.org/fhir/ValueSet/task-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-polymer-geometry.json",
+    "resourceType" : "ValueSet",
+    "id" : "polymer-geometry",
+    "url" : "http://hl7.org/fhir/ValueSet/polymer-geometry",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-knowledge-capability.json",
+    "resourceType" : "ValueSet",
+    "id" : "knowledge-capability",
+    "url" : "http://hl7.org/fhir/ValueSet/knowledge-capability",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-publication-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "publication-status",
+    "url" : "http://hl7.org/fhir/ValueSet/publication-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-icd-10-procedures.json",
+    "resourceType" : "ValueSet",
+    "id" : "icd-10-procedures",
+    "url" : "http://hl7.org/fhir/ValueSet/icd-10-procedures",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-vitalsign-heartrate.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-vitalsign-heartrate",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-vitalsign-heartrate",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-device-action.json",
+    "resourceType" : "ValueSet",
+    "id" : "device-action",
+    "url" : "http://hl7.org/fhir/ValueSet/device-action",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-methods.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-methods",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-methods",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-measure-report-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "measure-report-type",
+    "url" : "http://hl7.org/fhir/ValueSet/measure-report-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-security-source-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "security-source-type",
+    "url" : "http://hl7.org/fhir/ValueSet/security-source-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-practitioner-role.json",
+    "resourceType" : "ValueSet",
+    "id" : "practitioner-role",
+    "url" : "http://hl7.org/fhir/ValueSet/practitioner-role",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-narrative-language-control.json",
+    "resourceType" : "ValueSet",
+    "id" : "narrative-language-control",
+    "url" : "http://hl7.org/fhir/ValueSet/narrative-language-control",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-definition-topic.json",
+    "resourceType" : "ValueSet",
+    "id" : "definition-topic",
+    "url" : "http://hl7.org/fhir/ValueSet/definition-topic",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-codesystem-content-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "codesystem-content-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/codesystem-content-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-datestype.json",
+    "resourceType" : "ValueSet",
+    "id" : "datestype",
+    "url" : "http://hl7.org/fhir/ValueSet/datestype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-guide-page-generation.json",
+    "resourceType" : "ValueSet",
+    "id" : "guide-page-generation",
+    "url" : "http://hl7.org/fhir/ValueSet/guide-page-generation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-participant-resource-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "participant-resource-types",
+    "url" : "http://hl7.org/fhir/ValueSet/participant-resource-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-goal-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-category",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-classification-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-classification-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-classification-type",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-gene-element-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "gene-element-type",
+    "url" : "http://hl7.org/fhir/ValueSet/gene-element-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-identity-assuranceLevel.json",
+    "resourceType" : "ValueSet",
+    "id" : "identity-assuranceLevel",
+    "url" : "http://hl7.org/fhir/ValueSet/identity-assuranceLevel",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-unit-of-presentation.json",
+    "resourceType" : "ValueSet",
+    "id" : "unit-of-presentation",
+    "url" : "http://hl7.org/fhir/ValueSet/unit-of-presentation",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-prepare-patient-prior-specimen-collection.json",
+    "resourceType" : "ValueSet",
+    "id" : "prepare-patient-prior-specimen-collection",
+    "url" : "http://hl7.org/fhir/ValueSet/prepare-patient-prior-specimen-collection",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-risk-assessment-method-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "risk-assessment-method-example",
+    "url" : "http://hl7.org/fhir/ValueSet/risk-assessment-method-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-care-team-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "care-team-status",
+    "url" : "http://hl7.org/fhir/ValueSet/care-team-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-guidance-module-code-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "guidance-module-code-example",
+    "url" : "http://hl7.org/fhir/ValueSet/guidance-module-code-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-med-admin-perform-function.json",
+    "resourceType" : "ValueSet",
+    "id" : "med-admin-perform-function",
+    "url" : "http://hl7.org/fhir/ValueSet/med-admin-perform-function",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-therapy-relationship-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "therapy-relationship-type",
+    "url" : "http://hl7.org/fhir/ValueSet/therapy-relationship-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-performer-function.json",
+    "resourceType" : "ValueSet",
+    "id" : "performer-function",
+    "url" : "http://hl7.org/fhir/ValueSet/performer-function",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-message-significance-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "message-significance-category",
+    "url" : "http://hl7.org/fhir/ValueSet/message-significance-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-group-involvement.json",
+    "resourceType" : "ValueSet",
+    "id" : "group-involvement",
+    "url" : "http://hl7.org/fhir/ValueSet/group-involvement",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-referenced-item-category.json",
+    "resourceType" : "ValueSet",
+    "id" : "referenced-item-category",
+    "url" : "http://hl7.org/fhir/ValueSet/referenced-item-category",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-name-authority.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-name-authority",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-name-authority",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-related-artifact-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "related-artifact-type",
+    "url" : "http://hl7.org/fhir/ValueSet/related-artifact-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-action-participant-function-example.json",
+    "resourceType" : "ValueSet",
+    "id" : "action-participant-function-example",
+    "url" : "http://hl7.org/fhir/ValueSet/action-participant-function-example",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-product-intended-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "product-intended-use",
+    "url" : "http://hl7.org/fhir/ValueSet/product-intended-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-detectedissue-example-medication-class.json",
+    "resourceType" : "ValueSet",
+    "id" : "detectedissue-example-medication-class",
+    "url" : "http://hl7.org/fhir/ValueSet/detectedissue-example-medication-class",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-questionnaire-item-control.json",
+    "resourceType" : "ValueSet",
+    "id" : "questionnaire-item-control",
+    "url" : "http://hl7.org/fhir/ValueSet/questionnaire-item-control",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-inheritance-control-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "inheritance-control-code",
+    "url" : "http://hl7.org/fhir/ValueSet/inheritance-control-code",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-participationstatus.json",
+    "resourceType" : "ValueSet",
+    "id" : "participationstatus",
+    "url" : "http://hl7.org/fhir/ValueSet/participationstatus",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medication-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medication-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medication-type",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-devicedefinition-regulatory-identifier-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "devicedefinition-regulatory-identifier-type",
+    "url" : "http://hl7.org/fhir/ValueSet/devicedefinition-regulatory-identifier-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-dosage-condition-details.json",
+    "resourceType" : "ValueSet",
+    "id" : "dosage-condition-details",
+    "url" : "http://hl7.org/fhir/ValueSet/dosage-condition-details",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-bodyweight.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-bodyweight",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-bodyweight",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adverse-event-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "adverse-event-status",
+    "url" : "http://hl7.org/fhir/ValueSet/adverse-event-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-observation-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "observation-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/observation-codes",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-procedure-code.json",
+    "resourceType" : "ValueSet",
+    "id" : "procedure-code",
+    "url" : "http://hl7.org/fhir/ValueSet/procedure-code",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-appointmentstatus.json",
+    "resourceType" : "ValueSet",
+    "id" : "appointmentstatus",
+    "url" : "http://hl7.org/fhir/ValueSet/appointmentstatus",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-missing-tooth-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "missing-tooth-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/missing-tooth-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-reason.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-reason",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-reason",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-businessstatus-inpatient.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-businessstatus-inpatient",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-businessstatus-inpatient",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-episode-of-care-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "episode-of-care-status",
+    "url" : "http://hl7.org/fhir/ValueSet/episode-of-care-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-device-correctiveactionscope.json",
+    "resourceType" : "ValueSet",
+    "id" : "device-correctiveactionscope",
+    "url" : "http://hl7.org/fhir/ValueSet/device-correctiveactionscope",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-practitioner-job-title.json",
+    "resourceType" : "ValueSet",
+    "id" : "practitioner-job-title",
+    "url" : "http://hl7.org/fhir/ValueSet/practitioner-job-title",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-goal-status.json",
+    "resourceType" : "ValueSet",
+    "id" : "goal-status",
+    "url" : "http://hl7.org/fhir/ValueSet/goal-status",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-related-claim-relationship.json",
+    "resourceType" : "ValueSet",
+    "id" : "related-claim-relationship",
+    "url" : "http://hl7.org/fhir/ValueSet/related-claim-relationship",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-diagnosticreport-relevant-information-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "diagnosticreport-relevant-information-types",
+    "url" : "http://hl7.org/fhir/ValueSet/diagnosticreport-relevant-information-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ex-diagnosisrelatedgroup.json",
+    "resourceType" : "ValueSet",
+    "id" : "ex-diagnosisrelatedgroup",
+    "url" : "http://hl7.org/fhir/ValueSet/ex-diagnosisrelatedgroup",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-device-specification-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "device-specification-type",
+    "url" : "http://hl7.org/fhir/ValueSet/device-specification-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-regulated-authorization-case-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "regulated-authorization-case-type",
+    "url" : "http://hl7.org/fhir/ValueSet/regulated-authorization-case-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-manufactured-dose-form.json",
+    "resourceType" : "ValueSet",
+    "id" : "manufactured-dose-form",
+    "url" : "http://hl7.org/fhir/ValueSet/manufactured-dose-form",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-copolymer-connectivity.json",
+    "resourceType" : "ValueSet",
+    "id" : "copolymer-connectivity",
+    "url" : "http://hl7.org/fhir/ValueSet/copolymer-connectivity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-allergy-intolerance-criticality.json",
+    "resourceType" : "ValueSet",
+    "id" : "allergy-intolerance-criticality",
+    "url" : "http://hl7.org/fhir/ValueSet/allergy-intolerance-criticality",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-feeding-device.json",
+    "resourceType" : "ValueSet",
+    "id" : "feeding-device",
+    "url" : "http://hl7.org/fhir/ValueSet/feeding-device",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-provenance-history-agent-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "provenance-history-agent-type",
+    "url" : "http://hl7.org/fhir/ValueSet/provenance-history-agent-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-request-intent.json",
+    "resourceType" : "ValueSet",
+    "id" : "request-intent",
+    "url" : "http://hl7.org/fhir/ValueSet/request-intent",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-measurement-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-measurement-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-measurement-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-specimen-container-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "specimen-container-type",
+    "url" : "http://hl7.org/fhir/ValueSet/specimen-container-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-adjudication-error.json",
+    "resourceType" : "ValueSet",
+    "id" : "adjudication-error",
+    "url" : "http://hl7.org/fhir/ValueSet/adjudication-error",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-group-involvement-set.json",
+    "resourceType" : "ValueSet",
+    "id" : "group-involvement-set",
+    "url" : "http://hl7.org/fhir/ValueSet/group-involvement-set",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-vitals-common.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-vitals-common",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-vitals-common",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-weight-method.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-weight-method",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-weight-method",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-restful-capability-mode.json",
+    "resourceType" : "ValueSet",
+    "id" : "restful-capability-mode",
+    "url" : "http://hl7.org/fhir/ValueSet/restful-capability-mode",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-timezones.json",
+    "resourceType" : "ValueSet",
+    "id" : "timezones",
+    "url" : "http://hl7.org/fhir/ValueSet/timezones",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ex-paymenttype.json",
+    "resourceType" : "ValueSet",
+    "id" : "ex-paymenttype",
+    "url" : "http://hl7.org/fhir/ValueSet/ex-paymenttype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-ucum-bodytemp.json",
+    "resourceType" : "ValueSet",
+    "id" : "ucum-bodytemp",
+    "url" : "http://hl7.org/fhir/ValueSet/ucum-bodytemp",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-encounter-diagnosis-use.json",
+    "resourceType" : "ValueSet",
+    "id" : "encounter-diagnosis-use",
+    "url" : "http://hl7.org/fhir/ValueSet/encounter-diagnosis-use",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-concept-subsumption-outcome.json",
+    "resourceType" : "ValueSet",
+    "id" : "concept-subsumption-outcome",
+    "url" : "http://hl7.org/fhir/ValueSet/concept-subsumption-outcome",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-days-of-week.json",
+    "resourceType" : "ValueSet",
+    "id" : "days-of-week",
+    "url" : "http://hl7.org/fhir/ValueSet/days-of-week",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-modified-foodtype.json",
+    "resourceType" : "ValueSet",
+    "id" : "modified-foodtype",
+    "url" : "http://hl7.org/fhir/ValueSet/modified-foodtype",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-knowledge-representation-level.json",
+    "resourceType" : "ValueSet",
+    "id" : "knowledge-representation-level",
+    "url" : "http://hl7.org/fhir/ValueSet/knowledge-representation-level",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-animal-genderstatus.json",
+    "resourceType" : "ValueSet",
+    "id" : "animal-genderstatus",
+    "url" : "http://hl7.org/fhir/ValueSet/animal-genderstatus",
+    "version" : "5.3.0"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-cross-reference-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-cross-reference-type",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-cross-reference-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-substance-weight-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "substance-weight-type",
+    "url" : "http://hl7.org/fhir/ValueSet/substance-weight-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-concrete-fhir-types.json",
+    "resourceType" : "ValueSet",
+    "id" : "concrete-fhir-types",
+    "url" : "http://hl7.org/fhir/ValueSet/concrete-fhir-types",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-allergy-intolerance-type.json",
+    "resourceType" : "ValueSet",
+    "id" : "allergy-intolerance-type",
+    "url" : "http://hl7.org/fhir/ValueSet/allergy-intolerance-type",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-medicinal-product-manufacturing-activity.json",
+    "resourceType" : "ValueSet",
+    "id" : "medicinal-product-manufacturing-activity",
+    "url" : "http://hl7.org/fhir/ValueSet/medicinal-product-manufacturing-activity",
+    "version" : "6.0.0-snapshot1"
+  },
+  {
+    "filename" : "ValueSet-procedure-progress-status-codes.json",
+    "resourceType" : "ValueSet",
+    "id" : "procedure-progress-status-codes",
+    "url" : "http://hl7.org/fhir/ValueSet/procedure-progress-status-codes",
+    "version" : "5.3.0"
+  }]
+}

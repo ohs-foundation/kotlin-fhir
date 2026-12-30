@@ -1,0 +1,98 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "sc-goal-achievement",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap sc-goal-achievement</b></p><a name=\"sc-goal-achievement\"> </a><a name=\"hcsc-goal-achievement\"> </a><p>Mapping from <a href=\"valueset-goal-achievement.html\">Goal Achievement Status</a> to <a href=\"valueset-resource-status.html\">Canonical Status Codes for FHIR Resources</a></p><br/><p>Mapping from <a href=\"http://terminology.hl7.org/7.3.0/CodeSystem-goal-achievement.html\">Goal achievement status</a> to <a href=\"codesystem-resource-status.html\">Canonical Status Codes for FHIR Resources</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>in-progress</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>active</td></tr><tr><td>sustaining</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>active</td></tr><tr><td>improving</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>active</td></tr><tr><td>worsening</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>active</td></tr><tr><td>no-change</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>active</td></tr><tr><td>achieved</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>complete</td></tr><tr><td>not-attainable</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>abandoned</td></tr><tr><td>no-progress</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>not-done</td></tr><tr><td>not-achieved</td><td><a href=\"codesystem-concept-map-relationship.html#concept-map-relationship-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>not-done</td></tr></table></div>"
+  },
+  "url" : "http://hl7.org/fhir/ConceptMap/sc-goal-achievement",
+  "version" : "6.0.0-snapshot1",
+  "name" : "GoalAchievementStatusCanonicalMap",
+  "title" : "Canonical Mapping for \"Goal Achievement Status\"",
+  "status" : "draft",
+  "experimental" : false,
+  "publisher" : "HL7 International - Patient Care WG",
+  "contact" : [{
+    "telecom" : [{
+      "system" : "url",
+      "value" : "http://www.hl7.org/Special/committees/patientcare/"
+    }]
+  }],
+  "description" : "Canonical Mapping for \"Describes the progression, or lack thereof, towards the goal against the target.\"",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "http://unstats.un.org/unsd/methods/m49/m49.htm",
+      "code" : "001",
+      "display" : "World"
+    }]
+  }],
+  "sourceScopeCanonical" : "http://hl7.org/fhir/ValueSet/goal-achievement",
+  "targetScopeCanonical" : "http://hl7.org/fhir/ValueSet/resource-status",
+  "group" : [{
+    "source" : "http://terminology.hl7.org/CodeSystem/goal-achievement",
+    "target" : "http://hl7.org/fhir/resource-status",
+    "element" : [{
+      "code" : "in-progress",
+      "target" : [{
+        "code" : "active",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "sustaining",
+      "target" : [{
+        "code" : "active",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "improving",
+      "target" : [{
+        "code" : "active",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "worsening",
+      "target" : [{
+        "code" : "active",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "no-change",
+      "target" : [{
+        "code" : "active",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "achieved",
+      "target" : [{
+        "code" : "complete",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "not-attainable",
+      "target" : [{
+        "code" : "abandoned",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "no-progress",
+      "target" : [{
+        "code" : "not-done",
+        "relationship" : "equivalent"
+      }]
+    },
+    {
+      "code" : "not-achieved",
+      "target" : [{
+        "code" : "not-done",
+        "relationship" : "equivalent"
+      }]
+    }]
+  }]
+}

@@ -1,0 +1,19 @@
+{
+  "name" : "hl7.fhir.r6.expansions",
+  "version" : "6.0.0-snapshot1",
+  "tools-version" : 3,
+  "type" : "Core",
+  "date" : "20260910220535",
+  "license" : "CC0-1.0",
+  "canonical" : "http://hl7.org/fhir",
+  "url" : "http://hl7.org/fhir/6.0.0-ballot5",
+  "title" : "FHIR 6.0.0-snapshot1 package : Expansions",
+  "description" : "Expansions for the 6.0.0-snapshot1 version of the FHIR standard (built Thu, Sep 10, 2026 22:05+1000+10:00)",
+  "fhirVersions" : ["6.0.0-snapshot1"],
+  "directories" : {
+    "lib" : "package",
+    "example" : "example"
+  },
+  "peerDependencies" : {
+  }
+}

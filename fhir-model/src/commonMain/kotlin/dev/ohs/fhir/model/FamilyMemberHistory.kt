@@ -1,0 +1,1011 @@
+/*
+ * Copyright 2026 Open Health Stack Foundation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *       http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+@file:Suppress(
+  "RedundantVisibilityModifier",
+  "PropertyName",
+)
+
+package dev.ohs.fhir.model
+
+import dev.ohs.fhir.model.serializers.FamilyMemberHistoryConditionSerializer
+import dev.ohs.fhir.model.serializers.FamilyMemberHistoryProcedureSerializer
+import dev.ohs.fhir.model.serializers.FamilyMemberHistorySerializer
+import dev.ohs.fhir.model.terminologies.FamilyHistoryStatus
+import kotlin.Suppress
+import kotlin.collections.List
+import kotlin.collections.MutableList
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/**
+ * Significant health conditions for a person related to the patient relevant in the context of care
+ * for the patient.
+ */
+@Serializable(with = FamilyMemberHistorySerializer::class)
+@SerialName("FamilyMemberHistory")
+public data class FamilyMemberHistory(
+  /**
+   * The logical id of the resource, as used in the URL for the resource. Once assigned, this value
+   * never changes.
+   *
+   * Within the context of the FHIR RESTful interactions, the resource has an id except for cases
+   * like the create and conditional update. Otherwise, the use of the resource id depends on the
+   * given use case.
+   */
+  override val id: kotlin.String? = null,
+  /**
+   * The metadata about the resource. This is content that is maintained by the infrastructure.
+   * Changes to the content might not always be associated with version changes to the resource.
+   */
+  override val meta: Meta? = null,
+  /**
+   * A reference to a set of rules that were followed when the resource was constructed, and which
+   * must be understood when processing the content. Often, this is a reference to an implementation
+   * guide that defines the special rules along with other profiles etc. For DomainResources, if
+   * more than one implicitRules policy applies, additional policies may be conveyed using the
+   * [additionalImplicitRules](https://build.fhir.org/ig/HL7/fhir-extensions/StructureDefinition-additionalImplicitRules.html)
+   * extension.
+   *
+   * Asserting this rule set restricts the content to be only understood by a limited set of trading
+   * partners. This inherently limits the usefulness of the data in the long term. However, the
+   * existing health eco-system is highly fractured, and not yet ready to define, collect, and
+   * exchange data in a generally computable sense. Wherever possible, implementers and/or
+   * specification writers should avoid using this element. Often, when used, the URL is a reference
+   * to an implementation guide that defines these special rules as part of its narrative along with
+   * other profiles, value sets, etc.
+   */
+  override val implicitRules: Uri? = null,
+  /**
+   * The base language in which the resource is written.
+   *
+   * Language is provided to support indexing and accessibility (typically, services such as text to
+   * speech use the language tag). The html language tag in the narrative applies to the narrative.
+   * The language tag on the resource may be used to specify the language of other presentations
+   * generated from the data in the resource. Not all the content has to be in the base language.
+   * The Resource.language should not be assumed to apply to the narrative automatically. If a
+   * language is specified, it should it also be specified on the div element in the html (see rules
+   * in HTML5 for information about the relationship between xml:lang and the html lang attribute).
+   */
+  override val language: Code? = null,
+  /**
+   * A human-readable narrative that contains a summary of the resource and can be used to represent
+   * the content of the resource to a human. The narrative need not encode all the structured data,
+   * but is required to contain sufficient detail to make it "clinically safe" for a human to just
+   * read the narrative. Resource definitions may define what content should be represented in the
+   * narrative to ensure clinical safety.
+   *
+   * Contained resources do not have a narrative. Resources that are not contained SHOULD have a
+   * narrative. In some cases, a resource may only have text with little or no additional discrete
+   * data (as long as all minOccurs=1 elements are satisfied). This may be necessary for data from
+   * legacy systems where information is captured as a "text blob" or where text is additionally
+   * entered raw or narrated and encoded information is added later.
+   */
+  override val text: Narrative? = null,
+  /**
+   * These resources do not have an independent existence apart from the resource that contains
+   * them - they cannot be identified independently, nor can they have their own independent
+   * transaction scope. This is allowed to be a Parameters resource if and only if it is referenced
+   * by a resource that provides context/meaning.
+   *
+   * This should never be done when the content can be identified properly, as once identification
+   * is lost, it is extremely difficult (and context dependent) to restore it again. Contained
+   * resources may have profiles and tags in their meta elements, but SHALL NOT have security
+   * labels. Contained resources may be a resource type defined in the FHIR specification, or an
+   * [additional resource](resource.html#additional).
+   */
+  override val contained: List<Resource> = listOf(),
+  /**
+   * May be used to represent additional information that is not part of the basic definition of the
+   * resource. To make the use of extensions safe and managable, there is a strict set of governance
+   * applied to the definition and use of extensions. Though any implementer can define an
+   * extension, there is a set of requirements that SHALL be met as part of the definition of the
+   * extension.
+   *
+   * There can be no stigma associated with the use of extensions by any application, project, or
+   * standard - regardless of the institution or jurisdiction that uses or defines the extensions.
+   * The use of extensions is what allows the FHIR specification to retain a core level of
+   * simplicity for everyone.
+   */
+  override val extension: List<Extension> = listOf(),
+  /**
+   * May be used to represent additional information that is not part of the basic definition of the
+   * resource and that modifies the understanding of the element that contains it and/or the
+   * understanding of the containing element's descendants. Usually modifier elements provide
+   * negation or qualification. To make the use of extensions safe and managable, there is a strict
+   * set of governance applied to the definition and use of extensions. Though any implementer is
+   * allowed to define an extension, there is a set of requirements that SHALL be met as part of the
+   * definition of the extension. Applications processing a resource are required to check for
+   * modifier extensions.
+   *
+   * Modifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource
+   * (including cannot change the meaning of modifierExtension itself).
+   *
+   * There can be no stigma associated with the use of extensions by any application, project, or
+   * standard - regardless of the institution or jurisdiction that uses or defines the extensions.
+   * The use of extensions is what allows the FHIR specification to retain a core level of
+   * simplicity for everyone.
+   */
+  override val modifierExtension: List<Extension> = listOf(),
+  /**
+   * Business identifiers assigned to this family member history by the performer or other systems
+   * which remain constant as the resource is updated and propagates from server to server.
+   *
+   * This is a business identifier, not a resource identifier (see
+   * [discussion](resource.html#identifiers)). It is best practice for the identifier to only appear
+   * on a single resource instance, however business practices may occasionally dictate that
+   * multiple resource instances with the same identifier can exist - possibly even with different
+   * resource types. For example, multiple Patient and a Person resource instance might share the
+   * same social insurance number.
+   */
+  public val identifier: List<Identifier> = listOf(),
+  /**
+   * A code specifying the status of the record of the family history of a specific family member.
+   *
+   * This element is labeled as a modifier because the status contains codes that mark the resource
+   * as not currently valid.
+   */
+  public val status: Enumeration<FamilyHistoryStatus>,
+  /** Describes why the family member's history is not available. */
+  public val dataAbsentReason: CodeableConcept? = null,
+  /**
+   * The person who this history concerns.
+   *
+   * This is not the family member.
+   */
+  public val patient: Reference,
+  /**
+   * The date (and possibly time) when the family member history was recorded or last updated.
+   *
+   * This should be captured even if the same as the date on the List aggregating the full family
+   * history.
+   */
+  public val date: DateTime? = null,
+  /** Individual who recorded the record and takes responsibility for its content. */
+  public val recorder: Reference? = null,
+  /** Individual or device that is making the family member history statement. */
+  public val asserter: Reference? = null,
+  /**
+   * This will either be a name or a description; e.g. "Aunt Susan", "my cousin with the red hair".
+   */
+  public val name: String? = null,
+  /** The type of relationship this person has to the patient (father, mother, brother etc.). */
+  public val relationship: CodeableConcept,
+  /**
+   * A context-specific sex value for the family member which can inform clinical decision making in
+   * relation to treatment of the patient. This element SHALL NOT be used to reflect the family
+   * member's gender identity.
+   *
+   * This element should ideally reflect the family member's sex characteristics. However, as
+   * reported information based on the knowledge of the patient or reporting friend/relative, there
+   * may be situations where the reported sex might not be totally accurate. E.g. 'Aunt Sue' might
+   * be XY rather than XX. Questions soliciting this information should be phrased to encourage
+   * capture of genetic sex where known. However, systems performing analysis should also allow for
+   * the possibility of imprecision with this element.
+   */
+  public val sex: CodeableConcept? = null,
+  /** The actual or approximate date of birth of the relative. */
+  public val born: Born? = null,
+  /** The age of the relative at the time the family member history is recorded. */
+  public val age: Age? = null,
+  /**
+   * Deceased flag or the actual or approximate age of the relative at the time of death for the
+   * family member history record.
+   */
+  public val deceased: Deceased? = null,
+  /**
+   * Describes why the family member history occurred in coded or textual form, or Indicates a
+   * Condition, Observation, AllergyIntolerance, or QuestionnaireResponse that justifies this family
+   * member history event.
+   *
+   * Textual reasons can be captured using reasonCode.text.
+   */
+  public val reason: List<CodeableReference> = listOf(),
+  /**
+   * This property allows a non condition-specific note to the made about the related person.
+   * Ideally, the note would be in the condition property, but this is not always possible.
+   */
+  public val note: List<Annotation> = listOf(),
+  /**
+   * The significant Conditions (or condition) that the family member had. This is a repeating
+   * section to allow a system to represent more than one condition per resource, though there is
+   * nothing stopping multiple resources - one per condition.
+   */
+  public val condition: List<Condition> = listOf(),
+  /**
+   * The significant Procedures (or procedure) that the family member had. This is a repeating
+   * section to allow a system to represent more than one procedure per resource, though there is
+   * nothing stopping multiple resources - one per procedure.
+   */
+  public val procedure: List<Procedure> = listOf(),
+) : DomainResource() {
+  override fun toBuilder(): Builder {
+    val builder =
+      Builder(
+        status,
+        patient.toBuilder(),
+        relationship.toBuilder(),
+      )
+    builder.id = id
+    builder.meta = meta?.toBuilder()
+    builder.implicitRules = implicitRules?.toBuilder()
+    builder.language = language?.toBuilder()
+    builder.text = text?.toBuilder()
+    builder.contained = contained.toBuilderList()
+    builder.extension = extension.toBuilderList()
+    builder.modifierExtension = modifierExtension.toBuilderList()
+    builder.identifier = identifier.toBuilderList()
+    builder.dataAbsentReason = dataAbsentReason?.toBuilder()
+    builder.date = date?.toBuilder()
+    builder.recorder = recorder?.toBuilder()
+    builder.asserter = asserter?.toBuilder()
+    builder.name = name?.toBuilder()
+    builder.sex = sex?.toBuilder()
+    builder.born = born
+    builder.age = age
+    builder.deceased = deceased
+    builder.reason = reason.toBuilderList()
+    builder.note = note.toBuilderList()
+    builder.condition = condition.toBuilderList()
+    builder.procedure = procedure.toBuilderList()
+    return builder
+  }
+
+  /**
+   * The significant Conditions (or condition) that the family member had. This is a repeating
+   * section to allow a system to represent more than one condition per resource, though there is
+   * nothing stopping multiple resources - one per condition.
+   */
+  @Serializable(with = FamilyMemberHistoryConditionSerializer::class)
+  public data class Condition(
+    /**
+     * Unique id for the element within a resource (for internal references). This may be any string
+     * value that does not contain spaces.
+     */
+    override val id: kotlin.String? = null,
+    /**
+     * May be used to represent additional information that is not part of the basic definition of
+     * the element. To make the use of extensions safe and managable, there is a strict set of
+     * governance applied to the definition and use of extensions. Though any implementer can define
+     * an extension, there is a set of requirements that SHALL be met as part of the definition of
+     * the extension.
+     *
+     * There can be no stigma associated with the use of extensions by any application, project, or
+     * standard - regardless of the institution or jurisdiction that uses or defines the extensions.
+     * The use of extensions is what allows the FHIR specification to retain a core level of
+     * simplicity for everyone.
+     */
+    override val extension: List<Extension> = listOf(),
+    /**
+     * May be used to represent additional information that is not part of the basic definition of
+     * the element and that modifies the understanding of the element in which it is contained
+     * and/or the understanding of the containing element's descendants. Usually modifier elements
+     * provide negation or qualification. To make the use of extensions safe and managable, there is
+     * a strict set of governance applied to the definition and use of extensions. Though any
+     * implementer can define an extension, there is a set of requirements that SHALL be met as part
+     * of the definition of the extension. Applications processing a resource are required to check
+     * for modifier extensions.
+     *
+     * Modifier extensions SHALL NOT change the meaning of any elements on Resource or
+     * DomainResource (including cannot change the meaning of modifierExtension itself).
+     *
+     * There can be no stigma associated with the use of extensions by any application, project, or
+     * standard - regardless of the institution or jurisdiction that uses or defines the extensions.
+     * The use of extensions is what allows the FHIR specification to retain a core level of
+     * simplicity for everyone.
+     */
+    override val modifierExtension: List<Extension> = listOf(),
+    /**
+     * The actual condition, allergy, or intolerance specified. Could be a coded condition (like MI
+     * or Diabetes) or a less specific string like 'cancer' depending on how much is known about the
+     * condition and the capabilities of the creating system.
+     */
+    public val code: CodeableConcept,
+    /**
+     * Indicates what happened following the condition. If the condition resulted in death, deceased
+     * date is captured on the relation.
+     */
+    public val outcome: CodeableConcept? = null,
+    /**
+     * This condition contributed to the cause of death of the related person. If contributedToDeath
+     * is not populated, then it is unknown.
+     */
+    public val contributedToDeath: Boolean? = null,
+    /**
+     * Either the age of onset, range of approximate age or descriptive string can be recorded. For
+     * conditions with multiple occurrences, this describes the first known occurrence.
+     */
+    public val onset: Onset? = null,
+    /** An area where general notes can be placed about this specific condition. */
+    public val note: List<Annotation> = listOf(),
+  ) : BackboneElement(), FhirBuildable {
+    override fun toBuilder(): Builder {
+      val builder = Builder(code.toBuilder())
+      builder.id = id
+      builder.extension = extension.toBuilderList()
+      builder.modifierExtension = modifierExtension.toBuilderList()
+      builder.outcome = outcome?.toBuilder()
+      builder.contributedToDeath = contributedToDeath?.toBuilder()
+      builder.onset = onset
+      builder.note = note.toBuilderList()
+      return builder
+    }
+
+    public sealed interface Onset : FhirChoice {
+      public fun asAge(): Age? = this as? Age
+
+      public fun asRange(): Range? = this as? Range
+
+      public fun asPeriod(): Period? = this as? Period
+
+      public fun asString(): String? = this as? String
+
+      public data class Age(override val `value`: dev.ohs.fhir.model.Age) : Onset
+
+      public data class Range(override val `value`: dev.ohs.fhir.model.Range) : Onset
+
+      public data class Period(override val `value`: dev.ohs.fhir.model.Period) : Onset
+
+      public data class String(override val `value`: dev.ohs.fhir.model.String) : Onset
+
+      public companion object {
+        internal fun from(
+          ageValue: dev.ohs.fhir.model.Age?,
+          rangeValue: dev.ohs.fhir.model.Range?,
+          periodValue: dev.ohs.fhir.model.Period?,
+          stringValue: dev.ohs.fhir.model.String?,
+        ): Onset? {
+          if (ageValue != null) return Age(ageValue)
+          if (rangeValue != null) return Range(rangeValue)
+          if (periodValue != null) return Period(periodValue)
+          if (stringValue != null) return String(stringValue)
+          return null
+        }
+      }
+    }
+
+    public class Builder(
+      /**
+       * The actual condition, allergy, or intolerance specified. Could be a coded condition (like
+       * MI or Diabetes) or a less specific string like 'cancer' depending on how much is known
+       * about the condition and the capabilities of the creating system.
+       */
+      public var code: CodeableConcept.Builder
+    ) : FhirBuilder {
+      /**
+       * Unique id for the element within a resource (for internal references). This may be any
+       * string value that does not contain spaces.
+       */
+      public var id: kotlin.String? = null
+
+      /**
+       * May be used to represent additional information that is not part of the basic definition of
+       * the element. To make the use of extensions safe and managable, there is a strict set of
+       * governance applied to the definition and use of extensions. Though any implementer can
+       * define an extension, there is a set of requirements that SHALL be met as part of the
+       * definition of the extension.
+       *
+       * There can be no stigma associated with the use of extensions by any application, project,
+       * or standard - regardless of the institution or jurisdiction that uses or defines the
+       * extensions. The use of extensions is what allows the FHIR specification to retain a core
+       * level of simplicity for everyone.
+       */
+      public var extension: MutableList<Extension.Builder> = mutableListOf()
+
+      /**
+       * May be used to represent additional information that is not part of the basic definition of
+       * the element and that modifies the understanding of the element in which it is contained
+       * and/or the understanding of the containing element's descendants. Usually modifier elements
+       * provide negation or qualification. To make the use of extensions safe and managable, there
+       * is a strict set of governance applied to the definition and use of extensions. Though any
+       * implementer can define an extension, there is a set of requirements that SHALL be met as
+       * part of the definition of the extension. Applications processing a resource are required to
+       * check for modifier extensions.
+       *
+       * Modifier extensions SHALL NOT change the meaning of any elements on Resource or
+       * DomainResource (including cannot change the meaning of modifierExtension itself).
+       *
+       * There can be no stigma associated with the use of extensions by any application, project,
+       * or standard - regardless of the institution or jurisdiction that uses or defines the
+       * extensions. The use of extensions is what allows the FHIR specification to retain a core
+       * level of simplicity for everyone.
+       */
+      public var modifierExtension: MutableList<Extension.Builder> = mutableListOf()
+
+      /**
+       * Indicates what happened following the condition. If the condition resulted in death,
+       * deceased date is captured on the relation.
+       */
+      public var outcome: CodeableConcept.Builder? = null
+
+      /**
+       * This condition contributed to the cause of death of the related person. If
+       * contributedToDeath is not populated, then it is unknown.
+       */
+      public var contributedToDeath: Boolean.Builder? = null
+
+      /**
+       * Either the age of onset, range of approximate age or descriptive string can be recorded.
+       * For conditions with multiple occurrences, this describes the first known occurrence.
+       */
+      public var onset: Onset? = null
+
+      /** An area where general notes can be placed about this specific condition. */
+      public var note: MutableList<Annotation.Builder> = mutableListOf()
+
+      override fun build(): Condition =
+        Condition(
+          id = id,
+          extension = extension.buildList(),
+          modifierExtension = modifierExtension.buildList(),
+          code = code.build(),
+          outcome = outcome?.build(),
+          contributedToDeath = contributedToDeath?.build(),
+          onset = onset,
+          note = note.buildList(),
+        )
+    }
+  }
+
+  /**
+   * The significant Procedures (or procedure) that the family member had. This is a repeating
+   * section to allow a system to represent more than one procedure per resource, though there is
+   * nothing stopping multiple resources - one per procedure.
+   */
+  @Serializable(with = FamilyMemberHistoryProcedureSerializer::class)
+  public data class Procedure(
+    /**
+     * Unique id for the element within a resource (for internal references). This may be any string
+     * value that does not contain spaces.
+     */
+    override val id: kotlin.String? = null,
+    /**
+     * May be used to represent additional information that is not part of the basic definition of
+     * the element. To make the use of extensions safe and managable, there is a strict set of
+     * governance applied to the definition and use of extensions. Though any implementer can define
+     * an extension, there is a set of requirements that SHALL be met as part of the definition of
+     * the extension.
+     *
+     * There can be no stigma associated with the use of extensions by any application, project, or
+     * standard - regardless of the institution or jurisdiction that uses or defines the extensions.
+     * The use of extensions is what allows the FHIR specification to retain a core level of
+     * simplicity for everyone.
+     */
+    override val extension: List<Extension> = listOf(),
+    /**
+     * May be used to represent additional information that is not part of the basic definition of
+     * the element and that modifies the understanding of the element in which it is contained
+     * and/or the understanding of the containing element's descendants. Usually modifier elements
+     * provide negation or qualification. To make the use of extensions safe and managable, there is
+     * a strict set of governance applied to the definition and use of extensions. Though any
+     * implementer can define an extension, there is a set of requirements that SHALL be met as part
+     * of the definition of the extension. Applications processing a resource are required to check
+     * for modifier extensions.
+     *
+     * Modifier extensions SHALL NOT change the meaning of any elements on Resource or
+     * DomainResource (including cannot change the meaning of modifierExtension itself).
+     *
+     * There can be no stigma associated with the use of extensions by any application, project, or
+     * standard - regardless of the institution or jurisdiction that uses or defines the extensions.
+     * The use of extensions is what allows the FHIR specification to retain a core level of
+     * simplicity for everyone.
+     */
+    override val modifierExtension: List<Extension> = listOf(),
+    /**
+     * The actual procedure specified. Could be a coded procedure or a less specific string
+     * depending on how much is known about the procedure and the capabilities of the creating
+     * system.
+     */
+    public val code: CodeableConcept,
+    /**
+     * Indicates what happened following the procedure. If the procedure resulted in death, deceased
+     * date is captured on the relation.
+     */
+    public val outcome: CodeableConcept? = null,
+    /**
+     * This procedure contributed to the cause of death of the related person. If contributedToDeath
+     * is not populated, then it is unknown.
+     */
+    public val contributedToDeath: Boolean? = null,
+    /**
+     * Estimated or actual date, date-time, period, or age when the procedure was performed. Allows
+     * a period to support complex procedures that span more than one date, and also allows for the
+     * length of the procedure to be captured.
+     */
+    public val performed: Performed? = null,
+    /** An area where general notes can be placed about this specific procedure. */
+    public val note: List<Annotation> = listOf(),
+  ) : BackboneElement(), FhirBuildable {
+    override fun toBuilder(): Builder {
+      val builder = Builder(code.toBuilder())
+      builder.id = id
+      builder.extension = extension.toBuilderList()
+      builder.modifierExtension = modifierExtension.toBuilderList()
+      builder.outcome = outcome?.toBuilder()
+      builder.contributedToDeath = contributedToDeath?.toBuilder()
+      builder.performed = performed
+      builder.note = note.toBuilderList()
+      return builder
+    }
+
+    public sealed interface Performed : FhirChoice {
+      public fun asAge(): Age? = this as? Age
+
+      public fun asRange(): Range? = this as? Range
+
+      public fun asPeriod(): Period? = this as? Period
+
+      public fun asString(): String? = this as? String
+
+      public fun asDateTime(): DateTime? = this as? DateTime
+
+      public data class Age(override val `value`: dev.ohs.fhir.model.Age) : Performed
+
+      public data class Range(override val `value`: dev.ohs.fhir.model.Range) : Performed
+
+      public data class Period(override val `value`: dev.ohs.fhir.model.Period) : Performed
+
+      public data class String(override val `value`: dev.ohs.fhir.model.String) : Performed
+
+      public data class DateTime(override val `value`: dev.ohs.fhir.model.DateTime) : Performed
+
+      public companion object {
+        internal fun from(
+          ageValue: dev.ohs.fhir.model.Age?,
+          rangeValue: dev.ohs.fhir.model.Range?,
+          periodValue: dev.ohs.fhir.model.Period?,
+          stringValue: dev.ohs.fhir.model.String?,
+          dateTimeValue: dev.ohs.fhir.model.DateTime?,
+        ): Performed? {
+          if (ageValue != null) return Age(ageValue)
+          if (rangeValue != null) return Range(rangeValue)
+          if (periodValue != null) return Period(periodValue)
+          if (stringValue != null) return String(stringValue)
+          if (dateTimeValue != null) return DateTime(dateTimeValue)
+          return null
+        }
+      }
+    }
+
+    public class Builder(
+      /**
+       * The actual procedure specified. Could be a coded procedure or a less specific string
+       * depending on how much is known about the procedure and the capabilities of the creating
+       * system.
+       */
+      public var code: CodeableConcept.Builder
+    ) : FhirBuilder {
+      /**
+       * Unique id for the element within a resource (for internal references). This may be any
+       * string value that does not contain spaces.
+       */
+      public var id: kotlin.String? = null
+
+      /**
+       * May be used to represent additional information that is not part of the basic definition of
+       * the element. To make the use of extensions safe and managable, there is a strict set of
+       * governance applied to the definition and use of extensions. Though any implementer can
+       * define an extension, there is a set of requirements that SHALL be met as part of the
+       * definition of the extension.
+       *
+       * There can be no stigma associated with the use of extensions by any application, project,
+       * or standard - regardless of the institution or jurisdiction that uses or defines the
+       * extensions. The use of extensions is what allows the FHIR specification to retain a core
+       * level of simplicity for everyone.
+       */
+      public var extension: MutableList<Extension.Builder> = mutableListOf()
+
+      /**
+       * May be used to represent additional information that is not part of the basic definition of
+       * the element and that modifies the understanding of the element in which it is contained
+       * and/or the understanding of the containing element's descendants. Usually modifier elements
+       * provide negation or qualification. To make the use of extensions safe and managable, there
+       * is a strict set of governance applied to the definition and use of extensions. Though any
+       * implementer can define an extension, there is a set of requirements that SHALL be met as
+       * part of the definition of the extension. Applications processing a resource are required to
+       * check for modifier extensions.
+       *
+       * Modifier extensions SHALL NOT change the meaning of any elements on Resource or
+       * DomainResource (including cannot change the meaning of modifierExtension itself).
+       *
+       * There can be no stigma associated with the use of extensions by any application, project,
+       * or standard - regardless of the institution or jurisdiction that uses or defines the
+       * extensions. The use of extensions is what allows the FHIR specification to retain a core
+       * level of simplicity for everyone.
+       */
+      public var modifierExtension: MutableList<Extension.Builder> = mutableListOf()
+
+      /**
+       * Indicates what happened following the procedure. If the procedure resulted in death,
+       * deceased date is captured on the relation.
+       */
+      public var outcome: CodeableConcept.Builder? = null
+
+      /**
+       * This procedure contributed to the cause of death of the related person. If
+       * contributedToDeath is not populated, then it is unknown.
+       */
+      public var contributedToDeath: Boolean.Builder? = null
+
+      /**
+       * Estimated or actual date, date-time, period, or age when the procedure was performed.
+       * Allows a period to support complex procedures that span more than one date, and also allows
+       * for the length of the procedure to be captured.
+       */
+      public var performed: Performed? = null
+
+      /** An area where general notes can be placed about this specific procedure. */
+      public var note: MutableList<Annotation.Builder> = mutableListOf()
+
+      override fun build(): Procedure =
+        Procedure(
+          id = id,
+          extension = extension.buildList(),
+          modifierExtension = modifierExtension.buildList(),
+          code = code.build(),
+          outcome = outcome?.build(),
+          contributedToDeath = contributedToDeath?.build(),
+          performed = performed,
+          note = note.buildList(),
+        )
+    }
+  }
+
+  public sealed interface Born : FhirChoice {
+    public fun asPeriod(): Period? = this as? Period
+
+    public fun asDate(): Date? = this as? Date
+
+    public fun asString(): String? = this as? String
+
+    public data class Period(override val `value`: dev.ohs.fhir.model.Period) : Born
+
+    public data class Date(override val `value`: dev.ohs.fhir.model.Date) : Born
+
+    public data class String(override val `value`: dev.ohs.fhir.model.String) : Born
+
+    public companion object {
+      internal fun from(
+        periodValue: dev.ohs.fhir.model.Period?,
+        dateValue: dev.ohs.fhir.model.Date?,
+        stringValue: dev.ohs.fhir.model.String?,
+      ): Born? {
+        if (periodValue != null) return Period(periodValue)
+        if (dateValue != null) return Date(dateValue)
+        if (stringValue != null) return String(stringValue)
+        return null
+      }
+    }
+  }
+
+  public sealed interface Age : FhirChoice {
+    public fun asAge(): Age? = this as? Age
+
+    public fun asRange(): Range? = this as? Range
+
+    public fun asString(): String? = this as? String
+
+    public data class Age(override val `value`: dev.ohs.fhir.model.Age) : FamilyMemberHistory.Age
+
+    public data class Range(override val `value`: dev.ohs.fhir.model.Range) :
+      FamilyMemberHistory.Age
+
+    public data class String(override val `value`: dev.ohs.fhir.model.String) :
+      FamilyMemberHistory.Age
+
+    public companion object {
+      internal fun from(
+        ageValue: dev.ohs.fhir.model.Age?,
+        rangeValue: dev.ohs.fhir.model.Range?,
+        stringValue: dev.ohs.fhir.model.String?,
+      ): FamilyMemberHistory.Age? {
+        if (ageValue != null) return Age(ageValue)
+        if (rangeValue != null) return Range(rangeValue)
+        if (stringValue != null) return String(stringValue)
+        return null
+      }
+    }
+  }
+
+  public sealed interface Deceased : FhirChoice {
+    public fun asBoolean(): Boolean? = this as? Boolean
+
+    public fun asAge(): Age? = this as? Age
+
+    public fun asRange(): Range? = this as? Range
+
+    public fun asDate(): Date? = this as? Date
+
+    public fun asString(): String? = this as? String
+
+    public data class Boolean(override val `value`: dev.ohs.fhir.model.Boolean) : Deceased
+
+    public data class Age(override val `value`: dev.ohs.fhir.model.Age) : Deceased
+
+    public data class Range(override val `value`: dev.ohs.fhir.model.Range) : Deceased
+
+    public data class Date(override val `value`: dev.ohs.fhir.model.Date) : Deceased
+
+    public data class String(override val `value`: dev.ohs.fhir.model.String) : Deceased
+
+    public companion object {
+      internal fun from(
+        booleanValue: dev.ohs.fhir.model.Boolean?,
+        ageValue: dev.ohs.fhir.model.Age?,
+        rangeValue: dev.ohs.fhir.model.Range?,
+        dateValue: dev.ohs.fhir.model.Date?,
+        stringValue: dev.ohs.fhir.model.String?,
+      ): Deceased? {
+        if (booleanValue != null) return Boolean(booleanValue)
+        if (ageValue != null) return Age(ageValue)
+        if (rangeValue != null) return Range(rangeValue)
+        if (dateValue != null) return Date(dateValue)
+        if (stringValue != null) return String(stringValue)
+        return null
+      }
+    }
+  }
+
+  public class Builder(
+    /**
+     * A code specifying the status of the record of the family history of a specific family member.
+     *
+     * This element is labeled as a modifier because the status contains codes that mark the
+     * resource as not currently valid.
+     */
+    public var status: Enumeration<FamilyHistoryStatus>,
+    /**
+     * The person who this history concerns.
+     *
+     * This is not the family member.
+     */
+    public var patient: Reference.Builder,
+    /** The type of relationship this person has to the patient (father, mother, brother etc.). */
+    public var relationship: CodeableConcept.Builder,
+  ) : DomainResource.Builder() {
+    /**
+     * The logical id of the resource, as used in the URL for the resource. Once assigned, this
+     * value never changes.
+     *
+     * Within the context of the FHIR RESTful interactions, the resource has an id except for cases
+     * like the create and conditional update. Otherwise, the use of the resource id depends on the
+     * given use case.
+     */
+    override var id: kotlin.String? = null
+
+    /**
+     * The metadata about the resource. This is content that is maintained by the infrastructure.
+     * Changes to the content might not always be associated with version changes to the resource.
+     */
+    public var meta: Meta.Builder? = null
+
+    /**
+     * A reference to a set of rules that were followed when the resource was constructed, and which
+     * must be understood when processing the content. Often, this is a reference to an
+     * implementation guide that defines the special rules along with other profiles etc. For
+     * DomainResources, if more than one implicitRules policy applies, additional policies may be
+     * conveyed using the
+     * [additionalImplicitRules](https://build.fhir.org/ig/HL7/fhir-extensions/StructureDefinition-additionalImplicitRules.html)
+     * extension.
+     *
+     * Asserting this rule set restricts the content to be only understood by a limited set of
+     * trading partners. This inherently limits the usefulness of the data in the long term.
+     * However, the existing health eco-system is highly fractured, and not yet ready to define,
+     * collect, and exchange data in a generally computable sense. Wherever possible, implementers
+     * and/or specification writers should avoid using this element. Often, when used, the URL is a
+     * reference to an implementation guide that defines these special rules as part of its
+     * narrative along with other profiles, value sets, etc.
+     */
+    public var implicitRules: Uri.Builder? = null
+
+    /**
+     * The base language in which the resource is written.
+     *
+     * Language is provided to support indexing and accessibility (typically, services such as text
+     * to speech use the language tag). The html language tag in the narrative applies to the
+     * narrative. The language tag on the resource may be used to specify the language of other
+     * presentations generated from the data in the resource. Not all the content has to be in the
+     * base language. The Resource.language should not be assumed to apply to the narrative
+     * automatically. If a language is specified, it should it also be specified on the div element
+     * in the html (see rules in HTML5 for information about the relationship between xml:lang and
+     * the html lang attribute).
+     */
+    public var language: Code.Builder? = null
+
+    /**
+     * A human-readable narrative that contains a summary of the resource and can be used to
+     * represent the content of the resource to a human. The narrative need not encode all the
+     * structured data, but is required to contain sufficient detail to make it "clinically safe"
+     * for a human to just read the narrative. Resource definitions may define what content should
+     * be represented in the narrative to ensure clinical safety.
+     *
+     * Contained resources do not have a narrative. Resources that are not contained SHOULD have a
+     * narrative. In some cases, a resource may only have text with little or no additional discrete
+     * data (as long as all minOccurs=1 elements are satisfied). This may be necessary for data from
+     * legacy systems where information is captured as a "text blob" or where text is additionally
+     * entered raw or narrated and encoded information is added later.
+     */
+    public var text: Narrative.Builder? = null
+
+    /**
+     * These resources do not have an independent existence apart from the resource that contains
+     * them - they cannot be identified independently, nor can they have their own independent
+     * transaction scope. This is allowed to be a Parameters resource if and only if it is
+     * referenced by a resource that provides context/meaning.
+     *
+     * This should never be done when the content can be identified properly, as once identification
+     * is lost, it is extremely difficult (and context dependent) to restore it again. Contained
+     * resources may have profiles and tags in their meta elements, but SHALL NOT have security
+     * labels. Contained resources may be a resource type defined in the FHIR specification, or an
+     * [additional resource](resource.html#additional).
+     */
+    public var contained: MutableList<Resource.Builder> = mutableListOf()
+
+    /**
+     * May be used to represent additional information that is not part of the basic definition of
+     * the resource. To make the use of extensions safe and managable, there is a strict set of
+     * governance applied to the definition and use of extensions. Though any implementer can define
+     * an extension, there is a set of requirements that SHALL be met as part of the definition of
+     * the extension.
+     *
+     * There can be no stigma associated with the use of extensions by any application, project, or
+     * standard - regardless of the institution or jurisdiction that uses or defines the extensions.
+     * The use of extensions is what allows the FHIR specification to retain a core level of
+     * simplicity for everyone.
+     */
+    public var extension: MutableList<Extension.Builder> = mutableListOf()
+
+    /**
+     * May be used to represent additional information that is not part of the basic definition of
+     * the resource and that modifies the understanding of the element that contains it and/or the
+     * understanding of the containing element's descendants. Usually modifier elements provide
+     * negation or qualification. To make the use of extensions safe and managable, there is a
+     * strict set of governance applied to the definition and use of extensions. Though any
+     * implementer is allowed to define an extension, there is a set of requirements that SHALL be
+     * met as part of the definition of the extension. Applications processing a resource are
+     * required to check for modifier extensions.
+     *
+     * Modifier extensions SHALL NOT change the meaning of any elements on Resource or
+     * DomainResource (including cannot change the meaning of modifierExtension itself).
+     *
+     * There can be no stigma associated with the use of extensions by any application, project, or
+     * standard - regardless of the institution or jurisdiction that uses or defines the extensions.
+     * The use of extensions is what allows the FHIR specification to retain a core level of
+     * simplicity for everyone.
+     */
+    public var modifierExtension: MutableList<Extension.Builder> = mutableListOf()
+
+    /**
+     * Business identifiers assigned to this family member history by the performer or other systems
+     * which remain constant as the resource is updated and propagates from server to server.
+     *
+     * This is a business identifier, not a resource identifier (see
+     * [discussion](resource.html#identifiers)). It is best practice for the identifier to only
+     * appear on a single resource instance, however business practices may occasionally dictate
+     * that multiple resource instances with the same identifier can exist - possibly even with
+     * different resource types. For example, multiple Patient and a Person resource instance might
+     * share the same social insurance number.
+     */
+    public var identifier: MutableList<Identifier.Builder> = mutableListOf()
+
+    /** Describes why the family member's history is not available. */
+    public var dataAbsentReason: CodeableConcept.Builder? = null
+
+    /**
+     * The date (and possibly time) when the family member history was recorded or last updated.
+     *
+     * This should be captured even if the same as the date on the List aggregating the full family
+     * history.
+     */
+    public var date: DateTime.Builder? = null
+
+    /** Individual who recorded the record and takes responsibility for its content. */
+    public var recorder: Reference.Builder? = null
+
+    /** Individual or device that is making the family member history statement. */
+    public var asserter: Reference.Builder? = null
+
+    /**
+     * This will either be a name or a description; e.g. "Aunt Susan", "my cousin with the red
+     * hair".
+     */
+    public var name: String.Builder? = null
+
+    /**
+     * A context-specific sex value for the family member which can inform clinical decision making
+     * in relation to treatment of the patient. This element SHALL NOT be used to reflect the family
+     * member's gender identity.
+     *
+     * This element should ideally reflect the family member's sex characteristics. However, as
+     * reported information based on the knowledge of the patient or reporting friend/relative,
+     * there may be situations where the reported sex might not be totally accurate. E.g. 'Aunt Sue'
+     * might be XY rather than XX. Questions soliciting this information should be phrased to
+     * encourage capture of genetic sex where known. However, systems performing analysis should
+     * also allow for the possibility of imprecision with this element.
+     */
+    public var sex: CodeableConcept.Builder? = null
+
+    /** The actual or approximate date of birth of the relative. */
+    public var born: Born? = null
+
+    /** The age of the relative at the time the family member history is recorded. */
+    public var age: Age? = null
+
+    /**
+     * Deceased flag or the actual or approximate age of the relative at the time of death for the
+     * family member history record.
+     */
+    public var deceased: Deceased? = null
+
+    /**
+     * Describes why the family member history occurred in coded or textual form, or Indicates a
+     * Condition, Observation, AllergyIntolerance, or QuestionnaireResponse that justifies this
+     * family member history event.
+     *
+     * Textual reasons can be captured using reasonCode.text.
+     */
+    public var reason: MutableList<CodeableReference.Builder> = mutableListOf()
+
+    /**
+     * This property allows a non condition-specific note to the made about the related person.
+     * Ideally, the note would be in the condition property, but this is not always possible.
+     */
+    public var note: MutableList<Annotation.Builder> = mutableListOf()
+
+    /**
+     * The significant Conditions (or condition) that the family member had. This is a repeating
+     * section to allow a system to represent more than one condition per resource, though there is
+     * nothing stopping multiple resources - one per condition.
+     */
+    public var condition: MutableList<Condition.Builder> = mutableListOf()
+
+    /**
+     * The significant Procedures (or procedure) that the family member had. This is a repeating
+     * section to allow a system to represent more than one procedure per resource, though there is
+     * nothing stopping multiple resources - one per procedure.
+     */
+    public var procedure: MutableList<Procedure.Builder> = mutableListOf()
+
+    override fun build(): FamilyMemberHistory =
+      FamilyMemberHistory(
+        id = id,
+        meta = meta?.build(),
+        implicitRules = implicitRules?.build(),
+        language = language?.build(),
+        text = text?.build(),
+        contained = contained.buildList(),
+        extension = extension.buildList(),
+        modifierExtension = modifierExtension.buildList(),
+        identifier = identifier.buildList(),
+        status = status,
+        dataAbsentReason = dataAbsentReason?.build(),
+        patient = patient.build(),
+        date = date?.build(),
+        recorder = recorder?.build(),
+        asserter = asserter?.build(),
+        name = name?.build(),
+        relationship = relationship.build(),
+        sex = sex?.build(),
+        born = born,
+        age = age,
+        deceased = deceased,
+        reason = reason.buildList(),
+        note = note.buildList(),
+        condition = condition.buildList(),
+        procedure = procedure.buildList(),
+      )
+  }
+}

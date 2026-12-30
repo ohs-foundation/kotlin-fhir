@@ -27,7 +27,6 @@ import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.TypeVariableName
 import dev.ohs.fhir.codegen.schema.sanitizeKDoc
-import kotlin.text.substringAfterLast
 
 /**
  * Generates [FileSpec] for a FHIR `Enumeration` type bound to a specific set of codes. It is an
@@ -35,23 +34,12 @@ import kotlin.text.substringAfterLast
  * list
  */
 object EnumerationFileSpecGenerator {
-  private const val R4 = "r4"
-  private const val R4B = "r4b"
-  private const val R5 = "r5"
-
-  fun generate(packageName: String): FileSpec {
+  fun generate(packageName: String, hasPrimitiveType: Boolean): FileSpec {
     val enumerationTypeSpec =
       TypeSpec.classBuilder("Enumeration")
         .addModifiers(KModifier.DATA)
         .apply {
-          val version = packageName.substringAfterLast('.')
-          val baseClassName =
-            when (version) {
-              R4,
-              R4B -> "Element"
-              R5 -> "PrimitiveType"
-              else -> error("Enum generation is not supported for version: $version")
-            }
+          val baseClassName = if (hasPrimitiveType) "PrimitiveType" else "Element"
           val typeVariable = TypeVariableName("T", ClassName(packageName, "FhirEnum"))
           val extensionClassName = ClassName(packageName, "Extension")
           val elementClassName = ClassName(packageName, "Element")
@@ -111,7 +99,7 @@ object EnumerationFileSpecGenerator {
               .build()
           )
           superclass(ClassName(packageName, baseClassName))
-          if (version == R4 || version == R4B) {
+          if (!hasPrimitiveType) {
             addSuperclassConstructorParameter("id")
             addSuperclassConstructorParameter("extension")
           }

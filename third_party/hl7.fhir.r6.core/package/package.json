@@ -1,0 +1,19 @@
+{
+  "name" : "hl7.fhir.r6.core",
+  "version" : "6.0.0-snapshot1",
+  "tools-version" : 3,
+  "type" : "Core",
+  "date" : "20260910165024",
+  "license" : "CC0-1.0",
+  "canonical" : "http://hl7.org/fhir",
+  "url" : "http://hl7.org/fhir/6.0.0-ballot5",
+  "title" : "FHIR Core package",
+  "description" : "FHIR Core package - the NPM package that contains all the definitions for the base FHIR specification (built Thu, Sep 10, 2026 16:50+1000+10:00)",
+  "fhirVersions" : ["6.0.0-snapshot1"],
+  "author" : "HL7 Inc",
+  "homepage" : "file:/Users/grahame/work/r6/publish/",
+  "directories" : {
+    "lib" : "package",
+    "example" : "example"
+  }
+}

@@ -175,6 +175,7 @@ object EnumTypeSpecGenerator {
       "<>",
       "!=" -> return "NotEqualTo"
       "=" -> return "EqualTo"
+      "~" -> return "Approximately"
       "*" -> return "Multiply"
       "+" -> return "Plus"
       "-" -> return "Minus"

@@ -9,8 +9,9 @@ Kotlin identifiers, as well as the value sets excluded from enum generation.
 The enum constants are derived from `ValueSet` definitions in the expansion packages for
 [R4](https://github.com/ohs-foundation/kotlin-fhir/tree/main/third_party/hl7.fhir.r4.expansions/package),
 [R4B](https://github.com/ohs-foundation/kotlin-fhir/tree/main/third_party/hl7.fhir.r4b.expansions/package),
+[R5](https://github.com/ohs-foundation/kotlin-fhir/tree/main/third_party/hl7.fhir.r5.expansions/package),
 and
-[R5](https://github.com/ohs-foundation/kotlin-fhir/tree/main/third_party/hl7.fhir.r5.expansions/package).
+[R6](https://github.com/ohs-foundation/kotlin-fhir/tree/main/third_party/hl7.fhir.r6.expansions/package) (used by the current FHIR model in `fhir-model`).
 Each `ValueSet` includes codes from one or more `CodeSystem` resources it references.
 
 | FHIR concept                                             | Kotlin concept                                |
@@ -32,6 +33,7 @@ is converted to PascalCase to match Kotlin style guidelines.
 |        |                                                                                               | `<=`                                                                                                                              | `LessThanOrEqualTo`    |
 |        |                                                                                               | `!=` or `<>`                                                                                                                      | `NotEqualTo`           |
 |        |                                                                                               | `=`                                                                                                                               | `EqualTo`              |
+|        |                                                                                               | `~`                                                                                                                               | `Approximately`        |
 |        |                                                                                               | `*`                                                                                                                               | `Multiply`             |
 |        |                                                                                               | `+`                                                                                                                               | `Plus`                 |
 |        |                                                                                               | `-`                                                                                                                               | `Minus`                |
@@ -45,11 +47,11 @@ is converted to PascalCase to match Kotlin style guidelines.
 
 The following FHIR value sets are excluded from Kotlin enum generation:
 
-| ValueSet URL                                                                               | Reason for Exclusion                                                       | Affected Version(s) |
-|:-------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------|:--------------------|
-| [`http://hl7.org/fhir/ValueSet/mimetypes`](http://hl7.org/fhir/ValueSet/mimetypes)         | This value set is infinite                                                 | `R4`, `R4B`, `R5`   |
-| [`http://hl7.org/fhir/ValueSet/all-languages`](http://hl7.org/fhir/ValueSet/all-languages) | This value set is infinite                                                 | `R4`, `R4B`, `R5`   |
-| [`http://hl7.org/fhir/ValueSet/use-context`](http://hl7.org/fhir/ValueSet/use-context)     | This value set has >3800 codes when expanded, and hence cannot be compiled | `R4`, `R4B`, `R5`   |
+| ValueSet URL                                                                               | Reason for Exclusion                                                       | Affected Version(s)              |
+|:-------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------|:---------------------------------|
+| [`http://hl7.org/fhir/ValueSet/mimetypes`](http://hl7.org/fhir/ValueSet/mimetypes)         | This value set is infinite                                                 | `R4`, `R4B`, `R5`, current        |
+| [`http://hl7.org/fhir/ValueSet/all-languages`](http://hl7.org/fhir/ValueSet/all-languages) | This value set is infinite                                                 | `R4`, `R4B`, `R5`, current        |
+| [`http://hl7.org/fhir/ValueSet/use-context`](http://hl7.org/fhir/ValueSet/use-context)     | This value set has >3800 codes when expanded, and hence cannot be compiled | `R4`, `R4B`, `R5`, current        |
 
 ## Required bindings generated as extensible
 
@@ -58,6 +60,6 @@ set. The following value sets have a `required` binding whose description allows
 them are typed as `ExtensibleEnumeration<T>` instead. Codes in the value set are still available as enum constants;
 other codes are kept as `ExtensibleEnumeration.Custom`.
 
-| ValueSet URL                                                                             | Reason                                                                                                                                                                                                                   | Affected Version(s) |
-|:-----------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------|
-| [`http://hl7.org/fhir/ValueSet/spdx-license`](http://hl7.org/fhir/ValueSet/spdx-license) | The binding of `ImplementationGuide.license` states "The binding is required but new SPDX license Identifiers are allowed to be used". The value set is a fixed list, and SPDX has added identifiers since it was published | `R4`, `R4B`, `R5`   |
+| ValueSet URL                                                                             | Reason                                                                                                                                                                                                                   | Affected Version(s)              |
+|:-----------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| [`http://hl7.org/fhir/ValueSet/spdx-license`](http://hl7.org/fhir/ValueSet/spdx-license) | The binding of `ImplementationGuide.license` states "The binding is required but new SPDX license Identifiers are allowed to be used". The value set is a fixed list, and SPDX has added identifiers since it was published | `R4`, `R4B`, `R5`, current        |

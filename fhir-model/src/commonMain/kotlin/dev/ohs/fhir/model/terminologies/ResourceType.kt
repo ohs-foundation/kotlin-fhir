@@ -1,0 +1,385 @@
+/*
+ * Copyright 2026 Open Health Stack Foundation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *       http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.ohs.fhir.model.terminologies
+
+import dev.ohs.fhir.model.FhirEnum
+import kotlin.String
+
+/** Concrete FHIR Resource Types */
+public enum class ResourceType(
+  override val code: String,
+  override val system: String,
+  override val display: String?,
+) : FhirEnum {
+  Account("Account", "http://hl7.org/fhir/fhir-types", "Account"),
+  ActivityDefinition("ActivityDefinition", "http://hl7.org/fhir/fhir-types", "ActivityDefinition"),
+  ActorDefinition("ActorDefinition", "http://hl7.org/fhir/fhir-types", "ActorDefinition"),
+  AdministrableProductDefinition(
+    "AdministrableProductDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "AdministrableProductDefinition",
+  ),
+  AdverseEvent("AdverseEvent", "http://hl7.org/fhir/fhir-types", "AdverseEvent"),
+  AllergyIntolerance("AllergyIntolerance", "http://hl7.org/fhir/fhir-types", "AllergyIntolerance"),
+  Appointment("Appointment", "http://hl7.org/fhir/fhir-types", "Appointment"),
+  AppointmentResponse(
+    "AppointmentResponse",
+    "http://hl7.org/fhir/fhir-types",
+    "AppointmentResponse",
+  ),
+  ArtifactAssessment("ArtifactAssessment", "http://hl7.org/fhir/fhir-types", "ArtifactAssessment"),
+  AuditEvent("AuditEvent", "http://hl7.org/fhir/fhir-types", "AuditEvent"),
+  Basic("Basic", "http://hl7.org/fhir/fhir-types", "Basic"),
+  Binary("Binary", "http://hl7.org/fhir/fhir-types", "Binary"),
+  BiologicallyDerivedProduct(
+    "BiologicallyDerivedProduct",
+    "http://hl7.org/fhir/fhir-types",
+    "BiologicallyDerivedProduct",
+  ),
+  BodyStructure("BodyStructure", "http://hl7.org/fhir/fhir-types", "BodyStructure"),
+  Bundle("Bundle", "http://hl7.org/fhir/fhir-types", "Bundle"),
+  CapabilityStatement(
+    "CapabilityStatement",
+    "http://hl7.org/fhir/fhir-types",
+    "CapabilityStatement",
+  ),
+  CarePlan("CarePlan", "http://hl7.org/fhir/fhir-types", "CarePlan"),
+  CareTeam("CareTeam", "http://hl7.org/fhir/fhir-types", "CareTeam"),
+  Claim("Claim", "http://hl7.org/fhir/fhir-types", "Claim"),
+  ClaimResponse("ClaimResponse", "http://hl7.org/fhir/fhir-types", "ClaimResponse"),
+  ClinicalUseDefinition(
+    "ClinicalUseDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "ClinicalUseDefinition",
+  ),
+  CodeSystem("CodeSystem", "http://hl7.org/fhir/fhir-types", "CodeSystem"),
+  Communication("Communication", "http://hl7.org/fhir/fhir-types", "Communication"),
+  CommunicationRequest(
+    "CommunicationRequest",
+    "http://hl7.org/fhir/fhir-types",
+    "CommunicationRequest",
+  ),
+  CompartmentDefinition(
+    "CompartmentDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "CompartmentDefinition",
+  ),
+  Composition("Composition", "http://hl7.org/fhir/fhir-types", "Composition"),
+  ConceptMap("ConceptMap", "http://hl7.org/fhir/fhir-types", "ConceptMap"),
+  Condition("Condition", "http://hl7.org/fhir/fhir-types", "Condition"),
+  Consent("Consent", "http://hl7.org/fhir/fhir-types", "Consent"),
+  Coverage("Coverage", "http://hl7.org/fhir/fhir-types", "Coverage"),
+  CoverageEligibilityRequest(
+    "CoverageEligibilityRequest",
+    "http://hl7.org/fhir/fhir-types",
+    "CoverageEligibilityRequest",
+  ),
+  CoverageEligibilityResponse(
+    "CoverageEligibilityResponse",
+    "http://hl7.org/fhir/fhir-types",
+    "CoverageEligibilityResponse",
+  ),
+  DetectedIssue("DetectedIssue", "http://hl7.org/fhir/fhir-types", "DetectedIssue"),
+  Device("Device", "http://hl7.org/fhir/fhir-types", "Device"),
+  DeviceAlert("DeviceAlert", "http://hl7.org/fhir/fhir-types", "DeviceAlert"),
+  DeviceAssociation("DeviceAssociation", "http://hl7.org/fhir/fhir-types", "DeviceAssociation"),
+  DeviceDefinition("DeviceDefinition", "http://hl7.org/fhir/fhir-types", "DeviceDefinition"),
+  DeviceMetric("DeviceMetric", "http://hl7.org/fhir/fhir-types", "DeviceMetric"),
+  DeviceRequest("DeviceRequest", "http://hl7.org/fhir/fhir-types", "DeviceRequest"),
+  DiagnosticReport("DiagnosticReport", "http://hl7.org/fhir/fhir-types", "DiagnosticReport"),
+  DocumentReference("DocumentReference", "http://hl7.org/fhir/fhir-types", "DocumentReference"),
+  Encounter("Encounter", "http://hl7.org/fhir/fhir-types", "Encounter"),
+  Endpoint("Endpoint", "http://hl7.org/fhir/fhir-types", "Endpoint"),
+  EpisodeOfCare("EpisodeOfCare", "http://hl7.org/fhir/fhir-types", "EpisodeOfCare"),
+  EventDefinition("EventDefinition", "http://hl7.org/fhir/fhir-types", "EventDefinition"),
+  Evidence("Evidence", "http://hl7.org/fhir/fhir-types", "Evidence"),
+  EvidenceVariable("EvidenceVariable", "http://hl7.org/fhir/fhir-types", "EvidenceVariable"),
+  ExampleScenario("ExampleScenario", "http://hl7.org/fhir/fhir-types", "ExampleScenario"),
+  ExplanationOfBenefit(
+    "ExplanationOfBenefit",
+    "http://hl7.org/fhir/fhir-types",
+    "ExplanationOfBenefit",
+  ),
+  FamilyMemberHistory(
+    "FamilyMemberHistory",
+    "http://hl7.org/fhir/fhir-types",
+    "FamilyMemberHistory",
+  ),
+  Flag("Flag", "http://hl7.org/fhir/fhir-types", "Flag"),
+  Goal("Goal", "http://hl7.org/fhir/fhir-types", "Goal"),
+  Group("Group", "http://hl7.org/fhir/fhir-types", "Group"),
+  GuidanceResponse("GuidanceResponse", "http://hl7.org/fhir/fhir-types", "GuidanceResponse"),
+  HealthcareService("HealthcareService", "http://hl7.org/fhir/fhir-types", "HealthcareService"),
+  ImagingSelection("ImagingSelection", "http://hl7.org/fhir/fhir-types", "ImagingSelection"),
+  ImagingStudy("ImagingStudy", "http://hl7.org/fhir/fhir-types", "ImagingStudy"),
+  Immunization("Immunization", "http://hl7.org/fhir/fhir-types", "Immunization"),
+  ImplementationGuide(
+    "ImplementationGuide",
+    "http://hl7.org/fhir/fhir-types",
+    "ImplementationGuide",
+  ),
+  Ingredient("Ingredient", "http://hl7.org/fhir/fhir-types", "Ingredient"),
+  Library("Library", "http://hl7.org/fhir/fhir-types", "Library"),
+  List("List", "http://hl7.org/fhir/fhir-types", "List"),
+  Location("Location", "http://hl7.org/fhir/fhir-types", "Location"),
+  ManufacturedItemDefinition(
+    "ManufacturedItemDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "ManufacturedItemDefinition",
+  ),
+  Measure("Measure", "http://hl7.org/fhir/fhir-types", "Measure"),
+  MeasureReport("MeasureReport", "http://hl7.org/fhir/fhir-types", "MeasureReport"),
+  Medication("Medication", "http://hl7.org/fhir/fhir-types", "Medication"),
+  MedicationAdministration(
+    "MedicationAdministration",
+    "http://hl7.org/fhir/fhir-types",
+    "MedicationAdministration",
+  ),
+  MedicationDispense("MedicationDispense", "http://hl7.org/fhir/fhir-types", "MedicationDispense"),
+  MedicationRequest("MedicationRequest", "http://hl7.org/fhir/fhir-types", "MedicationRequest"),
+  MedicationStatement(
+    "MedicationStatement",
+    "http://hl7.org/fhir/fhir-types",
+    "MedicationStatement",
+  ),
+  MedicinalProductDefinition(
+    "MedicinalProductDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "MedicinalProductDefinition",
+  ),
+  MessageDefinition("MessageDefinition", "http://hl7.org/fhir/fhir-types", "MessageDefinition"),
+  MessageHeader("MessageHeader", "http://hl7.org/fhir/fhir-types", "MessageHeader"),
+  NamingSystem("NamingSystem", "http://hl7.org/fhir/fhir-types", "NamingSystem"),
+  NutritionIntake("NutritionIntake", "http://hl7.org/fhir/fhir-types", "NutritionIntake"),
+  NutritionOrder("NutritionOrder", "http://hl7.org/fhir/fhir-types", "NutritionOrder"),
+  NutritionProduct("NutritionProduct", "http://hl7.org/fhir/fhir-types", "NutritionProduct"),
+  Observation("Observation", "http://hl7.org/fhir/fhir-types", "Observation"),
+  ObservationDefinition(
+    "ObservationDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "ObservationDefinition",
+  ),
+  OperationDefinition(
+    "OperationDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "OperationDefinition",
+  ),
+  OperationOutcome("OperationOutcome", "http://hl7.org/fhir/fhir-types", "OperationOutcome"),
+  Organization("Organization", "http://hl7.org/fhir/fhir-types", "Organization"),
+  OrganizationAffiliation(
+    "OrganizationAffiliation",
+    "http://hl7.org/fhir/fhir-types",
+    "OrganizationAffiliation",
+  ),
+  PackagedProductDefinition(
+    "PackagedProductDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "PackagedProductDefinition",
+  ),
+  Parameters("Parameters", "http://hl7.org/fhir/fhir-types", "Parameters"),
+  Patient("Patient", "http://hl7.org/fhir/fhir-types", "Patient"),
+  PaymentNotice("PaymentNotice", "http://hl7.org/fhir/fhir-types", "PaymentNotice"),
+  PaymentReconciliation(
+    "PaymentReconciliation",
+    "http://hl7.org/fhir/fhir-types",
+    "PaymentReconciliation",
+  ),
+  Person("Person", "http://hl7.org/fhir/fhir-types", "Person"),
+  PlanDefinition("PlanDefinition", "http://hl7.org/fhir/fhir-types", "PlanDefinition"),
+  Practitioner("Practitioner", "http://hl7.org/fhir/fhir-types", "Practitioner"),
+  PractitionerRole("PractitionerRole", "http://hl7.org/fhir/fhir-types", "PractitionerRole"),
+  Procedure("Procedure", "http://hl7.org/fhir/fhir-types", "Procedure"),
+  Provenance("Provenance", "http://hl7.org/fhir/fhir-types", "Provenance"),
+  Questionnaire("Questionnaire", "http://hl7.org/fhir/fhir-types", "Questionnaire"),
+  QuestionnaireResponse(
+    "QuestionnaireResponse",
+    "http://hl7.org/fhir/fhir-types",
+    "QuestionnaireResponse",
+  ),
+  RegulatedAuthorization(
+    "RegulatedAuthorization",
+    "http://hl7.org/fhir/fhir-types",
+    "RegulatedAuthorization",
+  ),
+  RelatedPerson("RelatedPerson", "http://hl7.org/fhir/fhir-types", "RelatedPerson"),
+  RequestOrchestration(
+    "RequestOrchestration",
+    "http://hl7.org/fhir/fhir-types",
+    "RequestOrchestration",
+  ),
+  Requirements("Requirements", "http://hl7.org/fhir/fhir-types", "Requirements"),
+  ResearchStudy("ResearchStudy", "http://hl7.org/fhir/fhir-types", "ResearchStudy"),
+  ResearchSubject("ResearchSubject", "http://hl7.org/fhir/fhir-types", "ResearchSubject"),
+  RiskAssessment("RiskAssessment", "http://hl7.org/fhir/fhir-types", "RiskAssessment"),
+  Schedule("Schedule", "http://hl7.org/fhir/fhir-types", "Schedule"),
+  SearchParameter("SearchParameter", "http://hl7.org/fhir/fhir-types", "SearchParameter"),
+  ServiceRequest("ServiceRequest", "http://hl7.org/fhir/fhir-types", "ServiceRequest"),
+  Slot("Slot", "http://hl7.org/fhir/fhir-types", "Slot"),
+  Specimen("Specimen", "http://hl7.org/fhir/fhir-types", "Specimen"),
+  SpecimenDefinition("SpecimenDefinition", "http://hl7.org/fhir/fhir-types", "SpecimenDefinition"),
+  StructureDefinition(
+    "StructureDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "StructureDefinition",
+  ),
+  Subscription("Subscription", "http://hl7.org/fhir/fhir-types", "Subscription"),
+  SubscriptionStatus("SubscriptionStatus", "http://hl7.org/fhir/fhir-types", "SubscriptionStatus"),
+  SubscriptionTopic("SubscriptionTopic", "http://hl7.org/fhir/fhir-types", "SubscriptionTopic"),
+  Substance("Substance", "http://hl7.org/fhir/fhir-types", "Substance"),
+  SubstanceDefinition(
+    "SubstanceDefinition",
+    "http://hl7.org/fhir/fhir-types",
+    "SubstanceDefinition",
+  ),
+  Task("Task", "http://hl7.org/fhir/fhir-types", "Task"),
+  TerminologyCapabilities(
+    "TerminologyCapabilities",
+    "http://hl7.org/fhir/fhir-types",
+    "TerminologyCapabilities",
+  ),
+  ValueSet("ValueSet", "http://hl7.org/fhir/fhir-types", "ValueSet"),
+  VisionPrescription("VisionPrescription", "http://hl7.org/fhir/fhir-types", "VisionPrescription");
+
+  override fun toString(): String = code
+
+  public companion object {
+    public fun fromCode(code: String): ResourceType =
+      when (code) {
+        "Account" -> Account
+        "ActivityDefinition" -> ActivityDefinition
+        "ActorDefinition" -> ActorDefinition
+        "AdministrableProductDefinition" -> AdministrableProductDefinition
+        "AdverseEvent" -> AdverseEvent
+        "AllergyIntolerance" -> AllergyIntolerance
+        "Appointment" -> Appointment
+        "AppointmentResponse" -> AppointmentResponse
+        "ArtifactAssessment" -> ArtifactAssessment
+        "AuditEvent" -> AuditEvent
+        "Basic" -> Basic
+        "Binary" -> Binary
+        "BiologicallyDerivedProduct" -> BiologicallyDerivedProduct
+        "BodyStructure" -> BodyStructure
+        "Bundle" -> Bundle
+        "CapabilityStatement" -> CapabilityStatement
+        "CarePlan" -> CarePlan
+        "CareTeam" -> CareTeam
+        "Claim" -> Claim
+        "ClaimResponse" -> ClaimResponse
+        "ClinicalUseDefinition" -> ClinicalUseDefinition
+        "CodeSystem" -> CodeSystem
+        "Communication" -> Communication
+        "CommunicationRequest" -> CommunicationRequest
+        "CompartmentDefinition" -> CompartmentDefinition
+        "Composition" -> Composition
+        "ConceptMap" -> ConceptMap
+        "Condition" -> Condition
+        "Consent" -> Consent
+        "Coverage" -> Coverage
+        "CoverageEligibilityRequest" -> CoverageEligibilityRequest
+        "CoverageEligibilityResponse" -> CoverageEligibilityResponse
+        "DetectedIssue" -> DetectedIssue
+        "Device" -> Device
+        "DeviceAlert" -> DeviceAlert
+        "DeviceAssociation" -> DeviceAssociation
+        "DeviceDefinition" -> DeviceDefinition
+        "DeviceMetric" -> DeviceMetric
+        "DeviceRequest" -> DeviceRequest
+        "DiagnosticReport" -> DiagnosticReport
+        "DocumentReference" -> DocumentReference
+        "Encounter" -> Encounter
+        "Endpoint" -> Endpoint
+        "EpisodeOfCare" -> EpisodeOfCare
+        "EventDefinition" -> EventDefinition
+        "Evidence" -> Evidence
+        "EvidenceVariable" -> EvidenceVariable
+        "ExampleScenario" -> ExampleScenario
+        "ExplanationOfBenefit" -> ExplanationOfBenefit
+        "FamilyMemberHistory" -> FamilyMemberHistory
+        "Flag" -> Flag
+        "Goal" -> Goal
+        "Group" -> Group
+        "GuidanceResponse" -> GuidanceResponse
+        "HealthcareService" -> HealthcareService
+        "ImagingSelection" -> ImagingSelection
+        "ImagingStudy" -> ImagingStudy
+        "Immunization" -> Immunization
+        "ImplementationGuide" -> ImplementationGuide
+        "Ingredient" -> Ingredient
+        "Library" -> Library
+        "List" -> List
+        "Location" -> Location
+        "ManufacturedItemDefinition" -> ManufacturedItemDefinition
+        "Measure" -> Measure
+        "MeasureReport" -> MeasureReport
+        "Medication" -> Medication
+        "MedicationAdministration" -> MedicationAdministration
+        "MedicationDispense" -> MedicationDispense
+        "MedicationRequest" -> MedicationRequest
+        "MedicationStatement" -> MedicationStatement
+        "MedicinalProductDefinition" -> MedicinalProductDefinition
+        "MessageDefinition" -> MessageDefinition
+        "MessageHeader" -> MessageHeader
+        "NamingSystem" -> NamingSystem
+        "NutritionIntake" -> NutritionIntake
+        "NutritionOrder" -> NutritionOrder
+        "NutritionProduct" -> NutritionProduct
+        "Observation" -> Observation
+        "ObservationDefinition" -> ObservationDefinition
+        "OperationDefinition" -> OperationDefinition
+        "OperationOutcome" -> OperationOutcome
+        "Organization" -> Organization
+        "OrganizationAffiliation" -> OrganizationAffiliation
+        "PackagedProductDefinition" -> PackagedProductDefinition
+        "Parameters" -> Parameters
+        "Patient" -> Patient
+        "PaymentNotice" -> PaymentNotice
+        "PaymentReconciliation" -> PaymentReconciliation
+        "Person" -> Person
+        "PlanDefinition" -> PlanDefinition
+        "Practitioner" -> Practitioner
+        "PractitionerRole" -> PractitionerRole
+        "Procedure" -> Procedure
+        "Provenance" -> Provenance
+        "Questionnaire" -> Questionnaire
+        "QuestionnaireResponse" -> QuestionnaireResponse
+        "RegulatedAuthorization" -> RegulatedAuthorization
+        "RelatedPerson" -> RelatedPerson
+        "RequestOrchestration" -> RequestOrchestration
+        "Requirements" -> Requirements
+        "ResearchStudy" -> ResearchStudy
+        "ResearchSubject" -> ResearchSubject
+        "RiskAssessment" -> RiskAssessment
+        "Schedule" -> Schedule
+        "SearchParameter" -> SearchParameter
+        "ServiceRequest" -> ServiceRequest
+        "Slot" -> Slot
+        "Specimen" -> Specimen
+        "SpecimenDefinition" -> SpecimenDefinition
+        "StructureDefinition" -> StructureDefinition
+        "Subscription" -> Subscription
+        "SubscriptionStatus" -> SubscriptionStatus
+        "SubscriptionTopic" -> SubscriptionTopic
+        "Substance" -> Substance
+        "SubstanceDefinition" -> SubstanceDefinition
+        "Task" -> Task
+        "TerminologyCapabilities" -> TerminologyCapabilities
+        "ValueSet" -> ValueSet
+        "VisionPrescription" -> VisionPrescription
+        else -> throw IllegalArgumentException("Unknown code $code for enum ResourceType")
+      }
+  }
+}

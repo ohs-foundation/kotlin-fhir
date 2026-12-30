@@ -33,6 +33,7 @@ import dev.ohs.fhir.codegen.schema.StructureDefinition
 import dev.ohs.fhir.codegen.schema.capitalized
 import dev.ohs.fhir.codegen.schema.urlPart
 import dev.ohs.fhir.codegen.schema.valueset.ValueSet
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
@@ -178,13 +179,27 @@ abstract class FhirCodegenTask : DefaultTask() {
     FhirDecimalFileSpecGenerator.generate(packageName).writeTo(outputDir)
 
     // Generates a common interface and wrapper for enum types
+    val hasPrimitiveType = structureDefinitions.any { it.name == "PrimitiveType" }
     FhirEnumFileSpecGenerator.generate(packageName).writeTo(outputDir)
-    EnumerationFileSpecGenerator.generate(packageName).writeTo(outputDir)
+    EnumerationFileSpecGenerator.generate(packageName, hasPrimitiveType).writeTo(outputDir)
     ExtensibleEnumerationFileSpecGenerator.generate(packageName).writeTo(outputDir)
 
     // Generates a common interface for choice types
     FhirChoiceFileSpecGenerator.generate(packageName).writeTo(outputDir)
     BuilderHelpersFileSpecGenerator.writeTo(outputDir, packageName)
+
+    // Generates metadata about the FHIR specification version used for code generation
+    val packageManifestFile =
+      corePackageFiles.files
+        .asSequence()
+        .flatMap { it.walkTopDown() }
+        .firstOrNull { it.isFile && it.name == "package.json" }
+        ?: error("Missing package.json in corePackageFiles")
+    val fhirSpecVersion =
+      json
+        .decodeFromString<FhirPackageManifest>(packageManifestFile.readText(Charsets.UTF_8))
+        .version
+    FhirSpecFileSpecGenerator.generate(packageName, fhirSpecVersion).writeTo(outputDir)
 
     // Generate custom serializers
     val serializersPackageName = "$packageName.serializers"
@@ -238,4 +253,6 @@ abstract class FhirCodegenTask : DefaultTask() {
         .writeTo(outputDir)
     }
   }
+
+  @Serializable private data class FhirPackageManifest(val version: String)
 }

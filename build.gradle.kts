@@ -12,7 +12,7 @@ configure<com.diffplug.gradle.spotless.SpotlessExtension> {
 
     kotlin {
         target("**/*.kt")
-        targetExclude("**/fhir-model-r*/**/*.kt")
+        targetExclude("**/fhir-model/src/**/*.kt", "**/fhir-model-r*/**/*.kt")
         ktfmt().googleStyle()
         licenseHeaderFile(
             "license-header.txt",
@@ -26,7 +26,12 @@ configure<com.diffplug.gradle.spotless.SpotlessExtension> {
     val licenseHeaderTemplate = file("license-header.txt").readText()
     val generatedLicenseHeader = licenseHeaderTemplate.replace("\$YEAR", currentYear)
     format("generatedKotlin", com.diffplug.gradle.spotless.KotlinExtension::class.java) {
-        target("fhir-model-r4/src/**/*.kt", "fhir-model-r4b/src/**/*.kt", "fhir-model-r5/src/**/*.kt")
+        target(
+            "fhir-model/src/**/*.kt",
+            "fhir-model-r4/src/**/*.kt",
+            "fhir-model-r4b/src/**/*.kt",
+            "fhir-model-r5/src/**/*.kt",
+        )
         ktfmt().googleStyle()
         licenseHeader(generatedLicenseHeader)
     }
@@ -39,15 +44,22 @@ configure<com.diffplug.gradle.spotless.SpotlessExtension> {
     }
 }
 
+val codegenTasks = listOf(
+    ":fhir-model:codegen",
+    ":fhir-model-r4:codegen",
+    ":fhir-model-r4b:codegen",
+    ":fhir-model-r5:codegen",
+)
+
 // Make sure codegen is run before formatting
 tasks.named("spotlessKotlin") {
-    dependsOn(":fhir-model-r4:codegen", ":fhir-model-r4b:codegen", ":fhir-model-r5:codegen")
+    dependsOn(codegenTasks)
 }
 tasks.named("spotlessGeneratedKotlin") {
-    dependsOn(":fhir-model-r4:codegen", ":fhir-model-r4b:codegen", ":fhir-model-r5:codegen")
+    dependsOn(codegenTasks)
 }
 tasks.named("spotlessMarkdown") {
-    dependsOn(":fhir-model-r4:codegen", ":fhir-model-r4b:codegen", ":fhir-model-r5:codegen")
+    dependsOn(codegenTasks)
 }
 
 // Run codegen unit tests when running `./gradlew jvmTest` or `./gradlew check`
@@ -68,7 +80,7 @@ tasks.named("check") {
 tasks.register("verifyCodegen") {
     description = "Verify committed generated code matches the codegen output."
     group = "verification"
-    dependsOn(":fhir-model-r4:codegen", ":fhir-model-r4b:codegen", ":fhir-model-r5:codegen")
+    dependsOn(codegenTasks)
 
     // Run after the codegen + spotlessApply pipeline has finished
     mustRunAfter("spotlessApply")
@@ -80,6 +92,7 @@ tasks.register("verifyCodegen") {
 
     doLast {
         val generatedDirs = listOf(
+            "fhir-model/src/commonMain/kotlin",
             "fhir-model-r4/src/commonMain/kotlin",
             "fhir-model-r4b/src/commonMain/kotlin",
             "fhir-model-r5/src/commonMain/kotlin",

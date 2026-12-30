@@ -55,12 +55,15 @@ jobs:
           GRADLE_OPTS: ${{ env.GRADLE_JVM_ARGS }}
         run: >-
           ./gradlew
+          :fhir-model:jvmJar
           :fhir-model-r4:jvmJar
           :fhir-model-r4b:jvmJar
           :fhir-model-r5:jvmJar
+          :fhir-model:compileDevelopmentLibraryKotlinJs
           :fhir-model-r4:compileDevelopmentLibraryKotlinJs
           :fhir-model-r4b:compileDevelopmentLibraryKotlinJs
           :fhir-model-r5:compileDevelopmentLibraryKotlinJs
+          :fhir-model:compileDevelopmentLibraryKotlinWasmWasi
           :fhir-model-r4:compileDevelopmentLibraryKotlinWasmWasi
           :fhir-model-r4b:compileDevelopmentLibraryKotlinWasmWasi
           :fhir-model-r5:compileDevelopmentLibraryKotlinWasmWasi

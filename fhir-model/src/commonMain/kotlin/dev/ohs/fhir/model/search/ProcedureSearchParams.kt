@@ -1,0 +1,278 @@
+/*
+ * Copyright 2026 Open Health Stack Foundation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *       http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+@file:Suppress(
+  "RedundantVisibilityModifier",
+  "PropertyName",
+)
+
+package dev.ohs.fhir.model.search
+
+import dev.ohs.fhir.model.BodyStructure
+import dev.ohs.fhir.model.Bundle
+import dev.ohs.fhir.model.CarePlan
+import dev.ohs.fhir.model.CareTeam
+import dev.ohs.fhir.model.CodeableConcept
+import dev.ohs.fhir.model.Composition
+import dev.ohs.fhir.model.Condition
+import dev.ohs.fhir.model.Device
+import dev.ohs.fhir.model.DiagnosticReport
+import dev.ohs.fhir.model.DocumentReference
+import dev.ohs.fhir.model.Encounter
+import dev.ohs.fhir.model.Enumeration
+import dev.ohs.fhir.model.Group
+import dev.ohs.fhir.model.HealthcareService
+import dev.ohs.fhir.model.Identifier
+import dev.ohs.fhir.model.Location
+import dev.ohs.fhir.model.MedicationAdministration
+import dev.ohs.fhir.model.MedicationRequest
+import dev.ohs.fhir.model.Observation
+import dev.ohs.fhir.model.Organization
+import dev.ohs.fhir.model.Patient
+import dev.ohs.fhir.model.Practitioner
+import dev.ohs.fhir.model.PractitionerRole
+import dev.ohs.fhir.model.Procedure
+import dev.ohs.fhir.model.Reference
+import dev.ohs.fhir.model.RelatedPerson
+import dev.ohs.fhir.model.ServiceRequest
+import dev.ohs.fhir.model.terminologies.EventStatus
+import dev.ohs.fhir.model.terminologies.SearchParamType
+import kotlin.Any
+import kotlin.Suppress
+import kotlin.collections.List
+
+/** Search parameters for the [Procedure] resource type. */
+public object ProcedureSearchParams {
+  public val basedOn: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "based-on",
+      type = SearchParamType.Reference,
+      expression = "Procedure.basedOn",
+      target = listOf(ServiceRequest::class, CarePlan::class, MedicationRequest::class),
+      extractor = { resource -> resource.basedOn },
+    )
+
+  public val bodyStructureCode: SearchParam<Procedure, CodeableConcept> =
+    SearchParam(
+      name = "body-structure-code",
+      type = SearchParamType.Token,
+      expression = "Procedure.bodyStructure.concept",
+      extractor = { resource -> resource.bodyStructure.mapNotNull { it.concept } },
+    )
+
+  public val bodyStructureReference: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "body-structure-reference",
+      type = SearchParamType.Reference,
+      expression = "Procedure.bodyStructure.reference",
+      target = listOf(BodyStructure::class),
+      extractor = { resource -> resource.bodyStructure.mapNotNull { it.reference } },
+    )
+
+  public val category: SearchParam<Procedure, CodeableConcept> =
+    SearchParam(
+      name = "category",
+      type = SearchParamType.Token,
+      expression = "Procedure.category",
+      extractor = { resource -> resource.category },
+    )
+
+  public val code: SearchParam<Procedure, CodeableConcept> =
+    SearchParam(
+      name = "code",
+      type = SearchParamType.Token,
+      expression = "Procedure.code",
+      extractor = { resource -> listOfNotNull(resource.code) },
+    )
+
+  public val date: SearchParam<Procedure, Any> =
+    SearchParam(
+      name = "date",
+      type = SearchParamType.Date,
+      expression =
+        "Procedure.occurrence.ofType(dateTime) | Procedure.occurrence.ofType(Period) | Procedure.occurrence.ofType(Timing)",
+      extractor = { resource ->
+        buildList {
+            addAll(listOfNotNull((resource.occurrence as? Procedure.Occurrence.DateTime)?.value))
+            addAll(listOfNotNull((resource.occurrence as? Procedure.Occurrence.Period)?.value))
+            addAll(listOfNotNull((resource.occurrence as? Procedure.Occurrence.Timing)?.value))
+          }
+          .distinct()
+      },
+    )
+
+  public val encounter: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "encounter",
+      type = SearchParamType.Reference,
+      expression = "Procedure.encounter",
+      target = listOf(Encounter::class),
+      extractor = { resource -> listOfNotNull(resource.encounter) },
+    )
+
+  public val identifier: SearchParam<Procedure, Identifier> =
+    SearchParam(
+      name = "identifier",
+      type = SearchParamType.Token,
+      expression = "Procedure.identifier",
+      extractor = { resource -> resource.identifier },
+    )
+
+  public val location: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "location",
+      type = SearchParamType.Reference,
+      expression = "Procedure.location",
+      target = listOf(Location::class),
+      extractor = { resource -> listOfNotNull(resource.location) },
+    )
+
+  public val partOf: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "part-of",
+      type = SearchParamType.Reference,
+      expression = "Procedure.partOf",
+      target = listOf(Procedure::class, Observation::class, MedicationAdministration::class),
+      extractor = { resource -> resource.partOf },
+    )
+
+  public val patient: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "patient",
+      type = SearchParamType.Reference,
+      expression = "Procedure.subject.where(resolve() is Patient)",
+      target = listOf(Patient::class),
+      extractor = { resource ->
+        listOf(resource.subject).filter { it.reference?.value?.contains("Patient/") == true }
+      },
+    )
+
+  public val performer: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "performer",
+      type = SearchParamType.Reference,
+      expression = "Procedure.performer.actor",
+      target =
+        listOf(
+          HealthcareService::class,
+          Organization::class,
+          Device::class,
+          CareTeam::class,
+          RelatedPerson::class,
+          PractitionerRole::class,
+          Practitioner::class,
+          Patient::class,
+        ),
+      extractor = { resource -> resource.performer.map { it.actor } },
+    )
+
+  public val reasonCode: SearchParam<Procedure, CodeableConcept> =
+    SearchParam(
+      name = "reason-code",
+      type = SearchParamType.Token,
+      expression = "Procedure.reason.concept",
+      extractor = { resource -> resource.reason.mapNotNull { it.concept } },
+    )
+
+  public val reasonReference: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "reason-reference",
+      type = SearchParamType.Reference,
+      expression = "Procedure.reason.reference",
+      target =
+        listOf(
+          Procedure::class,
+          DocumentReference::class,
+          Observation::class,
+          DiagnosticReport::class,
+          Condition::class,
+        ),
+      extractor = { resource -> resource.reason.mapNotNull { it.reference } },
+    )
+
+  public val report: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "report",
+      type = SearchParamType.Reference,
+      expression = "Procedure.report",
+      target =
+        listOf(
+          Composition::class,
+          Bundle::class,
+          DocumentReference::class,
+          DiagnosticReport::class,
+        ),
+      extractor = { resource -> resource.report },
+    )
+
+  public val status: SearchParam<Procedure, Enumeration<EventStatus>> =
+    SearchParam(
+      name = "status",
+      type = SearchParamType.Token,
+      expression = "Procedure.status",
+      extractor = { resource -> listOf(resource.status) },
+    )
+
+  public val subject: SearchParam<Procedure, Reference> =
+    SearchParam(
+      name = "subject",
+      type = SearchParamType.Reference,
+      expression = "Procedure.subject",
+      target =
+        listOf(
+          Device::class,
+          Organization::class,
+          Group::class,
+          Practitioner::class,
+          Location::class,
+          Patient::class,
+        ),
+      extractor = { resource -> listOf(resource.subject) },
+    )
+
+  /**
+   * Search parameters whose FHIRPath isn't supported yet. Calling `extractFrom` on any of these
+   * throws `NotImplementedError`. Listed here so the unsupported set is visible at a glance, and
+   * excluded from [all].
+   */
+  public val unsupported: List<SearchParam<Procedure, *>> = listOf()
+
+  /**
+   * Supported search parameters for the Procedure resource type. Iterating `all` and calling
+   * `extractFrom` on each entry is safe; see [unsupported] for the parameters excluded from this
+   * list.
+   */
+  public val all: List<SearchParam<Procedure, *>> =
+    listOf(
+      basedOn,
+      bodyStructureCode,
+      bodyStructureReference,
+      category,
+      code,
+      date,
+      encounter,
+      identifier,
+      location,
+      partOf,
+      patient,
+      performer,
+      reasonCode,
+      reasonReference,
+      report,
+      status,
+      subject,
+    )
+}

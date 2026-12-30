@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/ohs-foundation/kotlin-fhir/actions/workflows/run-tests.yml/badge.svg)](https://github.com/ohs-foundation/kotlin-fhir/actions/workflows/run-tests.yml)
 [![codegen](https://github.com/ohs-foundation/kotlin-fhir/actions/workflows/verify-codegen.yml/badge.svg)](https://github.com/ohs-foundation/kotlin-fhir/actions/workflows/verify-codegen.yml)
-[![fhir-model (R4, R4B, R5)](https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model?color=blue&label=fhir-model)](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model)
+[![fhir-model (Current)](https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model?color=blue&label=fhir-model)](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model)
 [![FHIR R4](https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r4?color=green&label=fhir-model-r4)](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r4)
 [![FHIR R4B](https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r4b?color=orange&label=fhir-model-r4b)](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r4b)
 [![FHIR R5](https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r5?color=purple&label=fhir-model-r5)](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r5)
@@ -21,7 +21,8 @@ Kotlin FHIR is a lean and fast implementation of the
   [Turtle](https://build.fhir.org/rdf.html) dependencies
 * Multiplatform support across Mobile (Android, iOS), Server & Desktop (JVM, macOS, Linux), and Web
   (JavaScript, WebAssembly)
-* Support for multiple FHIR versions
+* A [current FHIR model](#fhir-versions) (`fhir-model`) that tracks the latest FHIR version without
+  the FHIR version in its package name, plus models for specific FHIR versions (R4, R4B, R5)
 
 [^bloat]: No dependencies on logging, XML, or networking libraries or any platform-specific
 dependencies. Only essential Kotlin Multiplatform dependencies are included, e.g.,
@@ -65,7 +66,7 @@ The library also supports the following
 
 Each library artifact is published with platform-specific variants. The table below shows the Maven Central release status for every artifact–platform combination:
 
-| Platform                  | `fhir-model`<br/>(R4 + R4B + R5)                                                                                                                                                                                                                                             | `fhir-model-r4`                                                                                                                                                                                                                                                                           | `fhir-model-r4b`                                                                                                                                                                                                                                                                               | `fhir-model-r5`                                                                                                                                                                                                                                                                            |
+| Platform                  | `fhir-model`<br/>(Current: R6)                                                                                                                                                                                                                                                 | `fhir-model-r4`                                                                                                                                                                                                                                                                           | `fhir-model-r4b`                                                                                                                                                                                                                                                                               | `fhir-model-r5`                                                                                                                                                                                                                                                                            |
 |:--------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Root (KMP)**            | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model?color=blue&label=fhir-model" alt="fhir-model" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model)                                                                         | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r4?color=green&label=fhir-model-r4" alt="fhir-model-r4" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r4)                                                                         | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r4b?color=orange&label=fhir-model-r4b" alt="fhir-model-r4b" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r4b)                                                                         | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r5?color=purple&label=fhir-model-r5" alt="fhir-model-r5" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r5)                                                                         |
 | **JVM**                   | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-jvm?color=blue&label=fhir-model-jvm" alt="fhir-model-jvm" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-jvm)                                                         | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r4-jvm?color=green&label=fhir-model-r4-jvm" alt="fhir-model-r4-jvm" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r4-jvm)                                                         | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r4b-jvm?color=orange&label=fhir-model-r4b-jvm" alt="fhir-model-r4b-jvm" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r4b-jvm)                                                         | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r5-jvm?color=purple&label=fhir-model-r5-jvm" alt="fhir-model-r5-jvm" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r5-jvm)                                                         |
@@ -80,6 +81,94 @@ Each library artifact is published with platform-specific variants. The table be
 | **Linux (ARM64)**         | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-linuxarm64?color=blue&label=fhir-model-linuxarm64" alt="fhir-model-linuxarm64" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-linuxarm64)                             | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r4-linuxarm64?color=green&label=fhir-model-r4-linuxarm64" alt="fhir-model-r4-linuxarm64" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r4-linuxarm64)                             | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r4b-linuxarm64?color=orange&label=fhir-model-r4b-linuxarm64" alt="fhir-model-r4b-linuxarm64" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r4b-linuxarm64)                             | [<img src="https://img.shields.io/maven-central/v/dev.ohs.fhir/fhir-model-r5-linuxarm64?color=purple&label=fhir-model-r5-linuxarm64" alt="fhir-model-r5-linuxarm64" height="20">](https://central.sonatype.com/artifact/dev.ohs.fhir/fhir-model-r5-linuxarm64)                             |
 
 </details>
+
+## FHIR versions
+
+The library is published as several artifacts. Each artifact contains the FHIR data model generated
+from one FHIR release:
+
+| Artifact         | Generated from                         | Package                  | Example class                    |
+|:-----------------|:---------------------------------------|:-------------------------|:---------------------------------|
+| `fhir-model`     | Latest: R6 `6.0.0-snapshot1` (draft)   | `dev.ohs.fhir.model`     | `dev.ohs.fhir.model.Patient`     |
+| `fhir-model-r5`  | R5 `5.0.0`                             | `dev.ohs.fhir.model.r5`  | `dev.ohs.fhir.model.r5.Patient`  |
+| `fhir-model-r4b` | R4B `4.3.0`                            | `dev.ohs.fhir.model.r4b` | `dev.ohs.fhir.model.r4b.Patient` |
+| `fhir-model-r4`  | R4 `4.0.1`                             | `dev.ohs.fhir.model.r4`  | `dev.ohs.fhir.model.r4.Patient`  |
+
+### The current FHIR model (`fhir-model`)
+
+`fhir-model` always tracks the **latest FHIR version** supported by the library (currently FHIR R6,
+`6.0.0-snapshot1`), generated into the package `dev.ohs.fhir.model` with no FHIR version in the
+package name. Code written against it, such as
+
+```kotlin
+import dev.ohs.fhir.model.Patient
+```
+
+refers to FHIR itself rather than to a particular FHIR release. Moving to a newer FHIR release is a
+matter of upgrading the library rather than rewriting imports; where FHIR has changed between
+releases, the compiler points out the code that needs to be updated.
+
+Every model package exposes the FHIR specification version it was generated from via
+`FhirSpec.VERSION` (for example, `dev.ohs.fhir.model.FhirSpec.VERSION` is `"6.0.0-snapshot1"`).
+
+> [!WARNING]
+> FHIR R6 has not been published yet. The current FHIR model is generated from the
+> `6.0.0-snapshot1` draft, so it may change in later releases of this library as R6 is finalized.
+
+### Version-specific models (`fhir-model-r4`, `fhir-model-r4b`, `fhir-model-r5`)
+
+Each version-specific artifact contains the data model of a single FHIR release, with the FHIR
+version in its package name (e.g. `dev.ohs.fhir.model.r4.Patient`). These models never move to a
+different FHIR release.
+
+### Choosing an artifact
+
+- Use **`fhir-model`** if you want your code to follow the latest FHIR release (currently the R6
+  draft).
+- Use a **version-specific artifact** if you exchange data with systems that use that FHIR version,
+  e.g. an R4 server.
+- Artifacts can be used together, because their packages are different. For example, an app can
+  depend on both `fhir-model` and `fhir-model-r4`. The library does not convert resources between
+  FHIR versions.
+
+### Library versions and FHIR releases
+
+The library's version number follows [semantic versioning](https://semver.org/) of the library's
+own API and is independent of FHIR version numbers. Moving `fhir-model` to a new FHIR release (for
+example, from R6 to R7) changes the API, so it only happens in a new **major** version of the
+library. The table below shows which FHIR release `fhir-model` is generated from in each major
+version of the library.
+
+| Library version | `fhir-model`                                                         |
+|:----------------|:---------------------------------------------------------------------|
+| `2.x`           | Current FHIR model, generated from R6 (`6.0.0-snapshot1`)            |
+| `1.x`           | R4, R4B, and R5 combined (the contents of `fhir-model-r4`, `-r4b`, `-r5`) |
+
+### Migrating from 1.x
+
+In 1.x, `fhir-model` combined the R4, R4B, and R5 models. In 2.0.0, `fhir-model` contains only the
+current FHIR model, and the R4, R4B, and R5 models are only available in their own artifacts. Their
+packages and classes are unchanged.
+
+If you depend on `fhir-model` 1.x, pick one of the following when upgrading to 2.0.0:
+
+- **To keep using a specific FHIR version**, replace `fhir-model` with the artifact for each FHIR
+  version you use. No code changes are needed:
+
+  ```kotlin
+  // Before
+  implementation("dev.ohs.fhir:fhir-model:1.0.0")
+
+  // After, e.g. for R4
+  implementation("dev.ohs.fhir:fhir-model-r4:2.0.0")
+  ```
+
+- **To move to the current FHIR model**, upgrade `fhir-model` to 2.0.0, remove the version segment
+  from imports (e.g. `dev.ohs.fhir.model.r4.Patient` becomes `dev.ohs.fhir.model.Patient`), and fix
+  any compilation errors caused by differences between the FHIR versions.
+
+If you already depend on `fhir-model-r4`, `fhir-model-r4b`, or `fhir-model-r5`, upgrade the version
+number only.
 
 ## Data model
 
@@ -161,8 +250,9 @@ How an element is typed depends on its
 - **`example` bindings** (and bindings without expansions): instances are free to use any code, so
   the element is typed as the open `Code` primitive.
 
-All generated enum classes are placed in the `terminologies` subpackage of each FHIR version (e.g.
-`dev.ohs.fhir.model.r4.terminologies.AdministrativeGender`, `dev.ohs.fhir.model.r4.terminologies.NameUse`).
+All generated enum classes are placed in the `terminologies` subpackage of each model (e.g.
+`dev.ohs.fhir.model.terminologies.AdministrativeGender` in the current FHIR model, and
+`dev.ohs.fhir.model.r4.terminologies.AdministrativeGender` in R4).
 
 Enum constant names are derived from the codes defined in the `ValueSet` expansions. To comply with
 Kotlin naming conventions, codes are normalized into PascalCase valid identifiers (handling special
@@ -241,8 +331,8 @@ parameter (such as its `name`, `type`, and FHIRPath `expression`) alongside a st
 `extractFrom()` function to extract values directly from a resource.
 
 These search parameters are organized by resource type into generated `{Resource}SearchParams`
-objects (e.g. `PatientSearchParams`) in the `search` subpackage of each FHIR version (e.g.
-`dev.ohs.fhir.model.r4.search`).
+objects (e.g. `PatientSearchParams`) in the `search` subpackage of each model (e.g.
+`dev.ohs.fhir.model.search` in the current FHIR model, and `dev.ohs.fhir.model.r4.search` in R4).
 
 During code generation, the library parses each search parameter's FHIRPath expression against the
 resource model to resolve property paths, choice-type casts, and filters. It then generates the
@@ -409,9 +499,15 @@ graph LR
 
 Kotlin code is generated for StructureDefinitions in the following FHIR packages:
 
-- [hl7.fhir.r4.core](https://simplifier.net/packages/hl7.fhir.r4.core)
-- [hl7.fhir.r4b.core](https://simplifier.net/packages/hl7.fhir.r4b.core)
-- [hl7.fhir.r5.core](https://simplifier.net/packages/hl7.fhir.r5.core)
+| FHIR package                                                                      | Version           | Generated into                                   |
+|:----------------------------------------------------------------------------------|:------------------|:-------------------------------------------------|
+| [hl7.fhir.r6.core](https://hl7.org/fhir/6.0.0-snapshot1/downloads.html)           | `6.0.0-snapshot1` | `fhir-model` (`dev.ohs.fhir.model`)              |
+| [hl7.fhir.r5.core](https://simplifier.net/packages/hl7.fhir.r5.core)              | `5.0.0`           | `fhir-model-r5` (`dev.ohs.fhir.model.r5`)        |
+| [hl7.fhir.r4b.core](https://simplifier.net/packages/hl7.fhir.r4b.core)            | `4.3.0`           | `fhir-model-r4b` (`dev.ohs.fhir.model.r4b`)      |
+| [hl7.fhir.r4.core](https://simplifier.net/packages/hl7.fhir.r4.core)              | `4.0.1`           | `fhir-model-r4` (`dev.ohs.fhir.model.r4`)        |
+
+ValueSet expansions for [enum generation](#mapping-fhir-valuesets-to-kotlin) come from the
+corresponding `hl7.fhir.<version>.expansions` packages.
 
 > [!NOTE]
 > The following are **NOT** included in the generated code:
@@ -438,9 +534,11 @@ binary plugin[^codegen] generates, for each FHIR resource type:
 plugin (to deserialize FHIR spec JSON) and runtime dependencies (`bignum`, `kotlinx-datetime`,
 KotlinPoet) that `buildSrc` cannot cleanly support.
 
-- the model class (the primary class) in the root package e.g. `dev.ohs.fhir.model.r4`, and
+- the model class (the primary class) in the root package e.g. `dev.ohs.fhir.model` or
+  `dev.ohs.fhir.model.r4`, and
 - the custom serializer classes (one per resource and complex type, plus one per
-  BackboneElement) in the `serializers` subpackage e.g. `dev.ohs.fhir.model.r4.serializers`,
+  BackboneElement) in the `serializers` subpackage e.g. `dev.ohs.fhir.model.serializers` or
+  `dev.ohs.fhir.model.r4.serializers`,
 
 using
 [`ModelFileSpecGenerator`](fhir-codegen/gradle-plugin/src/main/kotlin/dev/ohs/fhir/codegen/ModelFileSpecGenerator.kt)
@@ -476,9 +574,14 @@ repositories {
 
 Then choose the appropriate artifact for your project:
 
-1. **FHIR version** — depend on only the version(s) you need: `fhir-model-r4`, `fhir-model-r4b`,
-   `fhir-model-r5`, or `fhir-model` for all three.
+1. **FHIR version** — `fhir-model` for the latest FHIR version (currently R6, unversioned package
+   `dev.ohs.fhir.model`), or `fhir-model-r4`, `fhir-model-r4b`, or `fhir-model-r5` for a specific
+   FHIR version (see [FHIR versions](#fhir-versions)).
 2. **Target platform** — choose the setup that matches your project type (see sections below).
+
+> [!IMPORTANT]
+> Upgrading from 1.x? `fhir-model` no longer includes the R4, R4B, and R5 models. See
+> [Migrating from 1.x](#migrating-from-1x).
 
 #### Kotlin Multiplatform Projects
 
@@ -491,11 +594,11 @@ the `kotlin` block of the module's `build.gradle.kts` file (e.g., `composeApp/bu
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // Use only the FHIR version(s) you need:
-            implementation("dev.ohs.fhir:fhir-model-r4:1.0.0")
+            // The latest FHIR version (currently R6, package dev.ohs.fhir.model):
+            implementation("dev.ohs.fhir:fhir-model:2.0.0")
 
-            // Or include all versions at once:
-            // implementation("dev.ohs.fhir:fhir-model:1.0.0")
+            // Or depend on a specific FHIR version (r4, r4b, r5):
+            // implementation("dev.ohs.fhir:fhir-model-r4:2.0.0")
         }
     }
 }
@@ -509,7 +612,7 @@ For Android projects, add the dependency to the `dependency` block in the Androi
 ```kotlin
 // e.g., app/build.gradle.kts
 dependencies {
-    implementation("dev.ohs.fhir:fhir-model-r4:1.0.0")
+    implementation("dev.ohs.fhir:fhir-model:2.0.0")
 }
 ```
 
@@ -524,7 +627,7 @@ the build system you use:
 // e.g., build.gradle.kts
 dependencies {
     // Gradle's variant-aware resolution automatically fetches the JVM target variant
-    implementation("dev.ohs.fhir:fhir-model-r4:1.0.0")
+    implementation("dev.ohs.fhir:fhir-model:2.0.0")
 }
 ```
 
@@ -534,25 +637,30 @@ dependencies {
 <!-- e.g., pom.xml -->
 <dependency>
     <groupId>dev.ohs.fhir</groupId>
-    <artifactId>fhir-model-r4-jvm</artifactId>
-    <version>1.0.0</version>
+    <artifactId>fhir-model-jvm</artifactId>
+    <version>2.0.0</version>
 </dependency>
 ```
 
 ### Working with FHIR resources
 
-The generated Kotlin classes for FHIR resources are organized in version-specific packages:
-`dev.ohs.fhir.model.<FHIR_VERSION>` where `<FHIR_VERSION>`∈ {`r4`, `r4b`, `r5`}.
+Each artifact has a root package containing the Kotlin classes for all FHIR resources and data types
+of its FHIR release, and the same subpackages:
 
-For example:
+| Package                         | Contents                                         | Example                                                 |
+|:--------------------------------|:-------------------------------------------------|:--------------------------------------------------------|
+| `<root>`                        | Resources, data types, and primitive types       | `dev.ohs.fhir.model.Patient`                            |
+| `<root>.terminologies`          | Enums for [ValueSets](#mapping-fhir-valuesets-to-kotlin) | `dev.ohs.fhir.model.terminologies.AdministrativeGender` |
+| `<root>.search`                 | [Search parameters](#working-with-search-parameters) | `dev.ohs.fhir.model.search.PatientSearchParams`         |
+| `<root>.serializers`            | Generated serializers (internal)                 | `dev.ohs.fhir.model.serializers.PatientSerializer`      |
 
-- `dev.ohs.fhir.model.r4`
-- `dev.ohs.fhir.model.r4b`
-- `dev.ohs.fhir.model.r5`
+where `<root>` is `dev.ohs.fhir.model` for the current FHIR model (`fhir-model`), and
+`dev.ohs.fhir.model.r4`, `dev.ohs.fhir.model.r4b`, or `dev.ohs.fhir.model.r5` for the
+version-specific artifacts.
 
-Within each package, you'll find the corresponding Kotlin classes for all FHIR resources of that
-version. For example, the `Patient` class generated for FHIR R4 can be found in the
-`dev.ohs.fhir.model.r4` package.
+The examples below use the current FHIR model. To use them with a version-specific artifact,
+replace `dev.ohs.fhir.model` in the imports with the package of that artifact (e.g.
+`dev.ohs.fhir.model.r4`).
 
 #### Creating FHIR resources
 
@@ -563,11 +671,11 @@ properties you actually use.
 For example:
 
 ```kotlin
-import dev.ohs.fhir.model.r4.Date
-import dev.ohs.fhir.model.r4.FhirDate
-import dev.ohs.fhir.model.r4.HumanName
-import dev.ohs.fhir.model.r4.Patient
-import dev.ohs.fhir.model.r4.String as FhirString
+import dev.ohs.fhir.model.Date
+import dev.ohs.fhir.model.FhirDate
+import dev.ohs.fhir.model.HumanName
+import dev.ohs.fhir.model.Patient
+import dev.ohs.fhir.model.String as FhirString
 
 fun main() {
     val patient = Patient(
@@ -584,17 +692,17 @@ fun main() {
 
 > [!TIP]
 > Import the FHIR `String` type with an alias (e.g.
-> `import dev.ohs.fhir.model.r4.String as FhirString`) to avoid clashing with `kotlin.String`.
+> `import dev.ohs.fhir.model.String as FhirString`) to avoid clashing with `kotlin.String`.
 
 Alternatively, all generated models and backbone elements implement `FhirBuildable` and provide a
 nested `Builder` class (implementing `FhirBuilder`):
 
 ```kotlin
-import dev.ohs.fhir.model.r4.Date
-import dev.ohs.fhir.model.r4.FhirDate
-import dev.ohs.fhir.model.r4.HumanName
-import dev.ohs.fhir.model.r4.Patient
-import dev.ohs.fhir.model.r4.String as FhirString
+import dev.ohs.fhir.model.Date
+import dev.ohs.fhir.model.FhirDate
+import dev.ohs.fhir.model.HumanName
+import dev.ohs.fhir.model.Patient
+import dev.ohs.fhir.model.String as FhirString
 
 fun main() {
     val patient = Patient.Builder()
@@ -650,7 +758,7 @@ arithmetic calculations.
 To instantiate and use `FhirDecimal`:
 
 ```kotlin
-import dev.ohs.fhir.model.r4.FhirDecimal
+import dev.ohs.fhir.model.FhirDecimal
 
 // Create FhirDecimal instances
 val value1 = FhirDecimal.fromString("1.50") // Preserves exact "1.50"
@@ -676,8 +784,8 @@ required UTC offset).
 Here is how you parse and construct them in code:
 
 ```kotlin
-import dev.ohs.fhir.model.r4.FhirDate
-import dev.ohs.fhir.model.r4.FhirDateTime
+import dev.ohs.fhir.model.FhirDate
+import dev.ohs.fhir.model.FhirDateTime
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.UtcOffset
@@ -735,7 +843,7 @@ You can extract search parameter values from resources using the parameters in t
 To extract a specific parameter:
 
 ```kotlin
-import dev.ohs.fhir.model.r4.search.PatientSearchParams
+import dev.ohs.fhir.model.search.PatientSearchParams
 
 val birthDates: List<Date> = PatientSearchParams.birthdate.extractFrom(patient)
 ```
@@ -743,7 +851,7 @@ val birthDates: List<Date> = PatientSearchParams.birthdate.extractFrom(patient)
 Alternatively, use the fluent `extract()` extension function on the resource object itself:
 
 ```kotlin
-import dev.ohs.fhir.model.r4.search.extract
+import dev.ohs.fhir.model.search.extract
 
 val birthDates: List<Date> = patient.extract(PatientSearchParams.birthdate)
 ```
@@ -751,7 +859,7 @@ val birthDates: List<Date> = patient.extract(PatientSearchParams.birthdate)
 To iterate over all supported parameters for a given resource type (e.g. to build a search index):
 
 ```kotlin
-import dev.ohs.fhir.model.r4.search.PatientSearchParams
+import dev.ohs.fhir.model.search.PatientSearchParams
 
 PatientSearchParams.all.forEach { searchParam ->
     val values = searchParam.extractFrom(patient)
@@ -801,9 +909,9 @@ val serializedPatient = json.encodeToString(patient)
 #### Deserialization
 
 ```kotlin
-import dev.ohs.fhir.model.r4.OperationOutcome
-import dev.ohs.fhir.model.r4.Patient
-import dev.ohs.fhir.model.r4.Resource
+import dev.ohs.fhir.model.OperationOutcome
+import dev.ohs.fhir.model.Patient
+import dev.ohs.fhir.model.Resource
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.decodeFromString
 
@@ -871,8 +979,11 @@ You can run the codegen locally to generate FHIR models for all supported FHIR v
 for a specific FHIR version:
 
 ```bash
-# Generate models for all FHIR versions (R4, R4B, R5) at once:
+# Generate models for all modules (current, R4, R4B, R5) at once:
 ./gradlew codegen
+
+# Generate the current FHIR model:
+./gradlew :fhir-model:codegen
 
 # Generate models for a specific FHIR version (r4, r4b, or r5):
 ./gradlew :fhir-model-<FHIR_VERSION>:codegen
@@ -906,11 +1017,12 @@ Tests are organized into two categories:
 #### Example-based tests
 
 These tests validate the library against the full set of official HL7 FHIR example resources
-(~500 MB of JSON, ~10 000 resources across three FHIR versions):
+(the R6 examples are used for the current FHIR model):
 
 - [hl7.fhir.r4.examples](https://simplifier.net/packages/hl7.fhir.r4.examples) (5309 examples)
 - [hl7.fhir.r4b.examples](https://simplifier.net/packages/hl7.fhir.r4b.examples) (2840 examples)
 - [hl7.fhir.r5.examples](https://simplifier.net/packages/hl7.fhir.r5.examples) (2822 examples)
+- [hl7.fhir.r6.examples](https://hl7.org/fhir/6.0.0-snapshot1/downloads.html) (2321 examples, `6.0.0-snapshot1`)
 
 For each JSON example of a FHIR resource in the referenced packages, three categories of tests are
 executed:
@@ -939,7 +1051,8 @@ semantic equivalence is maintained.
 
 #### Unit tests
 
-These tests use inline test data, run across all platforms, and are parameterized across FHIR versions (R4, R4B, R5):
+These tests live in the unpublished `fhir-model-test` module, use inline test data, run across all
+platforms, and are parameterized across the current FHIR model and FHIR versions R4, R4B, and R5.
 
 - **Primitive and value types:**
   - `FhirDateTest`: Date parsing and formatting (`YYYY`, `YYYY-MM`, `YYYY-MM-DD`).
@@ -949,6 +1062,7 @@ These tests use inline test data, run across all platforms, and are parameterize
   - `ExtensibleEnumerationTest`: Sealed hierarchy (`Predefined` / `Custom`) and companion factory resolution for extensible value set bindings.
   - `SpdxLicenseBindingTest`: SPDX license code binding behavior across FHIR versions.
   - `FhirChoiceTest`: Polymorphic choice-type accessors (`value?.asQuantity()`, `asString()`, etc.) and builders.
+  - `FhirSpecTest`: Generated `FhirSpec.VERSION` metadata across all FHIR models.
   - `NullSafetyTest`: Nullability and optionality contracts on generated models and builders.
 - **Serialization:**
   - `PolymorphicSerializationTest`: `resourceType` discriminator handling.
